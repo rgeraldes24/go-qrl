@@ -434,6 +434,68 @@ func TestWithdrawals(t *testing.T) {
 	}
 }
 
+// Tests that transactions in the pending block resolve without a receipt.
+func TestPendingReceipt(t *testing.T) {
+	var (
+		wallet, _ = wallet.Generate(wallet.ML_DSA_87)
+
+		genesis = &core.Genesis{
+			Config:   params.AllBeaconProtocolChanges,
+			GasLimit: 11500000,
+			Alloc: core.GenesisAlloc{
+				wallet.GetAddress(): {Balance: big.NewInt(params.Quanta)},
+			},
+		}
+		signer = types.NewZondSigner(genesis.Config.ChainID)
+		stack  = createNode(t)
+	)
+	defer stack.Close()
+
+	handler, _ := newGQLService(t, stack, genesis, 1, func(i int, gen *core.BlockGen) {})
+	// start node
+	if err := stack.Start(); err != nil {
+		t.Fatalf("could not start node: %v", err)
+	}
+
+	tx, err := types.SignNewTx(wallet, signer, &types.DynamicFeeTx{
+		To:        &common.Address{},
+		Gas:       100000,
+		GasFeeCap: big.NewInt(params.InitialBaseFee),
+		GasTipCap: big.NewInt(params.Shor),
+	})
+	if err != nil {
+		t.Fatalf("could not sign transaction: %v", err)
+	}
+	raw, err := tx.MarshalBinary()
+	if err != nil {
+		t.Fatalf("could not encode transaction: %v", err)
+	}
+
+	exec := func(query string) string {
+		t.Helper()
+		res := handler.Schema.Exec(t.Context(), query, "", map[string]any{})
+		if res.Errors != nil {
+			t.Fatalf("failed to execute query: %v", res.Errors)
+		}
+		return string(res.Data)
+	}
+	exec(fmt.Sprintf(`mutation { sendRawTransaction(data: "%#x") }`, raw))
+
+	// The pool promotes the transaction in the background.
+	for start := time.Now(); exec("{ pending { transactionCount } }") != `{"pending":{"transactionCount":"0x1"}}`; {
+		if time.Since(start) > 5*time.Second {
+			t.Fatal("transaction not pending")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+
+	have := exec("{ blocks(from: -1, to: -1) { transactions { hash status gasUsed rawReceipt } } }")
+	want := fmt.Sprintf(`{"blocks":[{"transactions":[{"hash":"%s","status":null,"gasUsed":null,"rawReceipt":"0x"}]}]}`, tx.Hash())
+	if have != want {
+		t.Errorf("response mismatch\nhave:\n%s\nwant:\n%s", have, want)
+	}
+}
+
 func createNode(t *testing.T) *node.Node {
 	stack, err := node.New(&node.Config{
 		HTTPHost:     "127.0.0.1",

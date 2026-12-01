@@ -400,6 +400,10 @@ func (t *Transaction) getReceipt(ctx context.Context) (*types.Receipt, error) {
 	if err != nil {
 		return nil, err
 	}
+	// Pending block
+	if t.index >= uint64(len(receipts)) {
+		return nil, nil
+	}
 	return receipts[t.index], nil
 }
 
