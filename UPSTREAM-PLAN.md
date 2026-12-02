@@ -100,6 +100,8 @@ All small, independent and the highest value.
 
 **Fifth batch (2026-11-27):** drafts cyyber/go-qrl#414–#420: #28683 (freeze up to the finalized block), #29823, the UPnP chain #31486 → #30265 → #31566 → #33355 (stacked; also in rgeraldes24/go-qrl#46), #33198. #33025 isn't needed until #29135. Phase 2 is essentially done; what remains is blocked (#33540 on #384 and goleak, #34827 on #352–#354, and the pathdb and freezer rework items).
 
+**Status (2026-12-02):** 13 more merged (#371, #389, #392, #394, #404–#406, #409–#411, #415–#417). The open ports were checked against main after the keccak-512 block hashes landed: #357, #396 → #397, #407 → #408, #412 → #413, #414 and #418 → #419 were rebased onto it, with the 32-byte hashes in them changed to `Hash512`. #384 is still open.
+
 - **pathdb:**
   - **History writes:** fail on a history write error (#31781); sync the freezer before the journal (#32557).
   - **Layers and recovery:** duplicate-root layers (#34642); `Recoverable` panic (#29107, #29135).
@@ -123,6 +125,8 @@ All small, independent and the highest value.
 - **p2p:** 4-in-6 address unwrap (#29944); timeout loop exit (#34743); in-progress inbound dials (#33198); discv4 left running (#33005); FairMix leak (#35298); UPnP refresh (#30265, #31486, #31566); endpoint locality (#29801, #29827, #29844).
 
 ### Phase 3: snap sync and chain repair
+
+**Status (2026-12-02):** open as cyyber/go-qrl#421–#431: rewinding (#29196 → #29245, and #35252 on top of them), `debug_setHead` (#32067 → #35001), the snap-sync head hash (#34912), and the snap-sync fixes #32651, #32900, #28657, #32499 → #33896. Not started: #28718 and #28724, #35722, #28171, and the per-peer request tracking group.
 
 One coherent area, checked together on a devnet (sync, full-outage and limits-full-blocks lanes, plus a new spec for a node rewound below its pivot).
 
