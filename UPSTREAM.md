@@ -6,11 +6,11 @@ Generated from go-ethereum `e0feab521` (2026-11-23).
 
 | Status | Commits |
 |---|---|
-| `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 133 |
-| `[~]` port open in a go-qrl PR | 58 |
+| `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 134 |
+| `[~]` port open in a go-qrl PR | 59 |
 | `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 150 |
 | `[-]` build, CI, docs or release housekeeping only | 338 |
-| `[ ]` to review and port | 2344 |
+| `[ ]` to review and port | 2342 |
 | **Total** | **3023** |
 
 Flags on commits to port: **consensus** touches state transition, the VM, types, state, trie or chain config; **security?** has a word like crash, panic, DoS or limit in its title. The statuses are a first pass from file paths and references: check each before porting.
@@ -114,7 +114,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [x] [#28220](https://github.com/ethereum/go-ethereum/pull/28220) eth/fetcher: fix fetcher timeout `qrl/fetcher` — already in go-qrl
 - [-] [3f907d6a6f](https://github.com/ethereum/go-ethereum/commit/3f907d6a6f) params: release Geth v1.13.4 `params` — build/CI/docs/release
 
-## v1.14.0 (2024-04-24): 498 commits, 392 to review
+## v1.14.0 (2024-04-24): 498 commits, 391 to review
 
 - [-] [aeb0abf80a](https://github.com/ethereum/go-ethereum/commit/aeb0abf80a) params: begin v1.13.5 release cycle `params` — build/CI/docs/release
 - [x] [#28350](https://github.com/ethereum/go-ethereum/pull/28350) core, trie, eth: refactor stacktrie constructor `core/state`, `qrl/protocols`, `tests/fuzzers`, `trie` **consensus** — pushed to cyyber/main as 190605aee0 (from rgeraldes24/go-qrl#91)
@@ -262,8 +262,8 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#28710](https://github.com/ethereum/go-ethereum/pull/28710) accounts: properly close managed wallets when closing manager `accounts`, `accounts/usbwallet`, `cmd/clef`
 - [ ] [#28712](https://github.com/ethereum/go-ethereum/pull/28712) build: upgrade to golangci-lint v1.55.2 `internal/build`
 - [ ] [#28340](https://github.com/ethereum/go-ethereum/pull/28340) cmd/devp2p: update eth/snap protocol test suites for PoS `cmd/devp2p`, `core/rawdb`, `core/txpool`, `internal/flags`
-- [ ] [#28718](https://github.com/ethereum/go-ethereum/pull/28718) core, cmd, trie: fix the condition of pathdb initialization `cmd/gqrl`, `core/rawdb`, `trie/triedb` **consensus**
-- [ ] [#28724](https://github.com/ethereum/go-ethereum/pull/28724) core/rawdb: improve state scheme checking `core/rawdb`
+- [ ] [#28718](https://github.com/ethereum/go-ethereum/pull/28718) core, cmd, trie: fix the condition of pathdb initialization `cmd/gqrl`, `core/rawdb`, `trie/triedb` **consensus** — needs the snap-sync status flag from #28171
+- [~] [#28724](https://github.com/ethereum/go-ethereum/pull/28724) core/rawdb: improve state scheme checking `core/rawdb` — cyyber/go-qrl#432
 - [-] [904a278054](https://github.com/ethereum/go-ethereum/commit/904a278054) params: go-ethereum v1.13.8 stable `params` — build/CI/docs/release
 - [-] [8d0391806f](https://github.com/ethereum/go-ethereum/commit/8d0391806f) params: begin v1.13.9 release cycle `params` — build/CI/docs/release
 - [ ] [#28733](https://github.com/ethereum/go-ethereum/pull/28733) core/state: logic equivalence for GetCodeHash `core/state` **consensus**
@@ -1757,7 +1757,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#32336](https://github.com/ethereum/go-ethereum/pull/32336) beacon/params, core/filtermaps: update checkpoints `beacon/params`, `core/filtermaps`
 - [-] [#32343](https://github.com/ethereum/go-ethereum/pull/32343) version: release v1.16.2 `version` — build/CI/docs/release
 
-## v1.17.0 (2026-02-17): 552 commits, 459 to review
+## v1.17.0 (2026-02-17): 552 commits, 458 to review
 
 - [-] [#32345](https://github.com/ethereum/go-ethereum/pull/32345) version: begin v1.16.3 release cycle `version` — build/CI/docs/release
 - [ ] [#31634](https://github.com/ethereum/go-ethereum/pull/31634) core/state: introduce the TransitionState object (verkle transition part 1) `core`, `core/overlay`, `core/rawdb`, `core/state` **consensus**
@@ -2169,7 +2169,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33383](https://github.com/ethereum/go-ethereum/pull/33383) tests: integrate BlockTest.run into BlockTest.Run `tests`
 - [ ] [#33363](https://github.com/ethereum/go-ethereum/pull/33363) internal/ethapi: select precompiles using the simulated header `internal/qrlapi`
 - [ ] [#33381](https://github.com/ethereum/go-ethereum/pull/33381) eth/tracers/native: include SWAP16 in default ignored opcodes `qrl/tracers`
-- [ ] [#33370](https://github.com/ethereum/go-ethereum/pull/33370) p2p/tracker: fix head detection in Fulfil to avoid unnecessary timer reschedules `p2p/tracker`
+- [x] [#33370](https://github.com/ethereum/go-ethereum/pull/33370) p2p/tracker: fix head detection in Fulfil to avoid unnecessary timer reschedules `p2p/tracker` — already in go-qrl
 - [ ] [#33344](https://github.com/ethereum/go-ethereum/pull/33344) core/rawdb: fix size counting in memory freezer `core/rawdb`
 - [ ] [#33044](https://github.com/ethereum/go-ethereum/pull/33044) triedb/pathdb: use copy instead of append to reduce memory alloc `triedb/pathdb` **consensus**
 - [ ] [#33378](https://github.com/ethereum/go-ethereum/pull/33378) eth/fetcher: add metadata validation in tx announcement `core/txpool`, `qrl`, `qrl/fetcher`, `tests/fuzzers`
@@ -2352,7 +2352,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [#33893](https://github.com/ethereum/go-ethereum/pull/33893) core/txpool/blobpool: delay announcement of low fee txs `core/txpool` — n/a
 - [ ] [#33908](https://github.com/ethereum/go-ethereum/pull/33908) miner: account for generateWork elapsed time in payload rebuild timer `miner`
 - [ ] [#33922](https://github.com/ethereum/go-ethereum/pull/33922) node: disable http2 for auth API `node`
-- [ ] [#33940](https://github.com/ethereum/go-ethereum/pull/33940) p2p/tracker: fix crash in clean when tracker is stopped `p2p/tracker` **security?**
+- [ ] [#33940](https://github.com/ethereum/go-ethereum/pull/33940) p2p/tracker: fix crash in clean when tracker is stopped `p2p/tracker` **security?** — needs the tracker's `Stop` from #33835; go-qrl's tracker has none, so the crash can't happen yet
 - [-] [16783c167c](https://github.com/ethereum/go-ethereum/commit/16783c167c) version: release go-ethereum v1.17.1 stable `version` — build/CI/docs/release
 
 ## v1.17.2 (2026-03-30): 77 commits, 67 to review

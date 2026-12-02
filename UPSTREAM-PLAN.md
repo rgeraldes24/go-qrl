@@ -126,7 +126,7 @@ All small, independent and the highest value.
 
 ### Phase 3: snap sync and chain repair
 
-**Status (2026-12-02):** open as cyyber/go-qrl#421–#431: rewinding (#29196 → #29245, and #35252 on top of them), `debug_setHead` (#32067 → #35001), the snap-sync head hash (#34912), and the snap-sync fixes #32651, #32900, #28657, #32499 → #33896. Not started: #28718 and #28724, #35722, #28171, and the per-peer request tracking group.
+**Status (2026-12-02):** open as cyyber/go-qrl#421–#431: rewinding (#29196 → #29245, and #35252 on top of them), `debug_setHead` (#32067 → #35001), the snap-sync head hash (#34912), and the snap-sync fixes #32651, #32900, #28657, #32499 → #33896. #28724 is open as #432. #33370 was already in go-qrl. Not started: #35722 and #28171. #28718 needs the snap-sync status flag from #28171. The per-peer request tracking starts with #33835, which brings the tracker `Stop` that #33940 fixes.
 
 One coherent area, checked together on a devnet (sync, full-outage and limits-full-blocks lanes, plus a new spec for a node rewound below its pivot).
 
