@@ -7,10 +7,10 @@ Generated from go-ethereum `e0feab521` (2026-11-23).
 | Status | Commits |
 |---|---|
 | `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 134 |
-| `[~]` port open in a go-qrl PR | 59 |
+| `[~]` port open in a go-qrl PR | 60 |
 | `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 150 |
 | `[-]` build, CI, docs or release housekeeping only | 338 |
-| `[ ]` to review and port | 2342 |
+| `[ ]` to review and port | 2341 |
 | **Total** | **3023** |
 
 Flags on commits to port: **consensus** touches state transition, the VM, types, state, trie or chain config; **security?** has a word like crash, panic, DoS or limit in its title. The statuses are a first pass from file paths and references: check each before porting.
@@ -2305,7 +2305,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33772](https://github.com/ethereum/go-ethereum/pull/33772) rpc,internal/telemetry: fix deferred spanEnd to capture errors via pointer `internal/telemetry`, `rpc`
 - [ ] [#33484](https://github.com/ethereum/go-ethereum/pull/33484) cmd/geth, internal/telemetry: wire OpenTelemetry tracing via CLI flags `cmd/gqrl`, `cmd/keeper`, `cmd/utils`, `core/tracing`
 - [ ] [#33842](https://github.com/ethereum/go-ethereum/pull/33842) internal/download: show progress bar only if server gives length `internal/download`
-- [ ] [#33835](https://github.com/ethereum/go-ethereum/pull/33835) eth/protocols/eth, eth/protocols/snap: delayed p2p message decoding `cmd/devp2p`, `p2p/tracker`, `qrl`, `qrl/downloader`
+- [ ] [#33835](https://github.com/ethereum/go-ethereum/pull/33835) eth/protocols/eth, eth/protocols/snap: delayed p2p message decoding `cmd/devp2p`, `p2p/tracker`, `qrl`, `qrl/downloader` — needs `rlp.RawList` (#33755, Phase 4)
 - [ ] [#33780](https://github.com/ethereum/go-ethereum/pull/33780) internal/telemetry: don't create internal spans without parents `internal/telemetry`
 - [-] [#33860](https://github.com/ethereum/go-ethereum/pull/33860) consensus/misc: hardening header verification `consensus/misc` **consensus** — n/a: go-qrl headers always carry a base fee (closed cyyber/go-qrl#337)
 - [ ] [#33521](https://github.com/ethereum/go-ethereum/pull/33521) eth/catalyst: add initial OpenTelemetry tracing for newPayload `cmd/keeper`, `core`, `qrl`, `qrl/catalyst` **consensus**
@@ -2815,7 +2815,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [#35422](https://github.com/ethereum/go-ethereum/pull/35422) go.mod: update snappy dependency `cmd/keeper` — n/a
 - [-] [#35421](https://github.com/ethereum/go-ethereum/pull/35421) version: release v1.17.5 `version` — build/CI/docs/release
 
-## v1.17.6 (2026-09-23): 136 commits, 111 to review
+## v1.17.6 (2026-09-23): 136 commits, 110 to review
 
 - [-] [#35425](https://github.com/ethereum/go-ethereum/pull/35425) version: start v1.17.6 release cycle `version` — build/CI/docs/release
 - [x] [#35427](https://github.com/ethereum/go-ethereum/pull/35427) miner: don't seal block if a db error occurred `miner` — cyyber/go-qrl#341
@@ -2940,7 +2940,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#35687](https://github.com/ethereum/go-ethereum/pull/35687) cmd/devp2p: restore osaka fork environment `cmd/devp2p`
 - [ ] [#35637](https://github.com/ethereum/go-ethereum/pull/35637) cmd/devp2p: exercise BAL tests with Amsterdam chain `cmd/devp2p`
 - [ ] [#35680](https://github.com/ethereum/go-ethereum/pull/35680) eth/downloader: rework the scheduling of body and receipt retrievals `p2p/msgrate`, `qrl/downloader`, `qrl/protocols`
-- [ ] [#35722](https://github.com/ethereum/go-ethereum/pull/35722) eth/protocols/snap, cmd/devp2p: accept account range without proof at zero origin `cmd/devp2p`, `qrl/protocols`
+- [~] [#35722](https://github.com/ethereum/go-ethereum/pull/35722) eth/protocols/snap, cmd/devp2p: accept account range without proof at zero origin `cmd/devp2p`, `qrl/protocols` — cyyber/go-qrl#433
 - [ ] [#35719](https://github.com/ethereum/go-ethereum/pull/35719) eth/catalyst: fix fork gate on ForkchoiceUpdatedWithWitnessV3/V4 `qrl/catalyst`
 - [ ] [#35698](https://github.com/ethereum/go-ethereum/pull/35698) internal/ethapi: use Amsterdam per-authorization gas in eth_createAccessList guard `internal/qrlapi`
 - [ ] [#35705](https://github.com/ethereum/go-ethereum/pull/35705) eth/protocols/snap: port optimizations into snap v2 `qrl/protocols`
@@ -3005,12 +3005,12 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#35668](https://github.com/ethereum/go-ethereum/pull/35668) internal/ethapi, core: align eth_simulateV1 blocks with the Amsterdam spec `core`, `internal/qrlapi` **consensus**
 - [ ] [#35860](https://github.com/ethereum/go-ethereum/pull/35860) eth: fix cells response to use index major `cmd/devp2p`, `qrl`, `qrl/protocols`
 - [ ] [#35883](https://github.com/ethereum/go-ethereum/pull/35883) eth/protocols/eth: limit getCells lookup `qrl/protocols` **security?**
-- [ ] [#35862](https://github.com/ethereum/go-ethereum/pull/35862) eth/protocols/eth: verify block shape before hashing `qrl/protocols`
+- [ ] [#35862](https://github.com/ethereum/go-ethereum/pull/35862) eth/protocols/eth: verify block shape before hashing `qrl/protocols` — needs #33835
 - [ ] [#35896](https://github.com/ethereum/go-ethereum/pull/35896) core/tracing: handle creator nonce change without an open frame `core/tracing`
 - [ ] [#35888](https://github.com/ethereum/go-ethereum/pull/35888) accounts/abi/abigen: chain nonces when deploying library dependencies `accounts/abi`
 - [ ] [#35889](https://github.com/ethereum/go-ethereum/pull/35889) node: fix flaky jwt too new auth test `node`
 - [x] [#35804](https://github.com/ethereum/go-ethereum/pull/35804) eth/catalyst: don't treat a forward canonical update as a reorg `qrl/catalyst` — cyyber/go-qrl#411
-- [ ] [#35904](https://github.com/ethereum/go-ethereum/pull/35904) eth/protocols/eth: add size checks for receipts `qrl/protocols`
+- [ ] [#35904](https://github.com/ethereum/go-ethereum/pull/35904) eth/protocols/eth: add size checks for receipts `qrl/protocols` — needs #33835
 - [-] [a579077007](https://github.com/ethereum/go-ethereum/commit/a579077007) version: go-ethereum v1.17.8 stable `version` — build/CI/docs/release
 
 ## v1.17.9 (2026-10-22): 38 commits, 32 to review

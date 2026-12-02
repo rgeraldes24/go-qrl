@@ -126,7 +126,7 @@ All small, independent and the highest value.
 
 ### Phase 3: snap sync and chain repair
 
-**Status (2026-12-02):** open as cyyber/go-qrl#421–#431: rewinding (#29196 → #29245, and #35252 on top of them), `debug_setHead` (#32067 → #35001), the snap-sync head hash (#34912), and the snap-sync fixes #32651, #32900, #28657, #32499 → #33896. #28724 is open as #432. #33370 was already in go-qrl. Not started: #35722 and #28171. #28718 needs the snap-sync status flag from #28171. The per-peer request tracking starts with #33835, which brings the tracker `Stop` that #33940 fixes.
+**Status (2026-12-02):** open as cyyber/go-qrl#421–#431: rewinding (#29196 → #29245, and #35252 on top of them), `debug_setHead` (#32067 → #35001), the snap-sync head hash (#34912), and the snap-sync fixes #32651, #32900, #28657, #32499 → #33896. #28724 is open as #432. #33370 was already in go-qrl. #35722 is open as #433. Left: #28171, which needs go-qrl's own recovery path, then #28718, which needs its snap-sync status flag. The per-peer request tracking (#33835, then #33940, #35862 and #35904) needs `rlp.RawList` (#33755), so it moves to after that part of Phase 4.
 
 One coherent area, checked together on a devnet (sync, full-outage and limits-full-blocks lanes, plus a new spec for a node rewound below its pivot).
 
