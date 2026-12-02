@@ -139,6 +139,8 @@ One coherent area, checked together on a devnet (sync, full-outage and limits-fu
 
 ### Phase 4: structural catch-up
 
+**Status (2026-12-02):** `rlp` is caught up with go-ethereum master in cyyber/go-qrl#434 (`RawList`, the iterator changes and the rest), which unblocks the per-peer request tracking moved here from Phase 3.
+
 Mechanical moves that make every later port simpler. Each lands as its own step with no behaviour change.
 
 - **Trie layout:** `trie/triedb` → `triedb/`, removing trie's dependency on triedb (#28824); `triestate` into pathdb (#29861); NodeDatabase and StateReader interfaces (#29988, #30712, #29761).
