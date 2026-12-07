@@ -102,6 +102,8 @@ All small, independent and the highest value.
 
 **Status (2026-12-02):** 13 more merged (#371, #389, #392, #394, #404–#406, #409–#411, #415–#417). The open ports were checked against main after the keccak-512 block hashes landed: #357, #396 → #397, #407 → #408, #412 → #413, #414 and #418 → #419 were rebased onto it, with the 32-byte hashes in them changed to `Hash512`. #384 is still open.
 
+**Status (2026-12-07):** 12 more merged (#364, #388, #396, #401, #418, #423, #424, #427–#430, #432). Main then moved transaction hashes, signing digests, selectors and prevRandao to keccak-512 and 64 bytes; #334, #365, #366, #395, #397, #402, #403, #407, #408, #419, #425, #426 and #431 were rebased onto it.
+
 - **pathdb:**
   - **History writes:** fail on a history write error (#31781); sync the freezer before the journal (#32557).
   - **Layers and recovery:** duplicate-root layers (#34642); `Recoverable` panic (#29107, #29135).
