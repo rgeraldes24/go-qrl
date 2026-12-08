@@ -24,6 +24,16 @@ import (
 	"github.com/theQRL/go-qrl/triedb/database"
 )
 
+// preimageStore wraps the methods of a backing store for reading and writing
+// trie node preimages.
+type preimageStore interface {
+	// Preimage retrieves the preimage of the specified hash.
+	Preimage(hash common.Hash512) []byte
+
+	// InsertPreimage commits a set of preimages along with their hashes.
+	InsertPreimage(preimages map[common.Hash512][]byte)
+}
+
 // StateTrie wraps a trie with key hashing. In a stateTrie trie, all
 // access operations hash the key using keccak256. This prevents
 // calling code from creating long chains of nodes that
@@ -37,6 +47,7 @@ import (
 type StateTrie struct {
 	trie             Trie
 	db               database.Database
+	preimages        preimageStore
 	hashKeyBuf       [common.Hash512Length]byte
 	secKeyCache      map[string][]byte
 	secKeyCacheOwner *StateTrie // Pointer to self, replace the key cache on mismatch
@@ -55,7 +66,14 @@ func NewStateTrie(id *ID, db database.Database) (*StateTrie, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &StateTrie{trie: *trie, db: db}, nil
+	tr := &StateTrie{trie: *trie, db: db}
+
+	// link the preimage store if it's supported
+	preimages, ok := db.(preimageStore)
+	if ok {
+		tr.preimages = preimages
+	}
+	return tr, nil
 }
 
 // MustGet returns the value for key stored in the trie.
@@ -196,7 +214,10 @@ func (t *StateTrie) GetKey(shaKey []byte) []byte {
 	if key, ok := t.getSecKeyCache()[string(shaKey)]; ok {
 		return key
 	}
-	return t.db.Preimage(common.BytesToHash512(shaKey))
+	if t.preimages == nil {
+		return nil
+	}
+	return t.preimages.Preimage(common.BytesToHash512(shaKey))
 }
 
 // Commit collects all dirty nodes in the trie and replaces them with the
@@ -213,7 +234,9 @@ func (t *StateTrie) Commit(collectLeaf bool) (common.Hash512, *trienode.NodeSet,
 		for hk, key := range t.secKeyCache {
 			preimages[common.BytesToHash512([]byte(hk))] = key
 		}
-		t.db.InsertPreimage(preimages)
+		if t.preimages != nil {
+			t.preimages.InsertPreimage(preimages)
+		}
 		t.secKeyCache = make(map[string][]byte)
 	}
 	// Commit the trie and return its modified nodeset.

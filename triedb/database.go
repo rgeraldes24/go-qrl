@@ -258,7 +258,7 @@ func (db *Database) Recover(target common.Hash512) error {
 	if !ok {
 		return errors.New("not supported")
 	}
-	return pdb.Recover(target, trie.NewMerkleLoader(db))
+	return pdb.Recover(target)
 }
 
 // Recoverable returns the indicator if the specified state is enabled to be
