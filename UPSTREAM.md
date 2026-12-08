@@ -7,10 +7,10 @@ Generated from go-ethereum `e0feab521` (2026-11-23).
 | Status | Commits |
 |---|---|
 | `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 178 |
-| `[~]` port open in a go-qrl PR | 71 |
-| `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 152 |
+| `[~]` port open in a go-qrl PR | 75 |
+| `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 151 |
 | `[-]` build, CI, docs or release housekeeping only | 338 |
-| `[ ]` to review and port | 2284 |
+| `[ ]` to review and port | 2281 |
 | **Total** | **3023** |
 
 Flags on commits to port: **consensus** touches state transition, the VM, types, state, trie or chain config; **security?** has a word like crash, panic, DoS or limit in its title. The statuses are a first pass from file paths and references: check each before porting.
@@ -755,7 +755,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [#29938](https://github.com/ethereum/go-ethereum/pull/29938) build: upgrade -dlgo version to Go 1.22.4 — build/CI/docs/release
 - [x] [#29936](https://github.com/ethereum/go-ethereum/pull/29936) rlp: no need to repeat called len method `rlp` — already in go-qrl
 - [ ] [#29942](https://github.com/ethereum/go-ethereum/pull/29942) p2p/netutil: fix comments `p2p/netutil`
-- [-] [#29944](https://github.com/ethereum/go-ethereum/pull/29944) p2p/discover: unwrap 4-in-6 UDP source addresses `p2p/discover` — not needed: go-qrl still matches UDP replies with net.IP.Equal, which treats 4-in-6 and IPv4 as equal; the bug came with the netip migration (#29844, #29891)
+- [~] [#29944](https://github.com/ethereum/go-ethereum/pull/29944) p2p/discover: unwrap 4-in-6 UDP source addresses `p2p/discover` — cyyber/go-qrl#475, stacked on #474 (needed once discovery compares netip addresses)
 - [-] [0dd173a727](https://github.com/ethereum/go-ethereum/commit/0dd173a727) params: release Geth v1.14.5 `params` — build/CI/docs/release
 
 ## v1.15.0 (2025-02-06): 468 commits, 351 to review
@@ -765,7 +765,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [6a49d13c13](https://github.com/ethereum/go-ethereum/commit/6a49d13c13) go.mod : tidy — build/CI/docs/release
 - [-] [#29954](https://github.com/ethereum/go-ethereum/pull/29954) cmd/clef, cmd/evm: fix markdown issues in README — build/CI/docs/release
 - [ ] [#29952](https://github.com/ethereum/go-ethereum/pull/29952) cmd/geth: remove unused param `cmd/gqrl`
-- [ ] [#29960](https://github.com/ethereum/go-ethereum/pull/29960) p2p/discover: add missing lock when calling tab.handleAddNode `p2p/discover`
+- [~] [#29960](https://github.com/ethereum/go-ethereum/pull/29960) p2p/discover: add missing lock when calling tab.handleAddNode `p2p/discover` — cyyber/go-qrl#472, stacked on #471
 - [ ] [#29957](https://github.com/ethereum/go-ethereum/pull/29957) p2p: use package slices to sort in PeersInfo `p2p`
 - [ ] [#29963](https://github.com/ethereum/go-ethereum/pull/29963) core: initialize developer genesis beacon root contract with 0 balance `core` **consensus**
 - [ ] [#29964](https://github.com/ethereum/go-ethereum/pull/29964) core, rlp: remove duplicated words `core/state` **consensus**
@@ -795,7 +795,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [x] [#30029](https://github.com/ethereum/go-ethereum/pull/30029) p2p/rlpx: 2KB maximum size for handshake messages `p2p/rlpx` — cyyber/go-qrl#331
 - [ ] [#29995](https://github.com/ethereum/go-ethereum/pull/29995) core/state/snapshot: tiny fixes `core/state` **consensus**
 - [ ] [#30039](https://github.com/ethereum/go-ethereum/pull/30039) Revert "core/state/snapshot: tiny fixes" `core/state` **consensus**
-- [ ] [#30023](https://github.com/ethereum/go-ethereum/pull/30023) p2p/discover: improve flaky revalidation tests `p2p/discover`
+- [~] [#30023](https://github.com/ethereum/go-ethereum/pull/30023) p2p/discover: improve flaky revalidation tests `p2p/discover` — cyyber/go-qrl#473, stacked on #472
 - [-] [#30065](https://github.com/ethereum/go-ethereum/pull/30065) cmd/blsync: use debug.Setup for logging configuration `cmd/blsync` — n/a
 - [-] [#30062](https://github.com/ethereum/go-ethereum/pull/30062) .github: add lightclient as codeowner to relevant packages — build/CI/docs/release
 - [ ] [#30052](https://github.com/ethereum/go-ethereum/pull/30052) accounts/keystore: use t.TempDir in test `accounts/keystore`
@@ -854,7 +854,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#30228](https://github.com/ethereum/go-ethereum/pull/30228) internal/ethapi: fix state override test `internal/qrlapi`
 - [ ] [#30234](https://github.com/ethereum/go-ethereum/pull/30234) p2p/nat: return correct port for ExtIP NAT `p2p/nat`
 - [ ] [#30241](https://github.com/ethereum/go-ethereum/pull/30241) p2p: fix flaky test TestServerPortMapping `p2p`
-- [ ] [#30239](https://github.com/ethereum/go-ethereum/pull/30239) p2p/discover: schedule revalidation also when all nodes are excluded `p2p/discover`
+- [~] [#30239](https://github.com/ethereum/go-ethereum/pull/30239) p2p/discover: schedule revalidation also when all nodes are excluded `p2p/discover` — cyyber/go-qrl#474, stacked on #473
 - [ ] [#30248](https://github.com/ethereum/go-ethereum/pull/30248) miner: remove outdated comment `miner`
 - [ ] [#30219](https://github.com/ethereum/go-ethereum/pull/30219) eth/downloader: correct sync mode logging to show old mode `qrl/downloader`
 - [ ] [#30232](https://github.com/ethereum/go-ethereum/pull/30232) all: remove deprecated protobuf dependencies `accounts/usbwallet`
