@@ -21,7 +21,6 @@ import (
 	"testing"
 
 	"github.com/theQRL/go-qrl/common"
-	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
 	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/params"
@@ -36,7 +35,7 @@ var codeStoreOutOfGasInitCode = []byte{
 func newCodeStoreOutOfGasTestVM(t *testing.T, creator common.Address) (*QRVM, *state.StateDB) {
 	t.Helper()
 
-	statedb, err := state.New(types.EmptyRootHash, state.NewDatabase(rawdb.NewMemoryDatabase()), nil)
+	statedb, err := state.New(types.EmptyRootHash, state.NewDatabaseForTesting())
 	if err != nil {
 		t.Fatal(err)
 	}

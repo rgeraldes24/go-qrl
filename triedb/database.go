@@ -305,3 +305,8 @@ func (db *Database) SetBufferSize(size int) error {
 	}
 	return pdb.SetBufferSize(size)
 }
+
+// Disk returns the underlying disk database.
+func (db *Database) Disk() qrldb.Database {
+	return db.diskdb
+}

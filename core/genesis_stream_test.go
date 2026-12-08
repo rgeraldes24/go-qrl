@@ -62,7 +62,7 @@ func streamGenesisFixture() *Genesis {
 
 func assertStreamedState(t *testing.T, db qrldb.Database, tdb *triedb.Database, g *Genesis) {
 	t.Helper()
-	s, err := state.New(g.ToBlock().Root(), state.NewDatabaseWithNodeDB(db, tdb), nil)
+	s, err := state.New(g.ToBlock().Root(), state.NewDatabase(tdb, nil))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -228,7 +228,7 @@ func TestStreamGenesisPreservesAdvancedState(t *testing.T) {
 			if _, _, err := SetupGenesisBlockFromJSON(db, tdb, bytes.NewReader(data), t.TempDir()); err != nil {
 				t.Fatal(err)
 			}
-			s, err := state.New(g.ToBlock().Root(), state.NewDatabaseWithNodeDB(db, tdb), nil)
+			s, err := state.New(g.ToBlock().Root(), state.NewDatabase(tdb, nil))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -250,7 +250,7 @@ func TestStreamGenesisPreservesAdvancedState(t *testing.T) {
 			if rawdb.ReadHeadHeaderHash(db) != head.Hash() {
 				t.Fatal("reinitialization changed head")
 			}
-			s, err = state.New(root, state.NewDatabaseWithNodeDB(db, tdb), nil)
+			s, err = state.New(root, state.NewDatabase(tdb, nil))
 			if err != nil || s.GetBalance(common.Address{1}).Cmp(big.NewInt(999)) != 0 {
 				t.Fatalf("reinitialization changed current state: %v", err)
 			}
@@ -382,7 +382,7 @@ func TestStreamGenesisLarge(t *testing.T) {
 	if block == nil {
 		t.Fatal("missing genesis block")
 	}
-	s, err := state.New(block.Root(), state.NewDatabaseWithNodeDB(db, tdb), nil)
+	s, err := state.New(block.Root(), state.NewDatabase(tdb, nil))
 	if err != nil {
 		t.Fatal(err)
 	}

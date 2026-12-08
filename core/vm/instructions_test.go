@@ -28,7 +28,6 @@ import (
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/common/math"
 	"github.com/theQRL/go-qrl/common/uint512"
-	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
 	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/crypto"
@@ -614,7 +613,7 @@ func TestOpMstore(t *testing.T) {
 
 func TestOpTstore(t *testing.T) {
 	var (
-		statedb, _      = state.New(types.EmptyRootHash, state.NewDatabase(rawdb.NewMemoryDatabase()), nil)
+		statedb, _      = state.New(types.EmptyRootHash, state.NewDatabaseForTesting())
 		env             = NewQRVM(BlockContext{}, TxContext{}, statedb, params.TestChainConfig, Config{})
 		stack           = newstack()
 		mem             = NewMemory()

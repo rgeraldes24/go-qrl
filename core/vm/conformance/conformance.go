@@ -20,7 +20,6 @@ import (
 	"strings"
 
 	"github.com/theQRL/go-qrl/common"
-	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
 	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/core/vm"
@@ -102,8 +101,7 @@ func Run(v Vector) (Result, error) {
 // execute builds a minimal VM environment and runs the bytecode at a fixed
 // contract address. Return, gas-used and classified error are captured.
 func execute(code, input []byte, gasLimit uint64) (Result, error) {
-	statedb, err := state.New(types.EmptyRootHash,
-		state.NewDatabase(rawdb.NewMemoryDatabase()), nil)
+	statedb, err := state.New(types.EmptyRootHash, state.NewDatabaseForTesting())
 	if err != nil {
 		return Result{}, fmt.Errorf("state init: %w", err)
 	}

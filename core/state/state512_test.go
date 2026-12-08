@@ -23,8 +23,8 @@ func TestState512PersistenceAndProofs(t *testing.T) {
 			}
 			tdb := triedb.NewDatabase(disk, config)
 			defer tdb.Close()
-			db := NewDatabaseWithNodeDB(disk, tdb)
-			s, err := New(types.EmptyRootHash, db, nil)
+			db := NewDatabase(tdb, nil)
+			s, err := New(types.EmptyRootHash, db)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43,7 +43,7 @@ func TestState512PersistenceAndProofs(t *testing.T) {
 			if err := tdb.Commit(root, false); err != nil {
 				t.Fatal(err)
 			}
-			s, err = New(root, db, nil)
+			s, err = New(root, db)
 			if err != nil {
 				t.Fatal(err)
 			}

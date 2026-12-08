@@ -150,7 +150,7 @@ func setupVM(t *testing.T, s *Snapshot) *testVM {
 	if err != nil {
 		t.Fatal(err)
 	}
-	st, err := state.New(block.Root(), state.NewDatabaseWithNodeDB(db, nodes), nil)
+	st, err := state.New(block.Root(), state.NewDatabase(nodes, nil))
 	if err != nil {
 		t.Fatal(err)
 	}
