@@ -7,10 +7,10 @@ Generated from go-ethereum `e0feab521` (2026-11-23).
 | Status | Commits |
 |---|---|
 | `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 172 |
-| `[~]` port open in a go-qrl PR | 58 |
+| `[~]` port open in a go-qrl PR | 59 |
 | `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 152 |
 | `[-]` build, CI, docs or release housekeeping only | 338 |
-| `[ ]` to review and port | 2303 |
+| `[ ]` to review and port | 2302 |
 | **Total** | **3023** |
 
 Flags on commits to port: **consensus** touches state transition, the VM, types, state, trie or chain config; **security?** has a word like crash, panic, DoS or limit in its title. The statuses are a first pass from file paths and references: check each before porting.
@@ -364,7 +364,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#28929](https://github.com/ethereum/go-ethereum/pull/28929) internal/ethapi: fix gas estimation bug in eth_fillTransaction for blob tx `internal/qrlapi`
 - [ ] [#28606](https://github.com/ethereum/go-ethereum/pull/28606) core/txpool/legacypool: use uint256.Int instead of big.Int `core/txpool`, `miner`, `qrl`, `qrl/protocols`
 - [ ] [#28979](https://github.com/ethereum/go-ethereum/pull/28979) internal/ethapi, signer/core: fix documentation-links `internal/qrlapi`, `signer/core`
-- [ ] [#28824](https://github.com/ethereum/go-ethereum/pull/28824) all: remove the dependency from trie to triedb `cmd/qrvm`, `cmd/utils`, `core`, `core/state` **consensus**
+- [~] [#28824](https://github.com/ethereum/go-ethereum/pull/28824) all: remove the dependency from trie to triedb `cmd/qrvm`, `cmd/utils`, `core`, `core/state` **consensus** — cyyber/go-qrl#443
 - [ ] [#28985](https://github.com/ethereum/go-ethereum/pull/28985) cmd/utils: fix merge-breakage in test `cmd/utils`
 - [ ] [#28974](https://github.com/ethereum/go-ethereum/pull/28974) tests: fix goroutine leak related to state snapshot generation `cmd/qrvm`, `core/state`, `qrl/tracers`, `tests` **consensus**
 - [ ] [#28989](https://github.com/ethereum/go-ethereum/pull/28989) ethereum, ethclient: add blob transaction fields in CallMsg `interfaces.go`, `qrlclient`
