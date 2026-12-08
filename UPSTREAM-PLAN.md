@@ -143,6 +143,8 @@ One coherent area, checked together on a devnet (sync, full-outage and limits-fu
 
 ### Phase 4: structural catch-up
 
+**rlp:** cyyber/go-qrl#434 is split into one PR per upstream PR, #449 → #463 (15 stacked); five more it listed were already in go-qrl. **Discovery and netip:** #464 → #471 (#29572 … #29891), with the follow-up fixes #29960 and #30239 being ported on top.
+
 **Status (2026-12-08):** the state interfaces are open on top of #443 as #444 (#29262's pathdb reader) → #445 (#29988) → #446 (#29861) → #447 (#29761) → #448 (#30712). The `netip` migration (#29891) needs the discovery rework first (#29572, #29801, #29827, #29828, #29864, #29836, #29844, #29879), so that chain is being ported in order. **Status (2026-12-08):** the trie/triedb split (#28824) is open as cyyber/go-qrl#443; it conflicts with #357, which adds `ErrStateUnavailable` under the old path.
 
 **Status (2026-12-02):** `rlp` is caught up with go-ethereum master in cyyber/go-qrl#434 (`RawList`, the iterator changes and the rest), which unblocks the per-peer request tracking moved here from Phase 3.
