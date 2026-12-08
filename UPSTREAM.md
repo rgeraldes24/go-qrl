@@ -2305,7 +2305,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33772](https://github.com/ethereum/go-ethereum/pull/33772) rpc,internal/telemetry: fix deferred spanEnd to capture errors via pointer `internal/telemetry`, `rpc`
 - [ ] [#33484](https://github.com/ethereum/go-ethereum/pull/33484) cmd/geth, internal/telemetry: wire OpenTelemetry tracing via CLI flags `cmd/gqrl`, `cmd/keeper`, `cmd/utils`, `core/tracing`
 - [ ] [#33842](https://github.com/ethereum/go-ethereum/pull/33842) internal/download: show progress bar only if server gives length `internal/download`
-- [ ] [#33835](https://github.com/ethereum/go-ethereum/pull/33835) eth/protocols/eth, eth/protocols/snap: delayed p2p message decoding `cmd/devp2p`, `p2p/tracker`, `qrl`, `qrl/downloader` — needs `rlp.RawList` (cyyber/go-qrl#434)
+- [ ] [#33835](https://github.com/ethereum/go-ethereum/pull/33835) eth/protocols/eth, eth/protocols/snap: delayed p2p message decoding `cmd/devp2p`, `p2p/tracker`, `qrl`, `qrl/downloader` — needs `rlp.RawList` (cyyber/go-qrl#452)
 - [ ] [#33780](https://github.com/ethereum/go-ethereum/pull/33780) internal/telemetry: don't create internal spans without parents `internal/telemetry`
 - [-] [#33860](https://github.com/ethereum/go-ethereum/pull/33860) consensus/misc: hardening header verification `consensus/misc` **consensus** — n/a: go-qrl headers always carry a base fee (closed cyyber/go-qrl#337)
 - [ ] [#33521](https://github.com/ethereum/go-ethereum/pull/33521) eth/catalyst: add initial OpenTelemetry tracing for newPayload `cmd/keeper`, `core`, `qrl`, `qrl/catalyst` **consensus**
