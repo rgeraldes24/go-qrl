@@ -126,6 +126,8 @@ All small, independent and the highest value.
 - **Accounts and tools:** keystore event order, scan/delete race and timezone (#36099, #35846, #35245); jsre panic (#36202).
 - **p2p:** 4-in-6 address unwrap (#29944); timeout loop exit (#34743); in-progress inbound dials (#33198); discv4 left running (#33005); FairMix leak (#35298); UPnP refresh (#30265, #31486, #31566); endpoint locality (#29801, #29827, #29844).
 
+**Hardening sweep (2026-12-08):** of 13 small `security?`-flagged fixes outside Phase 1, 9 were already in go-qrl (#28416, #29534, #29535, #29644, #30014, #31711, #32188, #32344, #33545), #32544 and #33193 don't apply, #29020 is blocked on #28398, and #31157 is open as cyyber/go-qrl#437.
+
 ### Phase 3: snap sync and chain repair
 
 **Status (2026-12-02):** open as cyyber/go-qrl#421–#431: rewinding (#29196 → #29245, and #35252 on top of them), `debug_setHead` (#32067 → #35001), the snap-sync head hash (#34912), and the snap-sync fixes #32651, #32900, #28657, #32499 → #33896. #28724 is open as #432. #33370 was already in go-qrl. #35722 is open as #433. Left: #28171, which needs go-qrl's own recovery path, then #28718, which needs its snap-sync status flag. The per-peer request tracking (#33835, then #33940, #35862 and #35904) needs `rlp.RawList` (#33755), so it moves to after that part of Phase 4.
