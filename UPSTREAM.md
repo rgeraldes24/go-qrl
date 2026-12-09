@@ -7,10 +7,10 @@ Generated from go-ethereum `e0feab521` (2026-11-23).
 | Status | Commits |
 |---|---|
 | `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 196 |
-| `[~]` port open in a go-qrl PR | 67 |
+| `[~]` port open in a go-qrl PR | 68 |
 | `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 152 |
 | `[-]` build, CI, docs or release housekeeping only | 338 |
-| `[ ]` to review and port | 2270 |
+| `[ ]` to review and port | 2269 |
 | **Total** | **3023** |
 
 Flags on commits to port: **consensus** touches state transition, the VM, types, state, trie or chain config; **security?** has a word like crash, panic, DoS or limit in its title. The statuses are a first pass from file paths and references: check each before porting.
@@ -431,7 +431,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#29152](https://github.com/ethereum/go-ethereum/pull/29152) core/types: reuse signtx `core/types` **consensus**
 - [ ] [#29149](https://github.com/ethereum/go-ethereum/pull/29149) core: initialize `gasRemaining` with `=` instead of `+=` `core` **consensus**
 - [x] [#29154](https://github.com/ethereum/go-ethereum/pull/29154) rlp: remove a moot todo `rlp` — already in go-qrl
-- [ ] [#28940](https://github.com/ethereum/go-ethereum/pull/28940) core/state, trie/triedb/pathdb: remove storage incomplete flag `core/state`, `trie/triestate`, `triedb/pathdb` **consensus**
+- [~] [#28940](https://github.com/ethereum/go-ethereum/pull/28940) core/state, trie/triedb/pathdb: remove storage incomplete flag `core/state`, `trie/triestate`, `triedb/pathdb` **consensus** — cyyber/go-qrl#482 (pathdb journalVersion 1→2: journal discarded once on upgrade)
 - [ ] [#28945](https://github.com/ethereum/go-ethereum/pull/28945) accounts/usbwallet: use updated hid (only) library `accounts/usbwallet`
 - [ ] [#29166](https://github.com/ethereum/go-ethereum/pull/29166) internal/jsre: format blob fields from hexdecimal to int `internal/jsre`
 - [ ] [#29162](https://github.com/ethereum/go-ethereum/pull/29162) rpc: remove deprecated method "Notifier.Closed" `node`, `p2p/simulations`, `qrl/downloader`, `qrl/filters`
@@ -454,7 +454,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#29198](https://github.com/ethereum/go-ethereum/pull/29198) ethclient/gethclient: add blob transaction fields in toCallArg `qrlclient/gethclient`
 - [ ] [#29183](https://github.com/ethereum/go-ethereum/pull/29183) console: fix the wrong error msg of datadir testcase `console`
 - [ ] [#29207](https://github.com/ethereum/go-ethereum/pull/29207) p2p/simulations/adapters: fix error messages in TestTCPPipeBidirections `p2p/simulations`
-- [~] [#29191](https://github.com/ethereum/go-ethereum/pull/29191) cmd, core, metrics: always report expensive metrics `cmd/gqrl`, `cmd/utils`, `core`, `core/state` **consensus** — cyyber/go-qrl#481
+- [~] [#29191](https://github.com/ethereum/go-ethereum/pull/29191) cmd, core, metrics: always report expensive metrics `cmd/gqrl`, `cmd/utils`, `core`, `core/state` **consensus** — cyyber/go-qrl#481, stacked on #482
 - [-] [#29210](https://github.com/ethereum/go-ethereum/pull/29210) core/txpool/blobpool: return ErrAlreadyKnown for duplicate txs `core/txpool` — n/a
 - [ ] [#29218](https://github.com/ethereum/go-ethereum/pull/29218) core: fix deprecation comment for GenesisAccount `core` **consensus**
 - [-] [#29216](https://github.com/ethereum/go-ethereum/pull/29216) beacon/light/request: fix typos `beacon/light` — n/a
