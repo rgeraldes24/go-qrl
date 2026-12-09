@@ -94,7 +94,7 @@ All small, independent and the highest value.
 
 **Second batch (2026-11-26):** drafts cyyber/go-qrl#381–#391: #29107, #30001, #30011 and #30040 (both stacked on #367), #31928 with its follow-up #32369 (stacked), #33146, #33486, #35821, #35654, #36190. #34827 is ported for the native tracers but held until #352–#354 merge, since its StructLogger hunk touches their file. #29135 (in-memory freezer) is too big for this phase.
 
-**Third batch (2026-11-26):** drafts cyyber/go-qrl#392–#400: #31781, #32557, #33505, #33573, #34745 with its follow-up #34870 (stacked), #35405, #35515, #36046. #34728 was already in go-qrl. Blocked: #35258 and #35551 (later freezer rework), #34642 (pathdb lookup, #30971), #33540 (needs #384 merged and goleak). #29792 needed #28198 and #28483 first; the chain is open as #401 → #402 → #403.
+**Third batch (2026-11-26):** drafts cyyber/go-qrl#392–#400: #31781, #32557, #33505, #33573, #34745 with its follow-up #34870 (stacked), #35405, #35515, #36046. #34728 was already in go-qrl. Blocked: #35258 and #35551 (later freezer rework), #34642 (pathdb lookup, #30971), #33540 (needs #384 merged and goleak). #29792 needed #28198 and #28483 first; #401 and #402 merged; #29792 was then ported on main by cyyber, so #403 was closed.
 
 **Fourth batch (2026-11-27):** drafts cyyber/go-qrl#404–#411: #28560, #31065, #32222, #33428 → #33481 (stacked), and the forkchoice rewind chain #34767 → #35519 → #35804 (stacked; gqrl now rewinds to an older canonical head under 32 blocks, refuses deeper ones with -38006). #35190 is blocked on #31414. Follow-ups #35335 and #35391 (configurable reorg limit) are open as #412 → #413 on #411.
 
