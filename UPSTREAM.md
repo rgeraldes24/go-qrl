@@ -2629,7 +2629,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [x] [#35034](https://github.com/ethereum/go-ethereum/commit/c782197d48f65985a84cb94d6660e23514adcfa5) graphql: limit request body size `graphql` **security?** — cyyber/go-qrl#326 (PR page removed upstream; links the commit)
 - [ ] [#32673](https://github.com/ethereum/go-ethereum/pull/32673) eth/catalyst: import new payload if at genesis, regardless of sync status `qrl/catalyst`
 - [ ] [#34980](https://github.com/ethereum/go-ethereum/pull/34980) p2p/nat: bump pion/stun to v3 to pull in fixed pion/dtls `p2p/nat`
-- [ ] [#35021](https://github.com/ethereum/go-ethereum/pull/35021) cmd/clef, cmd/geth: remove CLI flags that were deprecated for more than a year `cmd/clef`, `cmd/gqrl`, `cmd/utils`, `node`
+- [ ] [#35021](https://github.com/ethereum/go-ethereum/pull/35021) cmd/clef, cmd/geth: remove CLI flags that were deprecated for more than a year `cmd/clef`, `cmd/gqrl`, `cmd/utils`, `node` — `--metrics.expensive` removed early in cyyber/go-qrl#481; the other deprecated flags still to check
 - [ ] [#35037](https://github.com/ethereum/go-ethereum/pull/35037) crypto/ecies: correctly return ErrInvalidMessage `crypto/ecies`
 - [ ] [#35038](https://github.com/ethereum/go-ethereum/pull/35038) rpc: fix method-name matched before maxMethodNameLength `rpc`
 - [ ] [#35055](https://github.com/ethereum/go-ethereum/pull/35055) log: return TerminalHandler write errors from Handle `log`
