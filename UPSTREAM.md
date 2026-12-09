@@ -7,10 +7,10 @@ Generated from go-ethereum `e0feab521` (2026-11-23).
 | Status | Commits |
 |---|---|
 | `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 196 |
-| `[~]` port open in a go-qrl PR | 61 |
+| `[~]` port open in a go-qrl PR | 63 |
 | `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 151 |
 | `[-]` build, CI, docs or release housekeeping only | 338 |
-| `[ ]` to review and port | 2277 |
+| `[ ]` to review and port | 2275 |
 | **Total** | **3023** |
 
 Flags on commits to port: **consensus** touches state transition, the VM, types, state, trie or chain config; **security?** has a word like crash, panic, DoS or limit in its title. The statuses are a first pass from file paths and references: check each before porting.
@@ -1130,7 +1130,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#30650](https://github.com/ethereum/go-ethereum/pull/30650) core/state: enable partial-functional reader (snapshot integration pt 3) `core/state` **consensus**
 - [ ] [#30849](https://github.com/ethereum/go-ethereum/pull/30849) cmd/evm: consolidate evm output switches `cmd/qrvm`, `qrl/tracers`
 - [ ] [#30887](https://github.com/ethereum/go-ethereum/pull/30887) core/vm: remove unnecessary comment `core/vm` **consensus**
-- [ ] [#30814](https://github.com/ethereum/go-ethereum/pull/30814) metrics, cmd/geth: change init-process of metrics `cmd/gqrl`, `cmd/utils`, `core/rawdb`, `core/state` **consensus**
+- [~] [#30814](https://github.com/ethereum/go-ethereum/pull/30814) metrics, cmd/geth: change init-process of metrics `cmd/gqrl`, `cmd/utils`, `core/rawdb`, `core/state` **consensus** — cyyber/go-qrl#476 (keeps metrics.EnabledExpensive; #29191 not ported)
 - [-] [#30872](https://github.com/ethereum/go-ethereum/pull/30872) build: update to Go 1.23.4 — build/CI/docs/release
 - [ ] [#30738](https://github.com/ethereum/go-ethereum/pull/30738) accounts/abi: support unpacking solidity errors `accounts/abi`
 - [ ] [#30891](https://github.com/ethereum/go-ethereum/pull/30891) core/state: remove pointless wrapper functions `core/state` **consensus**
@@ -1336,7 +1336,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#31374](https://github.com/ethereum/go-ethereum/pull/31374) cmd/evm: fix statetest with multi-fork statetest fixtures `cmd/qrvm`
 - [ ] [#31381](https://github.com/ethereum/go-ethereum/pull/31381) tests: update ethereum/tests to v17.0 `tests`
 - [ ] [#31357](https://github.com/ethereum/go-ethereum/pull/31357) cmd/utils: fix geth test issue on OpenBSD `cmd/utils`
-- [ ] [#31400](https://github.com/ethereum/go-ethereum/pull/31400) metrics: spin up meter ticker routine when enabling metric system `metrics`
+- [~] [#31400](https://github.com/ethereum/go-ethereum/pull/31400) metrics: spin up meter ticker routine when enabling metric system `metrics` — cyyber/go-qrl#477, stacked on #476
 - [ ] [#31403](https://github.com/ethereum/go-ethereum/pull/31403) eth/catalyst: fix flaky test `qrl/catalyst`
 - [-] [#31369](https://github.com/ethereum/go-ethereum/pull/31369) go.mod: bump golang.org/x/net from 0.34.0 to 0.36.0 — build/CI/docs/release
 - [ ] [#31316](https://github.com/ethereum/go-ethereum/pull/31316) eth/catalyst: set FeeRecipient in dev mode `cmd/gqrl`, `cmd/utils`, `qrl/catalyst`, `qrlclient/simulated`
