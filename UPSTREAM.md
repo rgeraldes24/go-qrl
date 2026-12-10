@@ -923,7 +923,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#30355](https://github.com/ethereum/go-ethereum/pull/30355) p2p/discover: fix Write method in metered connection `p2p/discover`
 - [ ] [#30349](https://github.com/ethereum/go-ethereum/pull/30349) accounts/abi/bind, ethclient/simulated: check SendTransaction error in tests `accounts/abi`, `qrlclient/simulated`
 - [ ] [#28880](https://github.com/ethereum/go-ethereum/pull/28880) core/state: semantic journalling (part 1) `core/state` **consensus**
-- [ ] [#30175](https://github.com/ethereum/go-ethereum/pull/30175) signer/core/apitypes: support fixed size arrays for EIP-712 typed data `signer/core`
+- [~] [#30175](https://github.com/ethereum/go-ethereum/pull/30175) signer/core/apitypes: support fixed size arrays for EIP-712 typed data `signer/core` — cyyber/go-qrl#506
 - [ ] [#30129](https://github.com/ethereum/go-ethereum/pull/30129) consensus/beacon, core/types: add verkle witness builder `beacon/engine`, `consensus/beacon`, `core`, `core/state` **consensus**
 - [ ] [#30357](https://github.com/ethereum/go-ethereum/pull/30357) trie, core/state: Nyota EIP-6800 & EIP-4762 spec updates `core`, `core/state`, `core/vm`, `trie` **consensus**
 - [ ] [#30364](https://github.com/ethereum/go-ethereum/pull/30364) Include tracerConfig in created tracing test `qrl/tracers`
@@ -1132,7 +1132,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#30887](https://github.com/ethereum/go-ethereum/pull/30887) core/vm: remove unnecessary comment `core/vm` **consensus**
 - [x] [#30814](https://github.com/ethereum/go-ethereum/pull/30814) metrics, cmd/geth: change init-process of metrics `cmd/gqrl`, `cmd/utils`, `core/rawdb`, `core/state` **consensus** — merged as cyyber/go-qrl#476
 - [-] [#30872](https://github.com/ethereum/go-ethereum/pull/30872) build: update to Go 1.23.4 — build/CI/docs/release
-- [ ] [#30738](https://github.com/ethereum/go-ethereum/pull/30738) accounts/abi: support unpacking solidity errors `accounts/abi`
+- [~] [#30738](https://github.com/ethereum/go-ethereum/pull/30738) accounts/abi: support unpacking solidity errors `accounts/abi` — cyyber/go-qrl#505
 - [ ] [#30891](https://github.com/ethereum/go-ethereum/pull/30891) core/state: remove pointless wrapper functions `core/state` **consensus**
 - [ ] [#30855](https://github.com/ethereum/go-ethereum/pull/30855) p2p: fix DiscReason encoding/decoding `p2p`
 - [ ] [#30695](https://github.com/ethereum/go-ethereum/pull/30695) internal/ethapi: add block override to estimateGas `.gitignore`, `graphql`, `internal/qrlapi`, `internal/web3ext`
@@ -1273,7 +1273,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#31224](https://github.com/ethereum/go-ethereum/pull/31224) oss-fuzz: remove deprecated targets `oss-fuzz.sh`
 - [ ] [#31225](https://github.com/ethereum/go-ethereum/pull/31225) p2p/nat: remove test with default servers `p2p/nat`
 - [ ] [#31179](https://github.com/ethereum/go-ethereum/pull/31179) core/types: remove unneeded todo marker `core/types` **consensus**
-- [ ] [#31049](https://github.com/ethereum/go-ethereum/pull/31049) signer/core:  fix encoding of `bytes` nested within array `signer/core`
+- [ ] [#31049](https://github.com/ethereum/go-ethereum/pull/31049) signer/core:  fix encoding of `bytes` nested within array `signer/core` — blocked on #30620 (nested-array encoder)
 - [ ] [#31122](https://github.com/ethereum/go-ethereum/pull/31122) internal/ethapi: fix prev hashes in eth_simulate `internal/qrlapi`
 - [-] [#31218](https://github.com/ethereum/go-ethereum/pull/31218) cmd/clef: improve documentation in readme — build/CI/docs/release
 - [ ] [#31172](https://github.com/ethereum/go-ethereum/pull/31172) build: replace `tenv` linter with `usetesting` `cmd/clef`, `cmd/utils`, `core/txpool`, `crypto`
@@ -1467,7 +1467,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 ## v1.15.10 (2025-04-25): 7 commits, 5 to review
 
 - [-] [263aef9cc4](https://github.com/ethereum/go-ethereum/commit/263aef9cc4) version: begin v1.15.10 release cycle `version` — build/CI/docs/release
-- [ ] [#31441](https://github.com/ethereum/go-ethereum/pull/31441) internal/debug: add debug_setMemoryLimit `internal/debug`, `internal/web3ext`
+- [~] [#31441](https://github.com/ethereum/go-ethereum/pull/31441) internal/debug: add debug_setMemoryLimit `internal/debug`, `internal/web3ext` — cyyber/go-qrl#503
 - [ ] [#31198](https://github.com/ethereum/go-ethereum/pull/31198) ethclient: allow passing AuthorizationList to calls `core`, `interfaces.go`, `internal/qrlapi`, `qrlclient` **consensus**
 - [ ] [#31705](https://github.com/ethereum/go-ethereum/pull/31705) miner: increase default gas limit to 36M `miner` **security?**
 - [ ] [#31706](https://github.com/ethereum/go-ethereum/pull/31706) beacon/params: add mainnet electra config `beacon/params`
@@ -2014,7 +2014,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#32845](https://github.com/ethereum/go-ethereum/pull/32845) core/txpool/legacypool: fix validTxMeter to count transactions `core/txpool`
 - [ ] [#32748](https://github.com/ethereum/go-ethereum/pull/32748) eth/protocols/snap: optimize incHash `qrl/protocols`
 - [ ] [#32596](https://github.com/ethereum/go-ethereum/pull/32596) core/rawdb, triedb/pathdb: introduce trienode history `core/rawdb`, `triedb/pathdb` **consensus**
-- [ ] [#32869](https://github.com/ethereum/go-ethereum/pull/32869) ethclient: add SubscribeTransactionReceipts `interfaces.go`, `qrl/filters`, `qrlclient`
+- [~] [#32869](https://github.com/ethereum/go-ethereum/pull/32869) ethclient: add SubscribeTransactionReceipts `interfaces.go`, `qrl/filters`, `qrlclient` — cyyber/go-qrl#494, stacked on #488
 - [ ] [#32896](https://github.com/ethereum/go-ethereum/pull/32896) node: fix error condition in gzipResponseWriter.init() `node`
 - [ ] [#32882](https://github.com/ethereum/go-ethereum/pull/32882) core/types: optimize MergeBloom by using bitutil `core/types` **consensus**
 - [ ] [#32876](https://github.com/ethereum/go-ethereum/pull/32876) p2p: rm unused var seedMinTableTime `p2p/discover`
@@ -2047,7 +2047,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [~] [#32947](https://github.com/ethereum/go-ethereum/pull/32947) eth/fetcher: remove dangling peers from alternates `qrl/fetcher` — port open
 - [ ] [#32937](https://github.com/ethereum/go-ethereum/pull/32937) triedb/pathdb: fix index out of range panic in decodeSingle `triedb/pathdb` **consensus** **security?**
 - [ ] [#32946](https://github.com/ethereum/go-ethereum/pull/32946) core/types: prealloc map in HashDifference as in TxDifference `core/types` **consensus**
-- [ ] [#32965](https://github.com/ethereum/go-ethereum/pull/32965) eth/filters: avoid rebuild the hash map multi times `qrl/filters`
+- [~] [#32965](https://github.com/ethereum/go-ethereum/pull/32965) eth/filters: avoid rebuild the hash map multi times `qrl/filters` — cyyber/go-qrl#495, stacked on #494
 - [ ] [#32916](https://github.com/ethereum/go-ethereum/pull/32916) core/vm: don't call SetCode after contract creation if initcode didn't return anything `core/vm` **consensus**
 - [ ] [#32816](https://github.com/ethereum/go-ethereum/pull/32816) cmd/keeper: use the ziren keccak precompile `cmd/keeper`, `crypto`
 - [ ] [#32917](https://github.com/ethereum/go-ethereum/pull/32917) params: enable osaka on dev mode `core`, `params` **consensus**
@@ -2102,7 +2102,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33122](https://github.com/ethereum/go-ethereum/pull/33122) rpc: avoid unnecessary RST_STREAM, PING frames sent by client `rpc`
 - [ ] [#33155](https://github.com/ethereum/go-ethereum/pull/33155) core: remove unused peek function in insertIterator `core`
 - [-] [#33161](https://github.com/ethereum/go-ethereum/pull/33161) core/txpool/blobpool: fix benchmarkPoolPending `core/txpool` — n/a
-- [ ] [#33108](https://github.com/ethereum/go-ethereum/pull/33108) eth/filters: further optimize tx hash map in #32965 `qrl/filters`
+- [~] [#33108](https://github.com/ethereum/go-ethereum/pull/33108) eth/filters: further optimize tx hash map in #32965 `qrl/filters` — cyyber/go-qrl#496, stacked on #495
 - [ ] [#33103](https://github.com/ethereum/go-ethereum/pull/33103) triedb/pathdb: fix ID assignment in history inspection `triedb/pathdb` **consensus**
 - [ ] [#33038](https://github.com/ethereum/go-ethereum/pull/33038) eth/syncer: advance safe and finalized block `qrl/syncer`
 - [ ] [#33168](https://github.com/ethereum/go-ethereum/pull/33168)  core: use scheme-aware empty root in flushAlloc `core` **consensus**
@@ -2151,7 +2151,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33058](https://github.com/ethereum/go-ethereum/pull/33058) internal/ethapi: change default tx type to 0x2 `internal/qrlapi`, `qrl/tracers`
 - [ ] [#33330](https://github.com/ethereum/go-ethereum/pull/33330) cmd/utils: fix disabling cache preimages  through config file `cmd/utils`
 - [ ] [#33329](https://github.com/ethereum/go-ethereum/pull/33329) triedb/pathdb: allow single-element history ranges `triedb/pathdb` **consensus**
-- [ ] [#33336](https://github.com/ethereum/go-ethereum/pull/33336) internal/debug: fix log memory limit format `internal/debug` **security?**
+- [~] [#33336](https://github.com/ethereum/go-ethereum/pull/33336) internal/debug: fix log memory limit format `internal/debug` **security?** — cyyber/go-qrl#504, stacked on #503
 - [ ] [#32812](https://github.com/ethereum/go-ethereum/pull/32812) core: log detailed statistics for slow block `cmd/gqrl`, `cmd/utils`, `core`, `core/state` **consensus**
 - [ ] [#33338](https://github.com/ethereum/go-ethereum/pull/33338) cmd/utils: fix handling of boolean flags when they are set to false `cmd/utils`
 - [ ] [#33315](https://github.com/ethereum/go-ethereum/pull/33315) ethdb/pebble: add configuration changes `qrldb/pebble`
@@ -2264,7 +2264,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33704](https://github.com/ethereum/go-ethereum/pull/33704) core/txpool/legacypool: clarify and fix non-executable tx heartbeat `core/txpool`
 - [ ] [#33669](https://github.com/ethereum/go-ethereum/pull/33669) crypto/ecies: fix ECIES invalid-curve handling `crypto/ecies`, `p2p/rlpx`
 - [ ] [#33712](https://github.com/ethereum/go-ethereum/pull/33712) core/state: add bounds check in heap eviction loop `core/state` **consensus**
-- [ ] [#33693](https://github.com/ethereum/go-ethereum/pull/33693) ethclient: fix timeout param for eth_sendRawTransactionSync `internal/qrlapi`, `qrlclient`
+- [~] [#33693](https://github.com/ethereum/go-ethereum/pull/33693) ethclient: fix timeout param for eth_sendRawTransactionSync `internal/qrlapi`, `qrlclient` — cyyber/go-qrl#497, stacked on #496
 - [ ] [#33715](https://github.com/ethereum/go-ethereum/pull/33715) triedb/pathdb: preallocate slices in decodeRestartTrailer `triedb/pathdb` **consensus**
 - [ ] [#32910](https://github.com/ethereum/go-ethereum/pull/32910) signer/core/apitypes: add cell proofs `signer/core`
 - [ ] [#33736](https://github.com/ethereum/go-ethereum/pull/33736) triedb/pathdb: preallocate slices in encode methods `triedb/pathdb` **consensus**
@@ -2299,7 +2299,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33819](https://github.com/ethereum/go-ethereum/pull/33819) triedb/pathdb: return nodeLoc by value to avoid heap allocation `triedb/pathdb` **consensus**
 - [ ] [#33821](https://github.com/ethereum/go-ethereum/pull/33821) eth/tracers: tests for bad block tracing `qrl/tracers`
 - [-] [#33827](https://github.com/ethereum/go-ethereum/pull/33827) internal/era: update eraE type IDs to match spec `internal/era` — n/a
-- [ ] [#33812](https://github.com/ethereum/go-ethereum/pull/33812) node: http2 for JSON-RPC API `node`
+- [~] [#33812](https://github.com/ethereum/go-ethereum/pull/33812) node: http2 for JSON-RPC API `node` — cyyber/go-qrl#501
 - [x] [#33834](https://github.com/ethereum/go-ethereum/pull/33834) rlp: add AppendRaw method to RawList `rlp` — merged as cyyber/go-qrl#454
 - [x] [#33840](https://github.com/ethereum/go-ethereum/pull/33840) rlp: validate and cache element count in RawList `rlp` — merged as cyyber/go-qrl#455
 - [x] [#33841](https://github.com/ethereum/go-ethereum/pull/33841) rlp: add back Iterator.Count, with fixes `rlp`, `trie` **consensus** — merged as cyyber/go-qrl#456
@@ -2352,7 +2352,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33923](https://github.com/ethereum/go-ethereum/pull/33923) core/types: fix transaction pool price-heap comparison `core/txpool`, `core/types` **consensus**
 - [-] [#33893](https://github.com/ethereum/go-ethereum/pull/33893) core/txpool/blobpool: delay announcement of low fee txs `core/txpool` — n/a
 - [ ] [#33908](https://github.com/ethereum/go-ethereum/pull/33908) miner: account for generateWork elapsed time in payload rebuild timer `miner`
-- [ ] [#33922](https://github.com/ethereum/go-ethereum/pull/33922) node: disable http2 for auth API `node`
+- [~] [#33922](https://github.com/ethereum/go-ethereum/pull/33922) node: disable http2 for auth API `node` — cyyber/go-qrl#502, stacked on #501
 - [~] [#33940](https://github.com/ethereum/go-ethereum/pull/33940) p2p/tracker: fix crash in clean when tracker is stopped `p2p/tracker` **security?** — cyyber/go-qrl#479, stacked on #478
 - [-] [16783c167c](https://github.com/ethereum/go-ethereum/commit/16783c167c) version: release go-ethereum v1.17.1 stable `version` — build/CI/docs/release
 
@@ -2658,7 +2658,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#35101](https://github.com/ethereum/go-ethereum/pull/35101) rpc: fix flaky otel tests `rpc`
 - [ ] [#34807](https://github.com/ethereum/go-ethereum/pull/34807) triedb: reconcile stale storage roots in GenerateTrie, add cancel support `cmd/gqrl`, `core/rawdb`, `trie`, `triedb` **consensus**
 - [ ] [#34896](https://github.com/ethereum/go-ethereum/pull/34896) internal/era: update to latest ere spec `cmd/era`, `cmd/gqrl`, `cmd/utils`, `internal/era`
-- [ ] [#35100](https://github.com/ethereum/go-ethereum/pull/35100) internal/ethapi: default block parameter to latest on state methods `internal/qrlapi`, `internal/web3ext`
+- [~] [#35100](https://github.com/ethereum/go-ethereum/pull/35100) internal/ethapi: default block parameter to latest on state methods `internal/qrlapi`, `internal/web3ext` — cyyber/go-qrl#498, stacked on #484
 - [-] [#35099](https://github.com/ethereum/go-ethereum/pull/35099) core/txpool: drop reorged v0 blob sidecars `core/txpool` — n/a
 - [ ] [#35097](https://github.com/ethereum/go-ethereum/pull/35097) build, cmd/geth, signer: remove clef `cmd/clef`, `signer/core`, `signer/rules`
 - [ ] [#35104](https://github.com/ethereum/go-ethereum/pull/35104) cmd/utils: avoid extra newlines when reading era checksums `cmd/utils`
@@ -2879,7 +2879,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#35070](https://github.com/ethereum/go-ethereum/pull/35070) eth/filters: reject GetLogs range with begin > 0 and end == 0 `qrl/filters`
 - [ ] [#34770](https://github.com/ethereum/go-ethereum/pull/34770) cmd/devp2p: add more hive discv5 coverage `cmd/devp2p`
 - [ ] [#33719](https://github.com/ethereum/go-ethereum/pull/33719) common/lru: add metered lru cache variant `metrics`
-- [ ] [#35576](https://github.com/ethereum/go-ethereum/pull/35576) rpc: reject null for required arguments `rpc`
+- [~] [#35576](https://github.com/ethereum/go-ethereum/pull/35576) rpc: reject null for required arguments `rpc` — cyyber/go-qrl#499, stacked on #485
 - [ ] [#35578](https://github.com/ethereum/go-ethereum/pull/35578) common/lru, core/vm: count entry overhead in the precompile cache budget `common/lru`, `core/vm` **consensus**
 - [ ] [#35572](https://github.com/ethereum/go-ethereum/pull/35572) core, eth: improve the blob fetcher `core/txpool`, `qrl/fetcher`
 - [ ] [#35537](https://github.com/ethereum/go-ethereum/pull/35537) eth/protocols/eth: fix deadlock when re-requesting partial receipts `qrl/protocols`
@@ -2902,7 +2902,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#35620](https://github.com/ethereum/go-ethereum/pull/35620) eth/fetcher: correct the comment on announced-size peer drops `qrl/fetcher`
 - [ ] [#35605](https://github.com/ethereum/go-ethereum/pull/35605) ethclient: return NotFound when block tx count is nil `qrlclient`
 - [ ] [#35616](https://github.com/ethereum/go-ethereum/pull/35616) triedb/pathdb: use pathdb prefix for storage clean metric `triedb/pathdb` **consensus**
-- [ ] [#35587](https://github.com/ethereum/go-ethereum/pull/35587) rpc: unescape JSON object keys in fillMessage `rpc`
+- [~] [#35587](https://github.com/ethereum/go-ethereum/pull/35587) rpc: unescape JSON object keys in fillMessage `rpc` — cyyber/go-qrl#500, stacked on #499
 - [ ] [#35601](https://github.com/ethereum/go-ethereum/pull/35601) build, tests: update test fixture `tests`
 - [ ] [#35629](https://github.com/ethereum/go-ethereum/pull/35629) eth/tracers: fix test flaking on 0xEF block hashes `qrl/tracers`
 - [-] [#35624](https://github.com/ethereum/go-ethereum/pull/35624) docs: update mainnet storage requirements — build/CI/docs/release

@@ -185,6 +185,8 @@ Mechanical moves that make every later port simpler. Each lands as its own step 
 
 **Status (2026-12-10):** RPC features open as cyyber/go-qrl#483 (#33709, `blockTimestamp`), #484 (#32591, `qrl_getStorageValues`), #486 (#32697, `transactionReceipts` subscription) → #487 (#32830, `qrl_sendRawTransactionSync`) → #488 (#32929, regenerated config). `debug_clearTxpool` is open as #489 (#30534, `TxPool.Clear`) → #490 (#31020) → #491 (#31228) → #492 (#33347) → #493 (#36146). The Phase 4 rpc decode path (#35518) is open as #485; the encode path (#33969) is left for later, since it adds a dependency.
 
+**Status (2026-12-10, later):** follow-ups open on the RPC ports: #494 (#32869) → #495 (#32965) → #496 (#33108) → #497 (#33693) on #488; #498 (#35100) on #484; #499 (#35576) → #500 (#35587) on #485. Standalone: HTTP/2 #501 (#33812) → #502 (#33922); `debug_setMemoryLimit` #503 (#31441) → #504 (#33336); ABI custom errors #505 (#30738); EIP-712 fixed arrays #506 (#30175). #31049 is blocked on #30620.
+
 ### Phase 7: qrysm and Prysm
 
 The same comparison for qrysm against Prysm, once go-qrl's phases 1–3 are done. Known items already in flight there: attestation rewards (cyyber/qrysm#114, #123), and the late-block cutoff, slow-peer sync and payload body cache (rgeraldes24/qrysm#74, #75, #76).
