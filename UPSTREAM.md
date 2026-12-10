@@ -454,7 +454,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#29198](https://github.com/ethereum/go-ethereum/pull/29198) ethclient/gethclient: add blob transaction fields in toCallArg `qrlclient/gethclient`
 - [ ] [#29183](https://github.com/ethereum/go-ethereum/pull/29183) console: fix the wrong error msg of datadir testcase `console`
 - [ ] [#29207](https://github.com/ethereum/go-ethereum/pull/29207) p2p/simulations/adapters: fix error messages in TestTCPPipeBidirections `p2p/simulations`
-- [~] [#29191](https://github.com/ethereum/go-ethereum/pull/29191) cmd, core, metrics: always report expensive metrics `cmd/gqrl`, `cmd/utils`, `core`, `core/state` **consensus** — cyyber/go-qrl#481
+- [x] [#29191](https://github.com/ethereum/go-ethereum/pull/29191) cmd, core, metrics: always report expensive metrics `cmd/gqrl`, `cmd/utils`, `core`, `core/state` **consensus** — merged as cyyber/go-qrl#481
 - [-] [#29210](https://github.com/ethereum/go-ethereum/pull/29210) core/txpool/blobpool: return ErrAlreadyKnown for duplicate txs `core/txpool` — n/a
 - [ ] [#29218](https://github.com/ethereum/go-ethereum/pull/29218) core: fix deprecation comment for GenesisAccount `core` **consensus**
 - [-] [#29216](https://github.com/ethereum/go-ethereum/pull/29216) beacon/light/request: fix typos `beacon/light` — n/a
@@ -1130,7 +1130,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#30650](https://github.com/ethereum/go-ethereum/pull/30650) core/state: enable partial-functional reader (snapshot integration pt 3) `core/state` **consensus**
 - [ ] [#30849](https://github.com/ethereum/go-ethereum/pull/30849) cmd/evm: consolidate evm output switches `cmd/qrvm`, `qrl/tracers`
 - [ ] [#30887](https://github.com/ethereum/go-ethereum/pull/30887) core/vm: remove unnecessary comment `core/vm` **consensus**
-- [~] [#30814](https://github.com/ethereum/go-ethereum/pull/30814) metrics, cmd/geth: change init-process of metrics `cmd/gqrl`, `cmd/utils`, `core/rawdb`, `core/state` **consensus** — cyyber/go-qrl#476, stacked on #481
+- [x] [#30814](https://github.com/ethereum/go-ethereum/pull/30814) metrics, cmd/geth: change init-process of metrics `cmd/gqrl`, `cmd/utils`, `core/rawdb`, `core/state` **consensus** — merged as cyyber/go-qrl#476
 - [-] [#30872](https://github.com/ethereum/go-ethereum/pull/30872) build: update to Go 1.23.4 — build/CI/docs/release
 - [ ] [#30738](https://github.com/ethereum/go-ethereum/pull/30738) accounts/abi: support unpacking solidity errors `accounts/abi`
 - [ ] [#30891](https://github.com/ethereum/go-ethereum/pull/30891) core/state: remove pointless wrapper functions `core/state` **consensus**
@@ -1336,7 +1336,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#31374](https://github.com/ethereum/go-ethereum/pull/31374) cmd/evm: fix statetest with multi-fork statetest fixtures `cmd/qrvm`
 - [ ] [#31381](https://github.com/ethereum/go-ethereum/pull/31381) tests: update ethereum/tests to v17.0 `tests`
 - [ ] [#31357](https://github.com/ethereum/go-ethereum/pull/31357) cmd/utils: fix geth test issue on OpenBSD `cmd/utils`
-- [~] [#31400](https://github.com/ethereum/go-ethereum/pull/31400) metrics: spin up meter ticker routine when enabling metric system `metrics` — cyyber/go-qrl#477, stacked on #476
+- [x] [#31400](https://github.com/ethereum/go-ethereum/pull/31400) metrics: spin up meter ticker routine when enabling metric system `metrics` — on main as d7510a9c85 (pushed with cyyber/go-qrl#127; #477 closed)
 - [ ] [#31403](https://github.com/ethereum/go-ethereum/pull/31403) eth/catalyst: fix flaky test `qrl/catalyst`
 - [-] [#31369](https://github.com/ethereum/go-ethereum/pull/31369) go.mod: bump golang.org/x/net from 0.34.0 to 0.36.0 — build/CI/docs/release
 - [ ] [#31316](https://github.com/ethereum/go-ethereum/pull/31316) eth/catalyst: set FeeRecipient in dev mode `cmd/gqrl`, `cmd/utils`, `qrl/catalyst`, `qrlclient/simulated`
@@ -2275,7 +2275,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33323](https://github.com/ethereum/go-ethereum/pull/33323) crypto/keccak: vendor in golang.org/x/crypto/sha3 `accounts`, `cmd/qrvm`, `common`, `consensus/clique` **consensus**
 - [ ] [#33701](https://github.com/ethereum/go-ethereum/pull/33701) core/txpool/legacypool: reduce unnecessary allocations during add `core/txpool`
 - [ ] [#33748](https://github.com/ethereum/go-ethereum/pull/33748) metrics: add missing GaugeInfo case in GetAll() `metrics`
-- [~] [#33755](https://github.com/ethereum/go-ethereum/pull/33755) rlp: add RawList for working with un-decoded lists `rlp` — cyyber/go-qrl#452, stacked on #451
+- [x] [#33755](https://github.com/ethereum/go-ethereum/pull/33755) rlp: add RawList for working with un-decoded lists `rlp` — merged as cyyber/go-qrl#452
 - [ ] [#33007](https://github.com/ethereum/go-ethereum/pull/33007) internal/ethapi: fix error code for revert in eth_simulateV1 `internal/qrlapi`
 - [-] [#33775](https://github.com/ethereum/go-ethereum/pull/33775) core/txpool/blobpool: reset counters and gapped on Clear `core/txpool` — n/a
 - [ ] [#33749](https://github.com/ethereum/go-ethereum/pull/33749) metrics: add missing ResettingTimer case in GetAll() `metrics`
@@ -2293,19 +2293,19 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#33803](https://github.com/ethereum/go-ethereum/pull/33803) trie: fix embedded node size validation `trie` **consensus**
 - [ ] [#31510](https://github.com/ethereum/go-ethereum/pull/31510) ethclient/gethclient: callTracer methods `qrlclient/gethclient`
 - [ ] [#33807](https://github.com/ethereum/go-ethereum/pull/33807) trie/bintrie: use correct key mapping in GetStorage and DeleteStorage `trie/bintrie` **consensus**
-- [~] [#33818](https://github.com/ethereum/go-ethereum/pull/33818) rlp: return Iterator as non-pointer `rlp` — cyyber/go-qrl#453, stacked on #452
+- [x] [#33818](https://github.com/ethereum/go-ethereum/pull/33818) rlp: return Iterator as non-pointer `rlp` — merged as cyyber/go-qrl#453
 - [ ] [#33820](https://github.com/ethereum/go-ethereum/pull/33820) cmd/evm/internal/t8ntool, core/rawdb: fix RLP iterator error handling `cmd/qrvm`, `core/rawdb`
 - [ ] [#33819](https://github.com/ethereum/go-ethereum/pull/33819) triedb/pathdb: return nodeLoc by value to avoid heap allocation `triedb/pathdb` **consensus**
 - [ ] [#33821](https://github.com/ethereum/go-ethereum/pull/33821) eth/tracers: tests for bad block tracing `qrl/tracers`
 - [-] [#33827](https://github.com/ethereum/go-ethereum/pull/33827) internal/era: update eraE type IDs to match spec `internal/era` — n/a
 - [ ] [#33812](https://github.com/ethereum/go-ethereum/pull/33812) node: http2 for JSON-RPC API `node`
-- [~] [#33834](https://github.com/ethereum/go-ethereum/pull/33834) rlp: add AppendRaw method to RawList `rlp` — cyyber/go-qrl#454, stacked on #453
-- [~] [#33840](https://github.com/ethereum/go-ethereum/pull/33840) rlp: validate and cache element count in RawList `rlp` — cyyber/go-qrl#455, stacked on #454
-- [~] [#33841](https://github.com/ethereum/go-ethereum/pull/33841) rlp: add back Iterator.Count, with fixes `rlp`, `trie` **consensus** — cyyber/go-qrl#456, stacked on #455
+- [x] [#33834](https://github.com/ethereum/go-ethereum/pull/33834) rlp: add AppendRaw method to RawList `rlp` — merged as cyyber/go-qrl#454
+- [x] [#33840](https://github.com/ethereum/go-ethereum/pull/33840) rlp: validate and cache element count in RawList `rlp` — merged as cyyber/go-qrl#455
+- [x] [#33841](https://github.com/ethereum/go-ethereum/pull/33841) rlp: add back Iterator.Count, with fixes `rlp`, `trie` **consensus** — merged as cyyber/go-qrl#456
 - [ ] [#33772](https://github.com/ethereum/go-ethereum/pull/33772) rpc,internal/telemetry: fix deferred spanEnd to capture errors via pointer `internal/telemetry`, `rpc`
 - [ ] [#33484](https://github.com/ethereum/go-ethereum/pull/33484) cmd/geth, internal/telemetry: wire OpenTelemetry tracing via CLI flags `cmd/gqrl`, `cmd/keeper`, `cmd/utils`, `core/tracing`
 - [ ] [#33842](https://github.com/ethereum/go-ethereum/pull/33842) internal/download: show progress bar only if server gives length `internal/download`
-- [~] [#33835](https://github.com/ethereum/go-ethereum/pull/33835) eth/protocols/eth, eth/protocols/snap: delayed p2p message decoding `cmd/devp2p`, `p2p/tracker`, `qrl`, `qrl/downloader` — cyyber/go-qrl#478, stacked on #463 (eth/69 and eth/70 parts n/a)
+- [~] [#33835](https://github.com/ethereum/go-ethereum/pull/33835) eth/protocols/eth, eth/protocols/snap: delayed p2p message decoding `cmd/devp2p`, `p2p/tracker`, `qrl`, `qrl/downloader` — cyyber/go-qrl#478 (eth/69 and eth/70 parts n/a)
 - [ ] [#33780](https://github.com/ethereum/go-ethereum/pull/33780) internal/telemetry: don't create internal spans without parents `internal/telemetry`
 - [-] [#33860](https://github.com/ethereum/go-ethereum/pull/33860) consensus/misc: hardening header verification `consensus/misc` **consensus** — n/a: go-qrl headers always carry a base fee (closed cyyber/go-qrl#337)
 - [ ] [#33521](https://github.com/ethereum/go-ethereum/pull/33521) eth/catalyst: add initial OpenTelemetry tracing for newPayload `cmd/keeper`, `core`, `qrl`, `qrl/catalyst` **consensus**
@@ -2409,10 +2409,10 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#34036](https://github.com/ethereum/go-ethereum/pull/34036) core/history: refactor pruning configuration `cmd/gqrl`, `cmd/workload`, `core`, `core/history` **consensus**
 - [ ] [#34044](https://github.com/ethereum/go-ethereum/pull/34044) build: fix missing '!' in shebang of generated oss-fuzz scripts `oss-fuzz.sh`
 - [ ] [#33763](https://github.com/ethereum/go-ethereum/pull/33763) eth/filters: rangeLogs should error on invalid block range `qrl/filters`
-- [~] [#34048](https://github.com/ethereum/go-ethereum/pull/34048) rlp: add AppendList method to RawList `rlp` — cyyber/go-qrl#457, stacked on #456
+- [x] [#34048](https://github.com/ethereum/go-ethereum/pull/34048) rlp: add AppendList method to RawList `rlp` — merged as cyyber/go-qrl#457
 - [ ] [#34051](https://github.com/ethereum/go-ethereum/pull/34051) cmd: add support for enumerating a single storage trie `cmd/gqrl`, `cmd/utils`
 - [ ] [#33648](https://github.com/ethereum/go-ethereum/pull/33648) core/vm: rework gas measurement for call variants `core/vm` **consensus**
-- [~] [#34052](https://github.com/ethereum/go-ethereum/pull/34052) rlp: add Size method to EncoderBuffer `rlp` — cyyber/go-qrl#458, stacked on #457
+- [x] [#34052](https://github.com/ethereum/go-ethereum/pull/34052) rlp: add Size method to EncoderBuffer `rlp` — merged as cyyber/go-qrl#458
 - [x] [#33198](https://github.com/ethereum/go-ethereum/pull/33198) p2p: track in-progress inbound node IDs `p2p` — cyyber/go-qrl#420
 - [ ] [#34022](https://github.com/ethereum/go-ethereum/pull/34022) core/state: bypass per-account updateTrie in IntermediateRoot for binary trie `core/state` **consensus**
 - [ ] [#34056](https://github.com/ethereum/go-ethereum/pull/34056) trie/bintrie: fix NodeIterator Empty node handling and expose tree accessors `trie/bintrie` **consensus**
@@ -2510,7 +2510,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#34786](https://github.com/ethereum/go-ethereum/pull/34786) core: pre-allocate the receipt slice `core` **consensus**
 - [ ] [#34780](https://github.com/ethereum/go-ethereum/pull/34780) core/state: use address hash cache if available `core/state` **consensus**
 - [ ] [#34776](https://github.com/ethereum/go-ethereum/pull/34776) core: track the state access footprint `core/state`, `core/types`, `core/vm` **consensus**
-- [~] [#34742](https://github.com/ethereum/go-ethereum/pull/34742) .github: add windows runner `rlp/rlpgen` — cyyber/go-qrl#459 (rlp test skip; no Windows CI in go-qrl), stacked on #458
+- [x] [#34742](https://github.com/ethereum/go-ethereum/pull/34742) .github: add windows runner `rlp/rlpgen` — merged as cyyber/go-qrl#459 (rlp test skip; no Windows CI in go-qrl)
 - [ ] [#34784](https://github.com/ethereum/go-ethereum/pull/34784) accounts/usbwallet: revert github.com/karalabe/hid to fix freebsd build `accounts/usbwallet`
 - [-] [#34793](https://github.com/ethereum/go-ethereum/pull/34793) .gitea: add installer and archive steps for windows — build/CI/docs/release
 - [ ] [#34781](https://github.com/ethereum/go-ethereum/pull/34781) cmd/devp2p: fix disconnect decoding in rlpx ping `cmd/devp2p`
@@ -2667,7 +2667,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [~] [#33540](https://github.com/ethereum/go-ethereum/pull/33540) core/state/snapshot: snapshot generation shutdown race condition `cmd/keeper`, `core/state` **consensus** — cyyber/go-qrl#442 (adds go.uber.org/goleak v1.3.0 as a test dependency)
 - [ ] [#35110](https://github.com/ethereum/go-ethereum/pull/35110) core/types/bal: improve the bal validation `core/types` **consensus**
 - [~] [#35106](https://github.com/ethereum/go-ethereum/pull/35106) accounts/abi: array-parse error reports the wrong character `accounts/abi` — port open
-- [~] [#35121](https://github.com/ethereum/go-ethereum/pull/35121) accounts/abi, core, metrics, miner, rlp, signer, triedb: fix all incorrect variable usages in error strings `accounts/abi`, `core`, `metrics`, `miner` **consensus** — cyyber/go-qrl#460 (fixes for files go-qrl has), stacked on #459
+- [x] [#35121](https://github.com/ethereum/go-ethereum/pull/35121) accounts/abi, core, metrics, miner, rlp, signer, triedb: fix all incorrect variable usages in error strings `accounts/abi`, `core`, `metrics`, `miner` **consensus** — merged as cyyber/go-qrl#460 (fixes for files go-qrl has)
 - [ ] [#35125](https://github.com/ethereum/go-ethereum/pull/35125) cmd/devp2p: swap want and got `cmd/devp2p`
 - [ ] [#35116](https://github.com/ethereum/go-ethereum/pull/35116) cmd/utils: validates trimmed string but parses the untrimmed one `cmd/utils`
 - [ ] [#35122](https://github.com/ethereum/go-ethereum/pull/35122) eth/protocols/eth: track announced tx hashes only after send `qrl/protocols`
@@ -3121,7 +3121,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#36139](https://github.com/ethereum/go-ethereum/pull/36139) core/rawdb: take the read lock in chainFreezer.ReadAncients `core/rawdb`
 - [x] [#35846](https://github.com/ethereum/go-ethereum/pull/35846) accounts/keystore: fix the race between key scan and delete `accounts/keystore` — cyyber/go-qrl#378
 - [-] [#36148](https://github.com/ethereum/go-ethereum/pull/36148) .github/workflows: run the PR format check on reopened PRs — build/CI/docs/release
-- [~] [#36129](https://github.com/ethereum/go-ethereum/pull/36129) rlp/rlpgen: consume empty value when decoding nil pointer `rlp/rlpgen` — cyyber/go-qrl#461, stacked on #460
+- [x] [#36129](https://github.com/ethereum/go-ethereum/pull/36129) rlp/rlpgen: consume empty value when decoding nil pointer `rlp/rlpgen` — merged as cyyber/go-qrl#461
 - [ ] [#36140](https://github.com/ethereum/go-ethereum/pull/36140) eth/fetcher: forget blob txs that have no announcer left `qrl/fetcher`
 - [ ] [#36105](https://github.com/ethereum/go-ethereum/pull/36105) eth/protocols/eth: validate all receipt blocks against gasUsed `qrl/downloader`, `qrl/protocols`
 - [-] [#35879](https://github.com/ethereum/go-ethereum/pull/35879) beacon/light/sync: drop a rejected committee update response from the queue `beacon/light` — n/a
@@ -3142,3 +3142,5 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [x] [#36202](https://github.com/ethereum/go-ethereum/commit/2a2cbe3b4ec21de8b00538f4ec51e1157d871175) internal/jsre: fix panic printing objects without a constructor `internal/jsre` **security?** — cyyber/go-qrl#380 (PR page removed upstream; links the commit)
 - [ ] [#36186](https://github.com/ethereum/go-ethereum/pull/36186) internal/ethapi: fix receipts for equal transaction hashes in eth_simulateV1 `internal/qrlapi`
 - [ ] [#36183](https://github.com/ethereum/go-ethereum/pull/36183) internal/ethapi: fix tx.from for equal transaction hashes in eth_simulateV1 `internal/qrlapi`
+- [x] [#36104](https://github.com/ethereum/go-ethereum/pull/36104) rlp: avoid reader allocation in DecodeBytes `rlp` — merged as cyyber/go-qrl#462
+- [x] [#36274](https://github.com/ethereum/go-ethereum/pull/36274) rlp/rlpgen: load types from source instead of export data `rlp/rlpgen` — merged as cyyber/go-qrl#463
