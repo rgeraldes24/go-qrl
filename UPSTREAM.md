@@ -1086,7 +1086,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [#30742](https://github.com/ethereum/go-ethereum/pull/30742) build: upgrade -dlgo version to Go 1.23.3 — build/CI/docs/release
 - [ ] [#30767](https://github.com/ethereum/go-ethereum/pull/30767) core: fix typos `core`, `core/state` **consensus**
 - [ ] [#30296](https://github.com/ethereum/go-ethereum/pull/30296) all: remove kilic dependency from bls12381 fuzzers `oss-fuzz.sh`, `tests/fuzzers`
-- [ ] [#30534](https://github.com/ethereum/go-ethereum/pull/30534) core/txpool, eth/catalyst: clear transaction pool in Rollback `core/txpool`, `qrl/catalyst`
+- [~] [#30534](https://github.com/ethereum/go-ethereum/pull/30534) core/txpool, eth/catalyst: clear transaction pool in Rollback `core/txpool`, `qrl/catalyst` — cyyber/go-qrl#489
 - [ ] [#30384](https://github.com/ethereum/go-ethereum/pull/30384) rpc: run tests in parallel `rpc`
 - [-] [c64cf28f9c](https://github.com/ethereum/go-ethereum/commit/c64cf28f9c) version: go-ethereum v1.14.12 stable `version` — build/CI/docs/release
 - [-] [66d8185aad](https://github.com/ethereum/go-ethereum/commit/66d8185aad) version: begin v1.14.13 release cycle `version` — build/CI/docs/release
@@ -1174,7 +1174,8 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#31025](https://github.com/ethereum/go-ethereum/pull/31025) eth/gasprice: ensure cache purging goroutine terminates with subscription `qrl/gasprice`
 - [ ] [#31010](https://github.com/ethereum/go-ethereum/pull/31010) beacon/engine: check for empty requests `qrl/catalyst`
 - [ ] [#31029](https://github.com/ethereum/go-ethereum/pull/31029) core: use sync.Once for SenderCacher initialization `core`, `core/txpool` **consensus**
-- [ ] [#31020](https://github.com/ethereum/go-ethereum/pull/31020) core/txpool/legacypool: ensure pending nonces are reset by SubPool.Clear `core/txpool`, `qrlclient/simulated`
+- [~] [#31020](https://github.com/ethereum/go-ethereum/pull/31020) core/txpool/legacypool: ensure pending nonces are reset by SubPool.Clear `core/txpool`, `qrlclient/simulated` — cyyber/go-qrl#490, stacked on #489
+- [~] [#31228](https://github.com/ethereum/go-ethereum/pull/31228) eth/catalyst: force sync of txpool before clearing subpools in Rollback `core/txpool` — cyyber/go-qrl#491, stacked on #490 (merge commit, not in the squash list)
 - [-] [#31007](https://github.com/ethereum/go-ethereum/pull/31007) core/tracing: document `OnCodeChange` now being called from SelfDestruct — build/CI/docs/release
 - [ ] [#30107](https://github.com/ethereum/go-ethereum/pull/30107) all: implement state history v2 `cmd/gqrl`, `cmd/qrvm`, `core`, `core/state` **consensus**
 - [ ] [#31038](https://github.com/ethereum/go-ethereum/pull/31038) ethdb/memorydb: faster DeleteRange `qrldb/memorydb`
@@ -2672,7 +2673,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#35116](https://github.com/ethereum/go-ethereum/pull/35116) cmd/utils: validates trimmed string but parses the untrimmed one `cmd/utils`
 - [ ] [#35122](https://github.com/ethereum/go-ethereum/pull/35122) eth/protocols/eth: track announced tx hashes only after send `qrl/protocols`
 - [ ] [#35112](https://github.com/ethereum/go-ethereum/pull/35112) beacon/engine: only print the bad hash on error `beacon/engine`
-- [ ] [#33347](https://github.com/ethereum/go-ethereum/pull/33347) eth: add debug_clearTxpool api `internal/web3ext`, `qrl` — blocked on #30534 (TxPool.Clear)
+- [~] [#33347](https://github.com/ethereum/go-ethereum/pull/33347) eth: add debug_clearTxpool api `internal/web3ext`, `qrl` — cyyber/go-qrl#492, stacked on #491
 - [ ] [#35130](https://github.com/ethereum/go-ethereum/pull/35130) eth: fix borked test introduced in merging #33347 `qrl`
 - [ ] [#35111](https://github.com/ethereum/go-ethereum/pull/35111) node: fix wrong status code in ws `node`
 - [ ] [#35008](https://github.com/ethereum/go-ethereum/pull/35008) all: fix all typos, as reported by crates-ci/typos `accounts/abi`, `cmd/devp2p`, `core`, `core/filtermaps` **consensus**
@@ -3117,7 +3118,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#36123](https://github.com/ethereum/go-ethereum/pull/36123) core/vm/gen: test that the dispatch's handler calls are inlined `core/vm` **consensus**
 - [ ] [#36132](https://github.com/ethereum/go-ethereum/pull/36132) crypto: reject recovery ids above 3 in nocgo ecrecover `crypto`
 - [ ] [#36138](https://github.com/ethereum/go-ethereum/pull/36138) cmd/geth: accept the removed BinTrieGroupDepth config field `cmd/gqrl`
-- [ ] [#36146](https://github.com/ethereum/go-ethereum/pull/36146) internal/web3ext: move clearTxpool to the debug namespace `internal/web3ext` — blocked on #33347
+- [~] [#36146](https://github.com/ethereum/go-ethereum/pull/36146) internal/web3ext: move clearTxpool to the debug namespace `internal/web3ext` — cyyber/go-qrl#493, stacked on #492
 - [ ] [#36139](https://github.com/ethereum/go-ethereum/pull/36139) core/rawdb: take the read lock in chainFreezer.ReadAncients `core/rawdb`
 - [x] [#35846](https://github.com/ethereum/go-ethereum/pull/35846) accounts/keystore: fix the race between key scan and delete `accounts/keystore` — cyyber/go-qrl#378
 - [-] [#36148](https://github.com/ethereum/go-ethereum/pull/36148) .github/workflows: run the PR format check on reopened PRs — build/CI/docs/release
