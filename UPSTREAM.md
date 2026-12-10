@@ -284,7 +284,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#28725](https://github.com/ethereum/go-ethereum/pull/28725) cmd/geth: make it possible to autopilot removedb `cmd/gqrl`
 - [ ] [#28764](https://github.com/ethereum/go-ethereum/pull/28764) accounts/abi: fix bigInt topic encoding `accounts/abi`
 - [ ] [#28780](https://github.com/ethereum/go-ethereum/pull/28780) cmd/geth: update log test data `cmd/gqrl`
-- [ ] [#28202](https://github.com/ethereum/go-ethereum/pull/28202) ethclient/simulated: implement new sim backend `accounts/abi`, `interfaces.go`, `qrl/catalyst`, `qrlclient/simulated`
+- [~] [#28202](https://github.com/ethereum/go-ethereum/pull/28202) ethclient/simulated: implement new sim backend `accounts/abi`, `interfaces.go`, `qrl/catalyst`, `qrlclient/simulated` — cyyber/go-qrl#507
 - [-] [4f825318ea](https://github.com/ethereum/go-ethereum/commit/4f825318ea) params: go-ethereum v1.13.9 stable `params` — build/CI/docs/release
 - [-] [daa2e5d6a6](https://github.com/ethereum/go-ethereum/commit/daa2e5d6a6) params: begin v1.13.10 release cycle `params` — build/CI/docs/release
 - [-] [a162091e8f](https://github.com/ethereum/go-ethereum/commit/a162091e8f) version: release v1.13.10 to fix bad tag `params` — build/CI/docs/release
@@ -293,7 +293,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#28782](https://github.com/ethereum/go-ethereum/pull/28782) eth: minor change of config-accessor `qrl`
 - [ ] [#28798](https://github.com/ethereum/go-ethereum/pull/28798) cmd: fix typos `cmd/devp2p`, `cmd/qrvm`
 - [-] [#28800](https://github.com/ethereum/go-ethereum/pull/28800) build: fix typo in comment — build/CI/docs/release
-- [ ] [#28799](https://github.com/ethereum/go-ethereum/pull/28799) accounts, ethclient: minor tweaks on the new simulated backend `accounts/abi`, `qrlclient/simulated`
+- [~] [#28799](https://github.com/ethereum/go-ethereum/pull/28799) accounts, ethclient: minor tweaks on the new simulated backend `accounts/abi`, `qrlclient/simulated` — cyyber/go-qrl#508, stacked on #507
 - [ ] [#28801](https://github.com/ethereum/go-ethereum/pull/28801) cmd/geth, internal/debug: get rid of by-default log config `cmd/gqrl`, `internal/debug`
 - [ ] [#28794](https://github.com/ethereum/go-ethereum/pull/28794) cmd/devp2p/internal/ethtest: skip large tx test on github build `cmd/devp2p`, `internal/utesting`
 - [ ] [#28787](https://github.com/ethereum/go-ethereum/pull/28787) p2p/dnsdisc: use strings.Cut over strings.IndexByte `p2p/dnsdisc`
@@ -322,7 +322,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#28849](https://github.com/ethereum/go-ethereum/pull/28849) core/state/snapshot: use AddHash/ContainHash instead of Hasher interface `core/state` **consensus**
 - [ ] [#28860](https://github.com/ethereum/go-ethereum/pull/28860) core/vm: fix misleading comment `core/vm` **consensus**
 - [ ] [#28230](https://github.com/ethereum/go-ethereum/pull/28230) eth/catalyst: add timestamp checks to fcu and new payload and improve param checks `params`, `params/forks`, `qrl/catalyst` **consensus**
-- [ ] [#28837](https://github.com/ethereum/go-ethereum/pull/28837) core/txpool, eth/catalyst: fix racy simulator due to txpool background reset `core/txpool`, `qrl/catalyst`
+- [~] [#28837](https://github.com/ethereum/go-ethereum/pull/28837) core/txpool, eth/catalyst: fix racy simulator due to txpool background reset `core/txpool`, `qrl/catalyst` — cyyber/go-qrl#509, stacked on #508 (sealBlock hunk; rest already in go-qrl)
 - [ ] [#28857](https://github.com/ethereum/go-ethereum/pull/28857) core: move tx indexer to its own file `core`, `internal/qrlapi` **consensus**
 - [ ] [#28246](https://github.com/ethereum/go-ethereum/pull/28246) eth/catalyst: prefix payload id with version `beacon/engine`, `miner`, `qrl/catalyst`
 - [ ] [#28864](https://github.com/ethereum/go-ethereum/pull/28864) ethclient: fix flaky test `qrlclient`
@@ -504,7 +504,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#29047](https://github.com/ethereum/go-ethereum/pull/29047) metrics/influxdb: skip float64-precision-dependent tests on arm64 `metrics/influxdb`
 - [ ] [#29320](https://github.com/ethereum/go-ethereum/pull/29320) eth: fix typo `qrl`
 - [ ] [#29314](https://github.com/ethereum/go-ethereum/pull/29314) all: remove dependency on golang.org/exp `accounts/keystore`, `cmd/devp2p`, `common/prque`, `consensus/clique` **consensus**
-- [ ] [#29316](https://github.com/ethereum/go-ethereum/pull/29316) ethclient/simulated: clean up Node resources when simulated backend is closed `qrl`, `qrlclient/simulated`
+- [~] [#29316](https://github.com/ethereum/go-ethereum/pull/29316) ethclient/simulated: clean up Node resources when simulated backend is closed `qrl`, `qrlclient/simulated` — cyyber/go-qrl#510, stacked on #509
 - [-] [#29308](https://github.com/ethereum/go-ethereum/pull/29308) beacon/light/api: improve handling of event stream setup failures `beacon/light` — n/a
 - [-] [#29335](https://github.com/ethereum/go-ethereum/pull/29335) beacon/blsync: fixed blsync command line params `beacon/blsync` — n/a
 - [ ] [#29339](https://github.com/ethereum/go-ethereum/pull/29339) Removes some leftover `err` check `internal/qrlapi`
@@ -1086,7 +1086,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [#30742](https://github.com/ethereum/go-ethereum/pull/30742) build: upgrade -dlgo version to Go 1.23.3 — build/CI/docs/release
 - [ ] [#30767](https://github.com/ethereum/go-ethereum/pull/30767) core: fix typos `core`, `core/state` **consensus**
 - [ ] [#30296](https://github.com/ethereum/go-ethereum/pull/30296) all: remove kilic dependency from bls12381 fuzzers `oss-fuzz.sh`, `tests/fuzzers`
-- [~] [#30534](https://github.com/ethereum/go-ethereum/pull/30534) core/txpool, eth/catalyst: clear transaction pool in Rollback `core/txpool`, `qrl/catalyst` — cyyber/go-qrl#489
+- [~] [#30534](https://github.com/ethereum/go-ethereum/pull/30534) core/txpool, eth/catalyst: clear transaction pool in Rollback `core/txpool`, `qrl/catalyst` — cyyber/go-qrl#489, stacked on #510
 - [ ] [#30384](https://github.com/ethereum/go-ethereum/pull/30384) rpc: run tests in parallel `rpc`
 - [-] [c64cf28f9c](https://github.com/ethereum/go-ethereum/commit/c64cf28f9c) version: go-ethereum v1.14.12 stable `version` — build/CI/docs/release
 - [-] [66d8185aad](https://github.com/ethereum/go-ethereum/commit/66d8185aad) version: begin v1.14.13 release cycle `version` — build/CI/docs/release
