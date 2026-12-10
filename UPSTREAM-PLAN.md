@@ -183,6 +183,8 @@ Mechanical moves that make every later port simpler. Each lands as its own step 
   - **Databases:** `db inspect-trie`, `inspect-history` and the other database tools (#28892).
   - **qrvm:** runners and flags (#33800, #36111, #32824, #34732, #34733); `devp2p` discovery commands (#35254).
 
+**Status (2026-12-10):** RPC features open as cyyber/go-qrl#483 (#33709, `blockTimestamp`), #484 (#32591, `qrl_getStorageValues`), #486 (#32697, `transactionReceipts` subscription) → #487 (#32830, `qrl_sendRawTransactionSync`) → #488 (#32929, regenerated config). `debug_clearTxpool` (#33347, #36146) is blocked on #30534 (`TxPool.Clear`). The Phase 4 rpc decode path (#35518) is open as #485; the encode path (#33969) is left for later, since it adds a dependency.
+
 ### Phase 7: qrysm and Prysm
 
 The same comparison for qrysm against Prysm, once go-qrl's phases 1–3 are done. Known items already in flight there: attestation rewards (cyyber/qrysm#114, #123), and the late-block cutoff, slow-peer sync and payload body cache (rgeraldes24/qrysm#74, #75, #76).
