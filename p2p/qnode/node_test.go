@@ -73,6 +73,7 @@ func TestNodeEndpoints(t *testing.T) {
 		wantIP  netip.Addr
 		wantUDP int
 		wantTCP int
+		wantDNS string
 	}
 	tests := []endpointTest{
 		{
@@ -89,6 +90,7 @@ func TestNodeEndpoints(t *testing.T) {
 				r.Set(qnr.UDP(9000))
 				return SignNull(&r, id)
 			}(),
+			wantUDP: 9000,
 		},
 		{
 			name: "tcp-only",
@@ -97,6 +99,7 @@ func TestNodeEndpoints(t *testing.T) {
 				r.Set(qnr.TCP(9000))
 				return SignNull(&r, id)
 			}(),
+			wantTCP: 9000,
 		},
 		{
 			name: "ipv4-only-loopback",
@@ -209,6 +212,19 @@ func TestNodeEndpoints(t *testing.T) {
 			wantIP:  netip.MustParseAddr("192.168.2.2"),
 			wantUDP: 30304,
 		},
+		{
+			name: "dns-only",
+			node: func() *Node {
+				var r qnr.Record
+				r.Set(qnr.UDP(30303))
+				r.Set(qnr.TCP(30303))
+				n := SignNull(&r, id).WithHostname("example.com")
+				return n
+			}(),
+			wantTCP: 30303,
+			wantUDP: 30303,
+			wantDNS: "example.com",
+		},
 	}
 
 	for _, test := range tests {
@@ -221,6 +237,9 @@ func TestNodeEndpoints(t *testing.T) {
 			}
 			if test.wantTCP != test.node.TCP() {
 				t.Errorf("node has wrong TCP port %d, want %d", test.node.TCP(), test.wantTCP)
+			}
+			if test.wantDNS != test.node.Hostname() {
+				t.Errorf("node has wrong DNS name %s, want %s", test.node.Hostname(), test.wantDNS)
 			}
 		})
 	}
