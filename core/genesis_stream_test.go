@@ -30,6 +30,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
@@ -67,7 +68,7 @@ func assertStreamedState(t *testing.T, db qrldb.Database, tdb *trie.Database, g 
 		t.Fatal(err)
 	}
 	for address, account := range g.Alloc {
-		if !s.Exist(address) || s.GetBalance(address).Cmp(account.Balance) != 0 || s.GetNonce(address) != account.Nonce || !bytes.Equal(s.GetCode(address), account.Code) {
+		if !s.Exist(address) || s.GetBalance(address).ToBig().Cmp(account.Balance) != 0 || s.GetNonce(address) != account.Nonce || !bytes.Equal(s.GetCode(address), account.Code) {
 			t.Fatalf("account differs at %s", address)
 		}
 		for key, value := range account.Storage {
@@ -232,7 +233,7 @@ func TestStreamGenesisPreservesAdvancedState(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			s.SetBalance(common.Address{1}, big.NewInt(999))
+			s.SetBalance(common.Address{1}, uint256.NewInt(999))
 			root, err := s.Commit(1, false)
 			if err != nil {
 				t.Fatal(err)
@@ -251,7 +252,7 @@ func TestStreamGenesisPreservesAdvancedState(t *testing.T) {
 				t.Fatal("reinitialization changed head")
 			}
 			s, err = state.New(root, state.NewDatabaseWithNodeDB(db, tdb), nil)
-			if err != nil || s.GetBalance(common.Address{1}).Cmp(big.NewInt(999)) != 0 {
+			if err != nil || s.GetBalance(common.Address{1}).Cmp(uint256.NewInt(999)) != 0 {
 				t.Fatalf("reinitialization changed current state: %v", err)
 			}
 		})

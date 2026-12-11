@@ -448,7 +448,6 @@ func (c *dataCopy) Run(in []byte) ([]byte, error) {
 type bigModExp struct{}
 
 var (
-	big0    = big.NewInt(0)
 	big1    = big.NewInt(1)
 	big7    = big.NewInt(7)
 	big8    = big.NewInt(8)

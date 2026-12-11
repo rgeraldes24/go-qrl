@@ -25,6 +25,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/types"
@@ -173,8 +174,12 @@ func (s *streamedGenesis) buildState(preimages bool) (common.Hash512, error) {
 		if preimages {
 			rawdb.WritePreimages(batch, map[common.Hash512][]byte{owner: address[:]})
 		}
+		var balance *uint256.Int
+		if account.Balance != nil {
+			balance = uint256.MustFromBig(account.Balance)
+		}
 		encoded, err := rlp.EncodeToBytes(&types.StateAccount{
-			Nonce: account.Nonce, Balance: account.Balance, Root: storageRoot, CodeHash: codeHash[:],
+			Nonce: account.Nonce, Balance: balance, Root: storageRoot, CodeHash: codeHash[:],
 		})
 		if err != nil {
 			return common.Hash512{}, err

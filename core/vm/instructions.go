@@ -285,7 +285,7 @@ func opAddress(pc *uint64, interpreter *QRVMInterpreter, scope *ScopeContext) ([
 func opBalance(pc *uint64, interpreter *QRVMInterpreter, scope *ScopeContext) ([]byte, error) {
 	slot := scope.Stack.peek()
 	address := stackToAddress(slot)
-	slot.SetFromBig(interpreter.qrvm.StateDB.GetBalance(address))
+	slot.Set(uint256ToStack(interpreter.qrvm.StateDB.GetBalance(address)))
 	return nil, nil
 }
 
@@ -300,8 +300,7 @@ func opCaller(pc *uint64, interpreter *QRVMInterpreter, scope *ScopeContext) ([]
 }
 
 func opCallValue(pc *uint64, interpreter *QRVMInterpreter, scope *ScopeContext) ([]byte, error) {
-	v, _ := uint512.FromBig(scope.Contract.value)
-	scope.Stack.push(v)
+	scope.Stack.push(uint256ToStack(scope.Contract.value))
 	return nil, nil
 }
 
@@ -642,13 +641,17 @@ func opCreate(pc *uint64, interpreter *QRVMInterpreter, scope *ScopeContext) ([]
 	stackvalue := size
 
 	scope.Contract.UseGas(gas)
-	//TODO: use uint256.Int instead of converting with toBig()
-	var bigVal = big0
-	if !value.IsZero() {
-		bigVal = value.ToBig()
-	}
 
-	res, addr, returnGas, suberr := interpreter.qrvm.Create(scope.Contract, input, gas, bigVal)
+	var (
+		res       []byte
+		addr      common.Address
+		returnGas = gas
+		suberr    = ErrInsufficientBalance
+	)
+	// A value wider than 256 bits exceeds any balance.
+	if v, ok := stackToUint256(&value); ok {
+		res, addr, returnGas, suberr = interpreter.qrvm.Create(scope.Contract, input, gas, v)
+	}
 	// Push item on the stack based on the returned error.
 	if suberr != nil {
 		stackvalue.Clear()
@@ -682,13 +685,18 @@ func opCreate2(pc *uint64, interpreter *QRVMInterpreter, scope *ScopeContext) ([
 	scope.Contract.UseGas(gas)
 	// reuse size int for stackvalue
 	stackvalue := size
-	//TODO: use uint256.Int instead of converting with toBig()
-	bigEndowment := big0
-	if !endowment.IsZero() {
-		bigEndowment = endowment.ToBig()
+
+	var (
+		res       []byte
+		addr      common.Address
+		returnGas = gas
+		suberr    = ErrInsufficientBalance
+	)
+	// A value wider than 256 bits exceeds any balance.
+	if v, ok := stackToUint256(&endowment); ok {
+		res, addr, returnGas, suberr = interpreter.qrvm.Create2(scope.Contract, input, gas,
+			v, &salt)
 	}
-	res, addr, returnGas, suberr := interpreter.qrvm.Create2(scope.Contract, input, gas,
-		bigEndowment, &salt)
 	// Push item on the stack based on the returned error.
 	if suberr != nil {
 		stackvalue.Clear()
@@ -721,16 +729,18 @@ func opCall(pc *uint64, interpreter *QRVMInterpreter, scope *ScopeContext) ([]by
 	if interpreter.readOnly && !value.IsZero() {
 		return nil, ErrWriteProtection
 	}
-	var bigVal = big0
-	//TODO: use uint256.Int instead of converting with toBig()
-	// By using big0 here, we save an alloc for the most common case (non-ether-transferring contract calls),
-	// but it would make more sense to extend the usage of uint256.Int
 	if !value.IsZero() {
 		gas += params.CallStipend
-		bigVal = value.ToBig()
 	}
-
-	ret, returnGas, err := interpreter.qrvm.Call(scope.Contract, toAddr, args, gas, bigVal)
+	var (
+		ret       []byte
+		returnGas = gas
+		err       = ErrInsufficientBalance
+	)
+	// A value wider than 256 bits exceeds any balance.
+	if v, ok := stackToUint256(&value); ok {
+		ret, returnGas, err = interpreter.qrvm.Call(scope.Contract, toAddr, args, gas, v)
+	}
 
 	if err != nil {
 		temp.Clear()

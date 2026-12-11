@@ -357,7 +357,7 @@ func (g Alloc) OnAccount(addr *common.Address, dumpAccount state.DumpAccount) {
 	if addr == nil {
 		return
 	}
-	balance, _ := new(big.Int).SetString(dumpAccount.Balance, 10)
+	balance, _ := new(big.Int).SetString(dumpAccount.Balance, 0)
 	var storage map[common.StorageKey]common.StorageValue64
 	if dumpAccount.Storage != nil {
 		storage = make(map[common.StorageKey]common.StorageValue64)

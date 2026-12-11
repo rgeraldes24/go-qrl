@@ -7,6 +7,7 @@ import (
 	"math/big"
 	"testing"
 
+	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core/vm"
 	"github.com/theQRL/go-qrl/core/vm/runtime"
@@ -111,7 +112,7 @@ func TestClaimSignatureDomain(t *testing.T) {
 					t.Fatal(err)
 				}
 				x.state.SetCode(copyAddress, allocation.Code)
-				x.state.SetBalance(copyAddress, allocation.Balance)
+				x.state.SetBalance(copyAddress, uint256.MustFromBig(allocation.Balance))
 				for key, value := range allocation.Storage {
 					x.state.SetState(copyAddress, key, value)
 				}

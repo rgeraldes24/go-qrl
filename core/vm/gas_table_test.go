@@ -23,6 +23,7 @@ import (
 	"sort"
 	"testing"
 
+	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/common/hexutil"
 	"github.com/theQRL/go-qrl/common/uint512"
@@ -82,15 +83,15 @@ func TestCreateGas(t *testing.T) {
 			statedb.SetCode(address, hexutil.MustDecode(tt.code))
 			statedb.Finalise(true)
 			vmctx := BlockContext{
-				CanTransfer: func(StateDB, common.Address, *big.Int) bool { return true },
-				Transfer:    func(StateDB, common.Address, common.Address, *big.Int) {},
+				CanTransfer: func(StateDB, common.Address, *uint256.Int) bool { return true },
+				Transfer:    func(StateDB, common.Address, common.Address, *uint256.Int) {},
 				BlockNumber: big.NewInt(0),
 			}
 			config := Config{}
 
 			vmenv := NewQRVM(vmctx, TxContext{}, statedb, params.AllBeaconProtocolChanges, config)
 			var startGas = uint64(testGas)
-			ret, gas, err := vmenv.Call(AccountRef(common.Address{}), address, nil, startGas, new(big.Int))
+			ret, gas, err := vmenv.Call(AccountRef(common.Address{}), address, nil, startGas, new(uint256.Int))
 			if err != nil {
 				return false
 			}
@@ -142,7 +143,7 @@ func TestCallVariantColdAccessGas(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			statedb, _ := state.New(types.EmptyRootHash, state.NewDatabase(rawdb.NewMemoryDatabase()), nil)
 			qrvm := NewQRVM(BlockContext{}, TxContext{}, statedb, params.AllBeaconProtocolChanges, Config{})
-			contract := NewContract(AccountRef(common.Address{}), AccountRef(common.Address{}), new(big.Int), startGas)
+			contract := NewContract(AccountRef(common.Address{}), AccountRef(common.Address{}), new(uint256.Int), startGas)
 
 			// The call variants take the target address as their second operand.
 			stack := newstack()

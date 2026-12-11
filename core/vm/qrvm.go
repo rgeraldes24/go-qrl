@@ -20,6 +20,7 @@ import (
 	"math/big"
 	"sync/atomic"
 
+	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/common/uint512"
 	"github.com/theQRL/go-qrl/core/types"
@@ -29,9 +30,9 @@ import (
 
 type (
 	// CanTransferFunc is the signature of a transfer guard function
-	CanTransferFunc func(StateDB, common.Address, *big.Int) bool
+	CanTransferFunc func(StateDB, common.Address, *uint256.Int) bool
 	// TransferFunc is the signature of a transfer function
-	TransferFunc func(StateDB, common.Address, common.Address, *big.Int)
+	TransferFunc func(StateDB, common.Address, common.Address, *uint256.Int)
 	// GetHashFunc returns the n'th block hash in the blockchain
 	// and is used by the BLOCKHASH QRVM op code.
 	GetHashFunc func(uint64) common.Hash512
@@ -151,7 +152,7 @@ func (qrvm *QRVM) SetBlockContext(blockCtx BlockContext) {
 // parameters. It also handles any necessary value transfer required and takes
 // the necessary steps to create accounts and reverses the state in case of an
 // execution error or failed value transfer.
-func (qrvm *QRVM) Call(caller ContractRef, addr common.Address, input []byte, gas uint64, value *big.Int) (ret []byte, leftOverGas uint64, err error) {
+func (qrvm *QRVM) Call(caller ContractRef, addr common.Address, input []byte, gas uint64, value *uint256.Int) (ret []byte, leftOverGas uint64, err error) {
 	// Fail if we're trying to execute above the call depth limit
 	if qrvm.depth > int(params.CallCreateDepth) {
 		return nil, gas, ErrDepth
@@ -169,10 +170,10 @@ func (qrvm *QRVM) Call(caller ContractRef, addr common.Address, input []byte, ga
 			// Calling a non existing account, don't do anything, but ping the tracer
 			if debug {
 				if qrvm.depth == 0 {
-					qrvm.Config.Tracer.CaptureStart(qrvm, caller.Address(), addr, false, input, gas, value)
+					qrvm.Config.Tracer.CaptureStart(qrvm, caller.Address(), addr, false, input, gas, value.ToBig())
 					qrvm.Config.Tracer.CaptureEnd(ret, 0, nil)
 				} else {
-					qrvm.Config.Tracer.CaptureEnter(CALL, caller.Address(), addr, input, gas, value)
+					qrvm.Config.Tracer.CaptureEnter(CALL, caller.Address(), addr, input, gas, value.ToBig())
 					qrvm.Config.Tracer.CaptureExit(ret, 0, nil)
 				}
 			}
@@ -185,13 +186,13 @@ func (qrvm *QRVM) Call(caller ContractRef, addr common.Address, input []byte, ga
 	// Capture the tracer start/end events in debug mode
 	if debug {
 		if qrvm.depth == 0 {
-			qrvm.Config.Tracer.CaptureStart(qrvm, caller.Address(), addr, false, input, gas, value)
+			qrvm.Config.Tracer.CaptureStart(qrvm, caller.Address(), addr, false, input, gas, value.ToBig())
 			defer func(startGas uint64) { // Lazy evaluation of the parameters
 				qrvm.Config.Tracer.CaptureEnd(ret, startGas-gas, err)
 			}(gas)
 		} else {
 			// Handle tracer events for entering and exiting a call frame
-			qrvm.Config.Tracer.CaptureEnter(CALL, caller.Address(), addr, input, gas, value)
+			qrvm.Config.Tracer.CaptureEnter(CALL, caller.Address(), addr, input, gas, value.ToBig())
 			defer func(startGas uint64) {
 				qrvm.Config.Tracer.CaptureExit(ret, startGas-gas, err)
 			}(gas)
@@ -249,7 +250,7 @@ func (qrvm *QRVM) DelegateCall(caller ContractRef, addr common.Address, input []
 		// that caller is something other than a Contract.
 		parent := caller.(*Contract)
 		// DELEGATECALL inherits value from parent call
-		qrvm.Config.Tracer.CaptureEnter(DELEGATECALL, caller.Address(), addr, input, gas, parent.value)
+		qrvm.Config.Tracer.CaptureEnter(DELEGATECALL, caller.Address(), addr, input, gas, parent.value.ToBig())
 		defer func(startGas uint64) {
 			qrvm.Config.Tracer.CaptureExit(ret, startGas-gas, err)
 		}(gas)
@@ -289,7 +290,7 @@ func (qrvm *QRVM) StaticCall(caller ContractRef, addr common.Address, input []by
 	var snapshot = qrvm.StateDB.Snapshot()
 
 	// We do an AddBalance of zero here, just in order to trigger a touch.
-	qrvm.StateDB.AddBalance(addr, big0)
+	qrvm.StateDB.AddBalance(addr, new(uint256.Int))
 
 	// Invoke tracer hooks that signal entering/exiting a call frame
 	if qrvm.Config.Tracer != nil {
@@ -308,7 +309,7 @@ func (qrvm *QRVM) StaticCall(caller ContractRef, addr common.Address, input []by
 		addrCopy := addr
 		// Initialise a new contract and set the code that is to be used by the QRVM.
 		// The contract is a scoped environment for this execution context only.
-		contract := NewContract(caller, AccountRef(addrCopy), new(big.Int), gas)
+		contract := NewContract(caller, AccountRef(addrCopy), new(uint256.Int), gas)
 		contract.SetCallCode(&addrCopy, qrvm.StateDB.GetCodeHash(addrCopy), qrvm.StateDB.GetCode(addrCopy))
 		// When an error was returned by the QRVM or when setting the creation code
 		// above we revert to the snapshot and consume any gas remaining. This also
@@ -338,7 +339,7 @@ func (c *codeAndHash) Hash() common.Hash512 {
 }
 
 // create creates a new contract using code as deployment code.
-func (qrvm *QRVM) create(caller ContractRef, codeAndHash *codeAndHash, gas uint64, value *big.Int, address common.Address, typ OpCode) ([]byte, common.Address, uint64, error) {
+func (qrvm *QRVM) create(caller ContractRef, codeAndHash *codeAndHash, gas uint64, value *uint256.Int, address common.Address, typ OpCode) ([]byte, common.Address, uint64, error) {
 	// Depth check execution. Fail if we're trying to execute above the
 	// limit.
 	if qrvm.depth > int(params.CallCreateDepth) {
@@ -373,9 +374,9 @@ func (qrvm *QRVM) create(caller ContractRef, codeAndHash *codeAndHash, gas uint6
 
 	if qrvm.Config.Tracer != nil {
 		if qrvm.depth == 0 {
-			qrvm.Config.Tracer.CaptureStart(qrvm, caller.Address(), address, true, codeAndHash.code, gas, value)
+			qrvm.Config.Tracer.CaptureStart(qrvm, caller.Address(), address, true, codeAndHash.code, gas, value.ToBig())
 		} else {
-			qrvm.Config.Tracer.CaptureEnter(typ, caller.Address(), address, codeAndHash.code, gas, value)
+			qrvm.Config.Tracer.CaptureEnter(typ, caller.Address(), address, codeAndHash.code, gas, value.ToBig())
 		}
 	}
 
@@ -424,7 +425,7 @@ func (qrvm *QRVM) create(caller ContractRef, codeAndHash *codeAndHash, gas uint6
 }
 
 // Create creates a new contract using code as deployment code.
-func (qrvm *QRVM) Create(caller ContractRef, code []byte, gas uint64, value *big.Int) (ret []byte, contractAddr common.Address, leftOverGas uint64, err error) {
+func (qrvm *QRVM) Create(caller ContractRef, code []byte, gas uint64, value *uint256.Int) (ret []byte, contractAddr common.Address, leftOverGas uint64, err error) {
 	contractAddr = crypto.CreateAddress(caller.Address(), qrvm.StateDB.GetNonce(caller.Address()))
 	return qrvm.create(caller, &codeAndHash{code: code}, gas, value, contractAddr, CREATE)
 }
@@ -433,7 +434,7 @@ func (qrvm *QRVM) Create(caller ContractRef, code []byte, gas uint64, value *big
 //
 // The different between Create2 with Create is Create2 uses keccak256(0xff ++ msg.sender ++ salt ++ keccak256(init_code))[12:]
 // instead of the usual sender-and-nonce-hash as the address where the contract is initialized at.
-func (qrvm *QRVM) Create2(caller ContractRef, code []byte, gas uint64, endowment *big.Int, salt *uint512.Int) (ret []byte, contractAddr common.Address, leftOverGas uint64, err error) {
+func (qrvm *QRVM) Create2(caller ContractRef, code []byte, gas uint64, endowment *uint256.Int, salt *uint512.Int) (ret []byte, contractAddr common.Address, leftOverGas uint64, err error) {
 	codeAndHash := &codeAndHash{code: code}
 	contractAddr = crypto.CreateAddress2(caller.Address(), salt.Bytes64(), codeAndHash.Hash())
 	return qrvm.create(caller, codeAndHash, gas, endowment, contractAddr, CREATE2)

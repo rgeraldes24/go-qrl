@@ -20,6 +20,7 @@ import (
 	"math/big"
 	"testing"
 
+	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
@@ -41,13 +42,13 @@ func newCodeStoreOutOfGasTestVM(t *testing.T, creator common.Address) (*QRVM, *s
 		t.Fatal(err)
 	}
 	statedb.CreateAccount(creator)
-	statedb.AddBalance(creator, big.NewInt(10))
+	statedb.AddBalance(creator, uint256.NewInt(10))
 
 	blockContext := BlockContext{
-		CanTransfer: func(db StateDB, address common.Address, amount *big.Int) bool {
+		CanTransfer: func(db StateDB, address common.Address, amount *uint256.Int) bool {
 			return db.GetBalance(address).Cmp(amount) >= 0
 		},
-		Transfer: func(db StateDB, sender, recipient common.Address, amount *big.Int) {
+		Transfer: func(db StateDB, sender, recipient common.Address, amount *uint256.Int) {
 			db.SubBalance(sender, amount)
 			db.AddBalance(recipient, amount)
 		},
@@ -62,7 +63,7 @@ func assertFailedCreationState(t *testing.T, statedb *state.StateDB, creator, co
 	if nonce := statedb.GetNonce(creator); nonce != 1 {
 		t.Fatalf("creator nonce mismatch: have %d, want 1", nonce)
 	}
-	if balance := statedb.GetBalance(creator); balance.Cmp(big.NewInt(10)) != 0 {
+	if balance := statedb.GetBalance(creator); balance.Cmp(uint256.NewInt(10)) != 0 {
 		t.Fatalf("creator balance mismatch: have %v, want 10", balance)
 	}
 	if statedb.Exist(contract) {
@@ -74,7 +75,7 @@ func TestCreateCodeStoreOutOfGas(t *testing.T) {
 	creator := common.BytesToAddress([]byte("creator"))
 	qrvm, statedb := newCodeStoreOutOfGasTestVM(t, creator)
 
-	_, address, leftOverGas, err := qrvm.Create(AccountRef(creator), codeStoreOutOfGasInitCode, 199, big.NewInt(7))
+	_, address, leftOverGas, err := qrvm.Create(AccountRef(creator), codeStoreOutOfGasInitCode, 199, uint256.NewInt(7))
 	if err != ErrCodeStoreOutOfGas {
 		t.Fatalf("error mismatch: have %v, want %v", err, ErrCodeStoreOutOfGas)
 	}

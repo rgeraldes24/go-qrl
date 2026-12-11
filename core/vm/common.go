@@ -19,6 +19,7 @@ package vm
 import (
 	"math"
 
+	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/common/uint512"
 )
@@ -83,4 +84,18 @@ func toWordSize(size uint64) uint64 {
 func stackToAddress(val *uint512.Int) common.Address {
 	b := val.Bytes64()
 	return common.BytesToAddress(b[:])
+}
+
+// uint256ToStack widens a 256-bit balance or value into a stack word.
+func uint256ToStack(val *uint256.Int) *uint512.Int {
+	return &uint512.Int{val[0], val[1], val[2], val[3]}
+}
+
+// stackToUint256 narrows a stack word into a 256-bit value. It reports false
+// if the word does not fit, i.e. it exceeds any possible balance.
+func stackToUint256(val *uint512.Int) (*uint256.Int, bool) {
+	if val[4]|val[5]|val[6]|val[7] != 0 {
+		return nil, false
+	}
+	return &uint256.Int{val[0], val[1], val[2], val[3]}, true
 }

@@ -17,8 +17,7 @@
 package state
 
 import (
-	"math/big"
-
+	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
 )
 
@@ -97,7 +96,7 @@ type (
 	// Changes to individual accounts.
 	balanceChange struct {
 		account *common.Address
-		prev    *big.Int
+		prev    *uint256.Int
 	}
 	nonceChange struct {
 		account *common.Address

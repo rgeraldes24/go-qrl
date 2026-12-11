@@ -51,8 +51,8 @@ func ActivateableQips() []string {
 }
 
 func opSelfBalance(pc *uint64, interpreter *QRVMInterpreter, scope *ScopeContext) ([]byte, error) {
-	balance, _ := uint512.FromBig(interpreter.qrvm.StateDB.GetBalance(scope.Contract.Address()))
-	scope.Stack.push(balance)
+	balance := interpreter.qrvm.StateDB.GetBalance(scope.Contract.Address())
+	scope.Stack.push(uint256ToStack(balance))
 	return nil, nil
 }
 
