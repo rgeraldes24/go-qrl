@@ -1123,7 +1123,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#30846](https://github.com/ethereum/go-ethereum/pull/30846) internal/debug: rename --trace to --go-execution-trace `internal/debug`
 - [ ] [#30847](https://github.com/ethereum/go-ethereum/pull/30847) eth/downloader: move SyncMode to package eth/ethconfig `cmd/utils`, `qrl`, `qrl/catalyst`, `qrl/downloader`
 - [-] [#30851](https://github.com/ethereum/go-ethereum/pull/30851) CODEOWNERS: add some more entries for auto assignment — build/CI/docs/release
-- [~] [#30806](https://github.com/ethereum/go-ethereum/pull/30806) cmd/evm, eth/tracers: refactor structlogger and make it streaming `cmd/qrvm`, `core/vm`, `qrl/tracers` **consensus** — cyyber/go-qrl#352
+- [~] [#30806](https://github.com/ethereum/go-ethereum/pull/30806) cmd/evm, eth/tracers: refactor structlogger and make it streaming `cmd/qrvm`, `core/vm`, `qrl/tracers` **consensus** — cyyber/go-qrl#352, stacked on #534
 - [ ] [#30786](https://github.com/ethereum/go-ethereum/pull/30786) core/tracing: extends tracing.Hooks with OnSystemCallStartV2 `core`, `core/tracing` **consensus**
 - [ ] [#30856](https://github.com/ethereum/go-ethereum/pull/30856) trie/utils: ensure master can generate a correct genesis for kaustinen7 `core`, `trie`, `trie/utils` **consensus**
 - [ ] [#30871](https://github.com/ethereum/go-ethereum/pull/30871) core/txpool: remove unused parameter `local` `core/txpool`
@@ -2777,7 +2777,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#35344](https://github.com/ethereum/go-ethereum/pull/35344) core/rawdb: fix off-by-one in freezer init progress log `core/rawdb`
 - [ ] [#35324](https://github.com/ethereum/go-ethereum/pull/35324) internal/testlog: clone attributes before appending `internal/testlog`
 - [ ] [#35295](https://github.com/ethereum/go-ethereum/pull/35295) miner: cap configured MaxBlobsPerBlock to protocol limit `miner` **security?**
-- [~] [#35349](https://github.com/ethereum/go-ethereum/pull/35349) eth/tracers/logger: respect logging limit `qrl/tracers` **security?** — cyyber/go-qrl#353
+- [~] [#35349](https://github.com/ethereum/go-ethereum/pull/35349) eth/tracers/logger: respect logging limit `qrl/tracers` **security?** — cyyber/go-qrl#353, stacked on #352
 - [ ] [#35348](https://github.com/ethereum/go-ethereum/pull/35348) beacon/engine: correct rlp encoding/decoding `beacon/engine`, `qrl/catalyst`
 - [x] [#35335](https://github.com/ethereum/go-ethereum/pull/35335) eth/catalyst, eth/ethconfig, cmd: make engine API max reorg depth configurable `cmd/gqrl`, `cmd/utils`, `qrl`, `qrl/catalyst` — cyyber/go-qrl#412
 - [ ] [#35318](https://github.com/ethereum/go-ethereum/pull/35318) core: implement EIP-2780 and EIP-8037 changes `cmd/qrvm`, `core`, `core/tracing`, `core/txpool` **consensus**
@@ -2908,7 +2908,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [#35624](https://github.com/ethereum/go-ethereum/pull/35624) docs: update mainnet storage requirements — build/CI/docs/release
 - [ ] [#35603](https://github.com/ethereum/go-ethereum/pull/35603) core/rawdb: return iterator errors from safe range deletion `core/rawdb`
 - [ ] [#35368](https://github.com/ethereum/go-ethereum/pull/35368) cmd/devp2p/internal/ethtest: add osaka testdata and eth/72 tests `cmd/devp2p`
-- [~] [#35360](https://github.com/ethereum/go-ethereum/pull/35360) eth/tracers/logger: respect log limit in OnEnter and OnExit `qrl/tracers` **security?** — cyyber/go-qrl#354
+- [~] [#35360](https://github.com/ethereum/go-ethereum/pull/35360) eth/tracers/logger: respect log limit in OnEnter and OnExit `qrl/tracers` **security?** — cyyber/go-qrl#354, stacked on #353
 - [x] [#35299](https://github.com/ethereum/go-ethereum/pull/35299) eth/protocols/snap: set abort when storage range hits limit hash `qrl/protocols` **security?** — cyyber/go-qrl#340
 - [ ] [#35645](https://github.com/ethereum/go-ethereum/pull/35645) core/rawdb: close freezer if era database fails to open `core/rawdb`
 - [ ] [#35633](https://github.com/ethereum/go-ethereum/pull/35633) core/vm: repay the outstanding debt first after absorbing child frame `core/vm` **consensus**
