@@ -630,7 +630,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [#29649](https://github.com/ethereum/go-ethereum/pull/29649) travis: revert the PPA fix hot-build, it works — build/CI/docs/release
 - [-] [#29651](https://github.com/ethereum/go-ethereum/pull/29651) build: drop trusty from PPA builds, EOL and incompatible — build/CI/docs/release
 - [ ] [#29661](https://github.com/ethereum/go-ethereum/pull/29661) core/state: revert pending storage updates if they revert to original `core/state` **consensus**
-- [ ] [#29665](https://github.com/ethereum/go-ethereum/pull/29665) core/state: move metrics out of state objects `core`, `core/state` **consensus**
+- [~] [#29665](https://github.com/ethereum/go-ethereum/pull/29665) core/state: move metrics out of state objects `core`, `core/state` **consensus** — cyyber/go-qrl#513, stacked on #444
 - [ ] [#29643](https://github.com/ethereum/go-ethereum/pull/29643) params: clarify consensus engine config `String`s `params` **consensus**
 - [ ] [#29626](https://github.com/ethereum/go-ethereum/pull/29626) p2p/simulations/adapters: use maps.Clone `p2p/simulations`
 - [ ] [#29620](https://github.com/ethereum/go-ethereum/pull/29620) cmd/evm/internal/t8ntool, core: prealloc map sizes where possible `cmd/qrvm`, `core` **consensus**
@@ -683,7 +683,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#29749](https://github.com/ethereum/go-ethereum/pull/29749) event: fix typo `event`
 - [ ] [#29748](https://github.com/ethereum/go-ethereum/pull/29748) core, beacon, ethdb: fix typos `beacon/light`, `core/state`, `core/vm`, `qrldb/dbtest` **consensus**
 - [ ] [#29338](https://github.com/ethereum/go-ethereum/pull/29338) cmd, core, params, trie: add verkle access witness gas charging `cmd/gqrl`, `core`, `core/state`, `core/tracing` **consensus**
-- [ ] [#29519](https://github.com/ethereum/go-ethereum/pull/29519) core/state: blocking prefetcher on term signal, parallel updates `core`, `core/state` **consensus**
+- [~] [#29519](https://github.com/ethereum/go-ethereum/pull/29519) core/state: blocking prefetcher on term signal, parallel updates `core`, `core/state` **consensus** — cyyber/go-qrl#514, stacked on #513
 - [ ] [#29730](https://github.com/ethereum/go-ethereum/pull/29730) tests: update tests `cmd/qrvm`, `tests`
 - [ ] [#29769](https://github.com/ethereum/go-ethereum/pull/29769) core/state: remove useless operation `core/state` **consensus**
 - [ ] [#29655](https://github.com/ethereum/go-ethereum/pull/29655) core: deploy EIP-4788 contract in dev mode genesis `core`, `params` **consensus**
@@ -715,7 +715,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [x] [#29823](https://github.com/ethereum/go-ethereum/pull/29823) core/rawdb, triedb/pathdb: fix freezer read-only option `core/rawdb`, `triedb/pathdb` **consensus** — cyyber/go-qrl#415 (pathdb hunk n/a)
 - [~] [#29864](https://github.com/ethereum/go-ethereum/pull/29864) p2p/discover: fix crash when revalidated node is removed `p2p/discover` **security?** — cyyber/go-qrl#468, stacked on #467
 - [ ] [#29711](https://github.com/ethereum/go-ethereum/pull/29711)  eth, eth/downloader: remove references to LightChain, LightSync `qrl`, `qrl/downloader`
-- [ ] [#29768](https://github.com/ethereum/go-ethereum/pull/29768) core/state: remove unused error from prefetcher trie method `core/state` **consensus**
+- [~] [#29768](https://github.com/ethereum/go-ethereum/pull/29768) core/state: remove unused error from prefetcher trie method `core/state` **consensus** — cyyber/go-qrl#515, stacked on #514
 - [~] [#29836](https://github.com/ethereum/go-ethereum/pull/29836) p2p/discover: fix update logic in handleAddNode `p2p/discover` — cyyber/go-qrl#469, stacked on #468
 - [-] [#29763](https://github.com/ethereum/go-ethereum/pull/29763) go.mod: update a number of dependencies — build/CI/docs/release
 - [ ] [#29874](https://github.com/ethereum/go-ethereum/pull/29874) p2p/simulations: remove stale information about docker adapter `p2p/simulations`
@@ -740,7 +740,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#29903](https://github.com/ethereum/go-ethereum/pull/29903) beacon/engine: prealloc capacity for map and slice `beacon/engine`
 - [ ] [#29883](https://github.com/ethereum/go-ethereum/pull/29883) log: fix a typo `log`
 - [ ] [#29893](https://github.com/ethereum/go-ethereum/pull/29893) core/rawdb,eth/protocols,p2p: prealloc slice size `qrl/protocols`
-- [ ] [#29919](https://github.com/ethereum/go-ethereum/pull/29919) core/state: prefetch account trie while starting a prefetcher `core/state` **consensus**
+- [~] [#29919](https://github.com/ethereum/go-ethereum/pull/29919) core/state: prefetch account trie while starting a prefetcher `core/state` **consensus** — cyyber/go-qrl#516, stacked on #515
 - [ ] [#27838](https://github.com/ethereum/go-ethereum/pull/27838) trie: iterate values pre-order and fix seek behavior `trie` **consensus**
 - [ ] [#29738](https://github.com/ethereum/go-ethereum/pull/29738) internal/ethapi: recap higher args.Gas with block GasLimit in DoEstimateGas `internal/qrlapi`
 - [ ] [#29924](https://github.com/ethereum/go-ethereum/pull/29924) core/state: avoid data race `core/state` **consensus**
@@ -769,7 +769,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#29957](https://github.com/ethereum/go-ethereum/pull/29957) p2p: use package slices to sort in PeersInfo `p2p`
 - [ ] [#29963](https://github.com/ethereum/go-ethereum/pull/29963) core: initialize developer genesis beacon root contract with 0 balance `core` **consensus**
 - [ ] [#29964](https://github.com/ethereum/go-ethereum/pull/29964) core, rlp: remove duplicated words `core/state` **consensus**
-- [ ] [#29807](https://github.com/ethereum/go-ethereum/pull/29807) cmd, core: prefetch reads too from tries if requested `cmd/gqrl`, `cmd/utils`, `core`, `core/state` **consensus**
+- [~] [#29807](https://github.com/ethereum/go-ethereum/pull/29807) cmd, core: prefetch reads too from tries if requested `cmd/gqrl`, `cmd/utils`, `core`, `core/state` **consensus** — cyyber/go-qrl#517, stacked on #516 (witness flag n/a)
 - [ ] [#29921](https://github.com/ethereum/go-ethereum/pull/29921) core/state: rename all the AccessList receivers to 'al' `core/state` **consensus**
 - [ ] [#29970](https://github.com/ethereum/go-ethereum/pull/29970) ethconfig: regenerate config `qrl/ethconfig`
 - [ ] [#29972](https://github.com/ethereum/go-ethereum/pull/29972) cmd/devp2p: fix log output `cmd/devp2p`
@@ -779,7 +779,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#29943](https://github.com/ethereum/go-ethereum/pull/29943) accounts: avoid duplicate regex compilation `accounts/abi`, `accounts/scwallet`
 - [ ] [#29869](https://github.com/ethereum/go-ethereum/pull/29869) core/state, eth/protocols, trie, triedb/pathdb:  remove unused error from trie Commit `core/state`, `qrl/protocols`, `trie`, `trie/triestate` **consensus**
 - [-] [#29946](https://github.com/ethereum/go-ethereum/pull/29946) beacon/light: fix shutdown issues `beacon/light` — n/a
-- [~] [#29988](https://github.com/ethereum/go-ethereum/pull/29988) trie/triedb: add Reader to backend interface `triedb`, `triedb/hashdb` **consensus** — cyyber/go-qrl#445, stacked on #444
+- [~] [#29988](https://github.com/ethereum/go-ethereum/pull/29988) trie/triedb: add Reader to backend interface `triedb`, `triedb/hashdb` **consensus** — cyyber/go-qrl#445, stacked on #517
 - [x] [#30001](https://github.com/ethereum/go-ethereum/pull/30001) core/state/snapshot: add a missing lock `core/state` **consensus** — cyyber/go-qrl#382
 - [-] [#30010](https://github.com/ethereum/go-ethereum/pull/30010) go.mod: update Pebble to sort out a deleted upstream dependency — build/CI/docs/release
 - [ ] [#29907](https://github.com/ethereum/go-ethereum/pull/29907) log: fix some functions comments `log`
