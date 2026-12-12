@@ -41,7 +41,7 @@ func TestGenerateWithdrawalChain(t *testing.T) {
 		config  = *params.AllBeaconProtocolChanges
 		gspec   = &Genesis{
 			Config:   &config,
-			Alloc:    GenesisAlloc{address: {Balance: funds}},
+			Alloc:    types.GenesisAlloc{address: {Balance: funds}},
 			BaseFee:  big.NewInt(params.InitialBaseFee),
 			GasLimit: 5_000_000,
 		}
@@ -56,13 +56,13 @@ func TestGenerateWithdrawalChain(t *testing.T) {
 	storage[common.StorageKey{0x01}] = common.StorageValue64{0x01}
 	storage[common.StorageKey{0x02}] = common.StorageValue64{0x02}
 	storage[common.StorageKey{0x03}] = common.HexToStorageValue64("0303")
-	gspec.Alloc[aa] = GenesisAccount{
+	gspec.Alloc[aa] = types.Account{
 		Balance: common.Big1,
 		Nonce:   1,
 		Storage: storage,
 		Code:    common.Hex2Bytes("6042"),
 	}
-	gspec.Alloc[bb] = GenesisAccount{
+	gspec.Alloc[bb] = types.Account{
 		Balance: common.Big2,
 		Nonce:   1,
 		Storage: storage,
@@ -156,7 +156,7 @@ func ExampleGenerateChain() {
 		Config: &params.ChainConfig{
 			ChainID: big.NewInt(1),
 		},
-		Alloc: GenesisAlloc{addr1: {Balance: big.NewInt(200000000000000000)}},
+		Alloc: types.GenesisAlloc{addr1: {Balance: big.NewInt(200000000000000000)}},
 	}
 	genesis := gspec.MustCommit(genDb, trie.NewDatabase(genDb, trie.HashDefaults))
 

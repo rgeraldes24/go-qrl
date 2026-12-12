@@ -19,6 +19,7 @@ import (
 	"github.com/syndtr/goleveldb/leveldb"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core"
+	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/core/vm/runtime"
 	"github.com/theQRL/go-qrl/params"
 )
@@ -72,7 +73,7 @@ func TestStreamingSnapshotGenesisAndClaim(t *testing.T) {
 	}
 	contract := common.BytesToAddress([]byte{0x10, 0})
 	base := &core.Genesis{Config: &params.ChainConfig{ChainID: big.NewInt(9876)}, GasLimit: 30_000_000,
-		Alloc: core.GenesisAlloc{common.BytesToAddress([]byte{0x22}): {Balance: big.NewInt(99)}}}
+		Alloc: types.GenesisAlloc{common.BytesToAddress([]byte{0x22}): {Balance: big.NewInt(99)}}}
 	var genesisJSON bytes.Buffer
 	if err := store.WriteGenesis(&genesisJSON, base, contract); err != nil {
 		t.Fatal(err)

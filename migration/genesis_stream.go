@@ -10,6 +10,7 @@ import (
 
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core"
+	"github.com/theQRL/go-qrl/core/types"
 )
 
 // walkStorage emits each nonzero contract slot exactly once. In particular,
@@ -153,7 +154,7 @@ func (s *SnapshotStore) WriteGenesis(output io.Writer, genesis *core.Genesis, co
 	}
 	w.value(contract)
 	w.text(":")
-	data, err = json.Marshal(core.GenesisAccount{Code: code, Balance: total, Nonce: 1})
+	data, err = json.Marshal(types.Account{Code: code, Balance: total, Nonce: 1})
 	if err != nil {
 		return err
 	}

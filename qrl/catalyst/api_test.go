@@ -63,7 +63,7 @@ func generateChain(n int) (*core.Genesis, []*types.Block) {
 	engine := beaconConsensus.NewFaker()
 	genesis := &core.Genesis{
 		Config: &config,
-		Alloc: core.GenesisAlloc{
+		Alloc: types.GenesisAlloc{
 			testAddr: {Balance: testBalance},
 		},
 		ExtraData: []byte("test genesis"),

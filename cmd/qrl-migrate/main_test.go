@@ -16,6 +16,7 @@ import (
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/common/hexutil"
 	"github.com/theQRL/go-qrl/core"
+	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/migration"
 	"github.com/theQRL/go-qrl/params"
 	"github.com/theQRL/go-qrllib/crypto/xmss"
@@ -57,7 +58,7 @@ func TestGenesisMessageAndCalldataCommands(t *testing.T) {
 	recipient := common.BytesToAddress([]byte{0x22})
 	genesisPath := filepath.Join(dir, "base.json")
 	genesis := core.Genesis{Config: &params.ChainConfig{ChainID: big.NewInt(1234)}, GasLimit: 30_000_000,
-		Alloc: core.GenesisAlloc{recipient: {Balance: big.NewInt(99)}}}
+		Alloc: types.GenesisAlloc{recipient: {Balance: big.NewInt(99)}}}
 	if err := writeJSON(genesisPath, genesis); err != nil {
 		t.Fatal(err)
 	}

@@ -17,6 +17,8 @@
 package core
 
 import (
+	"bytes"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -24,6 +26,8 @@ import (
 	"strings"
 
 	"github.com/theQRL/go-qrl/common"
+	"github.com/theQRL/go-qrl/common/hexutil"
+	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/crypto"
 )
 
@@ -228,7 +232,7 @@ func (s *streamedGenesis) parseAccount(d *json.Decoder, address common.Address) 
 	if err != nil {
 		return err
 	}
-	var account GenesisAccount
+	var account types.Account
 	if err := json.Unmarshal(data, &account); err != nil {
 		return err
 	}
@@ -236,4 +240,44 @@ func (s *streamedGenesis) parseAccount(d *json.Decoder, address common.Address) 
 		return errors.New("negative genesis balance")
 	}
 	return s.index.Put(key, append(address[:], data...))
+}
+
+// storageJSON represents a 512-bit byte array (storage key) that allows less
+// than 512 bits when unmarshaling from hex.
+type storageJSON common.StorageKey
+
+func (h *storageJSON) UnmarshalText(text []byte) error {
+	text = bytes.TrimPrefix(text, []byte("0x"))
+	if len(text) > 128 {
+		return fmt.Errorf("too many hex characters in storage key %q", text)
+	}
+	offset := len(h) - len(text)/2 // pad on the left
+	if _, err := hex.Decode(h[offset:], text); err != nil {
+		return fmt.Errorf("invalid hex storage key %q", text)
+	}
+	return nil
+}
+
+func (h storageJSON) MarshalText() ([]byte, error) {
+	return hexutil.Bytes(h[:]).MarshalText()
+}
+
+// storageValue64JSON represents a 512-bit byte array (storage value) that
+// allows less than 512 bits when unmarshaling from hex.
+type storageValue64JSON common.StorageValue64
+
+func (v *storageValue64JSON) UnmarshalText(text []byte) error {
+	text = bytes.TrimPrefix(text, []byte("0x"))
+	if len(text) > 128 {
+		return fmt.Errorf("too many hex characters in storage value %q", text)
+	}
+	offset := len(v) - len(text)/2 // pad on the left
+	if _, err := hex.Decode(v[offset:], text); err != nil {
+		return fmt.Errorf("invalid hex storage value %q", text)
+	}
+	return nil
+}
+
+func (v storageValue64JSON) MarshalText() ([]byte, error) {
+	return hexutil.Bytes(v[:]).MarshalText()
 }

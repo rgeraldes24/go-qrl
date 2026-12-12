@@ -218,7 +218,7 @@ func TestGraphQLBlockSerializationEIP2718(t *testing.T) {
 	genesis := &core.Genesis{
 		Config:   params.AllBeaconProtocolChanges,
 		GasLimit: 11500000,
-		Alloc: core.GenesisAlloc{
+		Alloc: types.GenesisAlloc{
 			address: {Balance: funds},
 			// The address 0xdad sloads 0x00 and 0x01
 			dad: {
@@ -322,7 +322,7 @@ func TestGraphQLConcurrentResolvers(t *testing.T) {
 		genesis = &core.Genesis{
 			Config:   params.AllBeaconProtocolChanges,
 			GasLimit: 11500000,
-			Alloc: core.GenesisAlloc{
+			Alloc: types.GenesisAlloc{
 				wallet.GetAddress(): {Balance: big.NewInt(params.Quanta)},
 				dad: {
 					// LOG0(0, 0), LOG0(0, 0), RETURN(0, 0). LOG0 moved
@@ -414,7 +414,7 @@ func TestWithdrawals(t *testing.T) {
 		genesis = &core.Genesis{
 			Config:   params.AllBeaconProtocolChanges,
 			GasLimit: 11500000,
-			Alloc: core.GenesisAlloc{
+			Alloc: types.GenesisAlloc{
 				wallet.GetAddress(): {Balance: big.NewInt(params.Quanta)},
 			},
 		}

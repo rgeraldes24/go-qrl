@@ -34,6 +34,7 @@ import (
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
+	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/crypto"
 	"github.com/theQRL/go-qrl/params"
 	"github.com/theQRL/go-qrl/qrldb"
@@ -53,7 +54,7 @@ func streamGenesisFixture() *Genesis {
 	return &Genesis{
 		Config: params.TestChainConfig, Timestamp: 12345, GasLimit: 30_000_000,
 		ExtraData: []byte{1, 2, 3},
-		Alloc: GenesisAlloc{
+		Alloc: types.GenesisAlloc{
 			{1}: {Balance: big.NewInt(321), Nonce: 7, Code: []byte{0x60, 0x00}, Storage: storage},
 			{2}: {Balance: new(big.Int)},
 			{3}: {Balance: big.NewInt(123), Nonce: 8},

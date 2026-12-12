@@ -30,7 +30,6 @@ import (
 	"github.com/theQRL/go-qrl/accounts/abi"
 	"github.com/theQRL/go-qrl/accounts/abi/bind"
 	"github.com/theQRL/go-qrl/common"
-	"github.com/theQRL/go-qrl/core"
 	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/crypto/pqcrypto/wallet"
 	"github.com/theQRL/go-qrl/internal/testutil"
@@ -41,8 +40,8 @@ func TestSimulatedBackend(t *testing.T) {
 	var gasLimit uint64 = 8000029
 	wallet, _ := wallet.Generate(wallet.ML_DSA_87) // nolint: gosec
 	auth, _ := bind.NewKeyedTransactorWithChainID(wallet, big.NewInt(1337))
-	genAlloc := make(core.GenesisAlloc)
-	genAlloc[auth.From] = core.GenesisAccount{Balance: big.NewInt(9223372036854775807)}
+	genAlloc := make(types.GenesisAlloc)
+	genAlloc[auth.From] = types.Account{Balance: big.NewInt(9223372036854775807)}
 
 	sim := NewSimulatedBackend(genAlloc, gasLimit)
 	defer sim.Close()
@@ -142,7 +141,7 @@ var expectedReturn = func() []byte {
 
 func simTestBackend(testAddr common.Address) *SimulatedBackend {
 	return NewSimulatedBackend(
-		core.GenesisAlloc{
+		types.GenesisAlloc{
 			testAddr: {Balance: big.NewInt(9223372036854775807)},
 		}, 10000000,
 	)
@@ -171,7 +170,7 @@ func TestNewSimulatedBackend(t *testing.T) {
 
 func TestAdjustTime(t *testing.T) {
 	sim := NewSimulatedBackend(
-		core.GenesisAlloc{}, 10000000,
+		types.GenesisAlloc{}, 10000000,
 	)
 	defer sim.Close()
 
@@ -266,7 +265,7 @@ func TestBalanceAt(t *testing.T) {
 
 func TestBlockByHash(t *testing.T) {
 	sim := NewSimulatedBackend(
-		core.GenesisAlloc{}, 10000000,
+		types.GenesisAlloc{}, 10000000,
 	)
 	defer sim.Close()
 	bgCtx := t.Context()
@@ -287,7 +286,7 @@ func TestBlockByHash(t *testing.T) {
 
 func TestBlockByNumber(t *testing.T) {
 	sim := NewSimulatedBackend(
-		core.GenesisAlloc{}, 10000000,
+		types.GenesisAlloc{}, 10000000,
 	)
 	defer sim.Close()
 	bgCtx := t.Context()
@@ -425,7 +424,7 @@ func TestTransactionByHash(t *testing.T) {
 	testAddr := common.Address(testWallet.GetAddress())
 
 	sim := NewSimulatedBackend(
-		core.GenesisAlloc{
+		types.GenesisAlloc{
 			testAddr: {Balance: big.NewInt(9223372036854775807)},
 		}, 10000000,
 	)
@@ -520,7 +519,7 @@ func TestEstimateGas(t *testing.T) {
 	var addr common.Address = wallet.GetAddress()
 	opts, _ := bind.NewKeyedTransactorWithChainID(wallet, big.NewInt(1337))
 
-	sim := NewSimulatedBackend(core.GenesisAlloc{addr: {Balance: big.NewInt(params.Quanta)}}, 10000000)
+	sim := NewSimulatedBackend(types.GenesisAlloc{addr: {Balance: big.NewInt(params.Quanta)}}, 10000000)
 	defer sim.Close()
 
 	parsed, _ := abi.JSON(strings.NewReader(contractAbi))
@@ -633,7 +632,7 @@ func TestEstimateGasWithPrice(t *testing.T) {
 	wallet, _ := wallet.Generate(wallet.ML_DSA_87)
 	addr := common.Address(wallet.GetAddress())
 
-	sim := NewSimulatedBackend(core.GenesisAlloc{addr: {Balance: big.NewInt(params.Quanta*2 + 2e17)}}, 10000000)
+	sim := NewSimulatedBackend(types.GenesisAlloc{addr: {Balance: big.NewInt(params.Quanta*2 + 2e17)}}, 10000000)
 	defer sim.Close()
 
 	recipient := common.MustParseAddress("Q000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000deadbeef")
@@ -1038,7 +1037,7 @@ func TestTransactionReceipt(t *testing.T) {
 
 func TestSuggestGasPrice(t *testing.T) {
 	sim := NewSimulatedBackend(
-		core.GenesisAlloc{},
+		types.GenesisAlloc{},
 		10000000,
 	)
 	defer sim.Close()

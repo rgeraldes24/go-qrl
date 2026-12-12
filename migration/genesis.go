@@ -13,6 +13,7 @@ import (
 	"github.com/theQRL/go-qrl/accounts/abi"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core"
+	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/core/vm"
 	"github.com/theQRL/go-qrl/crypto"
 )
@@ -79,8 +80,8 @@ func validTarget(chainID *big.Int, contract common.Address) error {
 
 // GenesisAccount returns a fully initialized, funded contract account. Genesis
 // installs its runtime directly; no constructor or initialization transaction runs.
-func GenesisAccount(s *Snapshot, chainID *big.Int, contract common.Address) (core.GenesisAccount, error) {
-	var account core.GenesisAccount
+func GenesisAccount(s *Snapshot, chainID *big.Int, contract common.Address) (types.Account, error) {
+	var account types.Account
 	if err := s.Validate(); err != nil {
 		return account, err
 	}
@@ -111,7 +112,7 @@ func GenesisAccount(s *Snapshot, chainID *big.Int, contract common.Address) (cor
 		return account, err
 	}
 
-	return core.GenesisAccount{Code: code, Storage: storage, Balance: total, Nonce: 1}, nil
+	return types.Account{Code: code, Storage: storage, Balance: total, Nonce: 1}, nil
 }
 
 func AddToGenesis(genesis *core.Genesis, s *Snapshot, contract common.Address) error {
@@ -123,7 +124,7 @@ func AddToGenesis(genesis *core.Genesis, s *Snapshot, contract common.Address) e
 		return err
 	}
 	if genesis.Alloc == nil {
-		genesis.Alloc = make(core.GenesisAlloc)
+		genesis.Alloc = make(types.GenesisAlloc)
 	}
 	genesis.Alloc[contract] = account
 	return nil

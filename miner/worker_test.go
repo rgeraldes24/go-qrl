@@ -62,7 +62,7 @@ func TestGenerateWorkStateReadFailure(t *testing.T) {
 		db := rawdb.NewMemoryDatabase()
 		gspec := &core.Genesis{
 			Config: params.TestChainConfig,
-			Alloc: core.GenesisAlloc{
+			Alloc: types.GenesisAlloc{
 				testBankAddress: {Balance: testBankFunds},
 				testUserAddress: {Code: code},
 			},

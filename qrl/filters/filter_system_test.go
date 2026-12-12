@@ -466,7 +466,7 @@ func TestExceedLogQueryLimit(t *testing.T) {
 		api    = NewFilterAPI(sys)
 		gspec  = &core.Genesis{
 			Config:  params.TestChainConfig,
-			Alloc:   core.GenesisAlloc{},
+			Alloc:   types.GenesisAlloc{},
 			BaseFee: big.NewInt(params.InitialBaseFee),
 		}
 	)

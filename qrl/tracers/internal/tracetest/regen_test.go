@@ -42,7 +42,7 @@ type fixtureScenario struct {
 	txValue    *big.Int
 	gas        uint64
 	create     bool
-	extraAlloc core.GenesisAlloc
+	extraAlloc types.GenesisAlloc
 }
 
 // TestRegenerateFixtures regenerates JSON fixtures under testdata/ for each
@@ -92,11 +92,11 @@ func TestRegenerateFixtures(t *testing.T) {
 		if !sc.create {
 			to = &contractAddr
 		}
-		alloc := core.GenesisAlloc{
+		alloc := types.GenesisAlloc{
 			sender: {Balance: new(big.Int).Mul(big.NewInt(10), big.NewInt(params.Quanta))},
 		}
 		if !sc.create && len(sc.targetCode) > 0 {
-			alloc[contractAddr] = core.GenesisAccount{
+			alloc[contractAddr] = types.Account{
 				Balance: new(big.Int),
 				Code:    sc.targetCode,
 			}
@@ -296,8 +296,8 @@ func sstoreCode(slot, value byte) []byte {
 	}
 }
 
-func accountWithCode(code []byte) core.GenesisAccount {
-	return core.GenesisAccount{Balance: new(big.Int), Code: code}
+func accountWithCode(code []byte) types.Account {
+	return types.Account{Balance: new(big.Int), Code: code}
 }
 
 func deepCallScenario(sc *fixtureScenario) {
@@ -359,7 +359,7 @@ func scenarioForFixture(rel string) fixtureScenario {
 		targetCode: []byte{
 			byte(vm.STOP),
 		},
-		extraAlloc: make(core.GenesisAlloc),
+		extraAlloc: make(types.GenesisAlloc),
 	}
 	switch {
 	case strings.Contains(name, "multi_contracts"):

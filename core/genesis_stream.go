@@ -159,7 +159,7 @@ func (s *streamedGenesis) buildState(preimages bool) (common.Hash512, error) {
 	for it.Next() {
 		owner := common.BytesToHash512(it.Key()[1:])
 		address := common.BytesToAddress(it.Value()[:common.AddressLength])
-		var account GenesisAccount
+		var account types.Account
 		if err := json.Unmarshal(it.Value()[common.AddressLength:], &account); err != nil {
 			return common.Hash512{}, err
 		}
