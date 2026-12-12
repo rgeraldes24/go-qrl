@@ -34,6 +34,7 @@ import (
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
+	"github.com/theQRL/go-qrl/core/tracing"
 	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/crypto"
 	"github.com/theQRL/go-qrl/params"
@@ -234,7 +235,7 @@ func TestStreamGenesisPreservesAdvancedState(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			s.SetBalance(common.Address{1}, uint256.NewInt(999))
+			s.SetBalance(common.Address{1}, uint256.NewInt(999), tracing.BalanceChangeUnspecified)
 			root, err := s.Commit(1, false)
 			if err != nil {
 				t.Fatal(err)

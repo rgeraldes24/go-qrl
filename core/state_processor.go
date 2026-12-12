@@ -78,7 +78,8 @@ func (p *StateProcessor) Process(block *types.Block, statedb *state.StateDB, cfg
 			return nil, nil, 0, fmt.Errorf("could not apply tx %d [%v]: %w", i, tx.Hash().Hex(), err)
 		}
 		statedb.SetTxContext(tx.Hash(), i)
-		receipt, err := applyTransaction(msg, gp, statedb, blockNumber, blockHash, tx, usedGas, vmenv)
+
+		receipt, err := ApplyTransactionWithQRVM(msg, gp, statedb, blockNumber, blockHash, tx, usedGas, vmenv)
 		if err != nil {
 			return nil, nil, 0, fmt.Errorf("could not apply tx %d [%v]: %w", i, tx.Hash().Hex(), err)
 		}
@@ -92,7 +93,18 @@ func (p *StateProcessor) Process(block *types.Block, statedb *state.StateDB, cfg
 	return receipts, allLogs, *usedGas, nil
 }
 
-func applyTransaction(msg *Message, gp *GasPool, statedb *state.StateDB, blockNumber *big.Int, blockHash common.Hash512, tx *types.Transaction, usedGas *uint64, qrvm *vm.QRVM) (*types.Receipt, error) {
+// ApplyTransactionWithQRVM attempts to apply a transaction to the given state database
+// and uses the input parameters for its environment similar to ApplyTransaction. However,
+// this method takes an already created QRVM instance as input.
+func ApplyTransactionWithQRVM(msg *Message, gp *GasPool, statedb *state.StateDB, blockNumber *big.Int, blockHash common.Hash512, tx *types.Transaction, usedGas *uint64, qrvm *vm.QRVM) (receipt *types.Receipt, err error) {
+	if qrvm.Config.Tracer != nil && qrvm.Config.Tracer.OnTxStart != nil {
+		qrvm.Config.Tracer.OnTxStart(qrvm.GetVMContext(), tx, msg.From)
+		if qrvm.Config.Tracer.OnTxEnd != nil {
+			defer func() {
+				qrvm.Config.Tracer.OnTxEnd(receipt, err)
+			}()
+		}
+	}
 	// Create a new context to be used in the QRVM environment.
 	txContext := NewQRVMTxContext(msg)
 	qrvm.Reset(txContext, statedb)
@@ -109,7 +121,7 @@ func applyTransaction(msg *Message, gp *GasPool, statedb *state.StateDB, blockNu
 
 	// Create a new receipt for the transaction, storing the status and gas used
 	// by the tx.
-	receipt := &types.Receipt{Type: tx.Type(), CumulativeGasUsed: *usedGas}
+	receipt = &types.Receipt{Type: tx.Type(), CumulativeGasUsed: *usedGas}
 	if result.Failed() {
 		receipt.Status = types.ReceiptStatusFailed
 	} else {
@@ -144,5 +156,5 @@ func ApplyTransaction(config *params.ChainConfig, bc ChainContext, author *commo
 	// Create a new context to be used in the QRVM environment
 	blockContext := NewQRVMBlockContext(header, bc, author)
 	vmenv := vm.NewQRVM(blockContext, vm.TxContext{}, statedb, config, cfg)
-	return applyTransaction(msg, gp, statedb, header.Number, header.Hash(), tx, usedGas, vmenv)
+	return ApplyTransactionWithQRVM(msg, gp, statedb, header.Number, header.Hash(), tx, usedGas, vmenv)
 }

@@ -24,6 +24,7 @@ import (
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
+	"github.com/theQRL/go-qrl/core/tracing"
 	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/params"
 )
@@ -42,15 +43,15 @@ func newCodeStoreOutOfGasTestVM(t *testing.T, creator common.Address) (*QRVM, *s
 		t.Fatal(err)
 	}
 	statedb.CreateAccount(creator)
-	statedb.AddBalance(creator, uint256.NewInt(10))
+	statedb.AddBalance(creator, uint256.NewInt(10), tracing.BalanceChangeUnspecified)
 
 	blockContext := BlockContext{
 		CanTransfer: func(db StateDB, address common.Address, amount *uint256.Int) bool {
 			return db.GetBalance(address).Cmp(amount) >= 0
 		},
 		Transfer: func(db StateDB, sender, recipient common.Address, amount *uint256.Int) {
-			db.SubBalance(sender, amount)
-			db.AddBalance(recipient, amount)
+			db.SubBalance(sender, amount, tracing.BalanceChangeUnspecified)
+			db.AddBalance(recipient, amount, tracing.BalanceChangeUnspecified)
 		},
 		BlockNumber: big.NewInt(0),
 	}

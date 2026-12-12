@@ -32,6 +32,7 @@ import (
 	"github.com/theQRL/go-qrl/common/math"
 	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
+	"github.com/theQRL/go-qrl/core/tracing"
 	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/log"
 	"github.com/theQRL/go-qrl/params"
@@ -133,7 +134,7 @@ func hashAlloc(ga *types.GenesisAlloc) (common.Hash512, error) {
 	}
 	for addr, account := range *ga {
 		if account.Balance != nil {
-			statedb.AddBalance(addr, uint256.MustFromBig(account.Balance))
+			statedb.AddBalance(addr, uint256.MustFromBig(account.Balance), tracing.BalanceIncreaseGenesisBalance)
 		}
 		statedb.SetCode(addr, account.Code)
 		statedb.SetNonce(addr, account.Nonce)
@@ -154,7 +155,9 @@ func flushAlloc(ga *types.GenesisAlloc, db qrldb.Database, triedb *trie.Database
 	}
 	for addr, account := range *ga {
 		if account.Balance != nil {
-			statedb.AddBalance(addr, uint256.MustFromBig(account.Balance))
+			// This is not actually logged via tracer because OnGenesisBlock
+			// already captures the allocations.
+			statedb.AddBalance(addr, uint256.MustFromBig(account.Balance), tracing.BalanceIncreaseGenesisBalance)
 		}
 		statedb.SetCode(addr, account.Code)
 		statedb.SetNonce(addr, account.Nonce)
@@ -179,6 +182,53 @@ func flushAlloc(ga *types.GenesisAlloc, db qrldb.Database, triedb *trie.Database
 	}
 	rawdb.WriteGenesisStateSpec(db, blockhash, blob)
 	return nil
+}
+
+func getGenesisState(db qrldb.Database, blockhash common.Hash512) (alloc types.GenesisAlloc, err error) {
+	source, err := rawdb.OpenGenesisJSON(db, blockhash)
+	if err != nil {
+		return nil, err
+	}
+	if source != nil {
+		// The genesis was imported as a stream, decode its allocation
+		// into memory.
+		var genesis Genesis
+		d := json.NewDecoder(source)
+		if err := d.Decode(&genesis); err != nil {
+			return nil, err
+		}
+		if _, err := d.Token(); err != io.EOF {
+			return nil, fmt.Errorf("invalid stored genesis ending: %v", err)
+		}
+
+		return genesis.Alloc, nil
+	}
+	blob := rawdb.ReadGenesisStateSpec(db, blockhash)
+	if len(blob) != 0 {
+		if err := alloc.UnmarshalJSON(blob); err != nil {
+			return nil, err
+		}
+
+		return alloc, nil
+	}
+
+	// Genesis allocation is missing and there are several possibilities:
+	// the node is legacy which doesn't persist the genesis allocation or
+	// the persisted allocation is just lost.
+	// - supported networks(mainnet, testnets), recover with defined allocations
+	// - private network, can't recover
+	var genesis *Genesis
+	switch blockhash {
+	case params.MainnetGenesisHash:
+		genesis = DefaultGenesisBlock()
+	case params.BetaNetGenesisHash:
+		genesis = DefaultBetaNetGenesisBlock()
+	}
+	if genesis != nil {
+		return genesis.Alloc, nil
+	}
+
+	return nil, nil
 }
 
 // CommitGenesisState loads the stored genesis state with the given block

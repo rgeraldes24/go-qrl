@@ -23,6 +23,7 @@ import (
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core/rawdb"
 	"github.com/theQRL/go-qrl/core/state"
+	"github.com/theQRL/go-qrl/core/tracing"
 	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/crypto/pqcrypto/wallet"
 	"github.com/theQRL/go-qrl/event"
@@ -58,7 +59,7 @@ func fillPool(t testing.TB, pool *LegacyPool) {
 	nonExecutableTxs := types.Transactions{}
 	for range 384 {
 		wallet, _ := wallet.Generate(wallet.ML_DSA_87)
-		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(10000000000))
+		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(10000000000), tracing.BalanceChangeUnspecified)
 		// Add executable ones
 		for j := 0; j < int(pool.config.AccountSlots); j++ {
 			executableTxs = append(executableTxs, dynamicFeeTx(uint64(j), 100000, big.NewInt(300), big.NewInt(0), wallet))
@@ -100,7 +101,7 @@ func TestTransactionFutureAttack(t *testing.T) {
 	// Now, future transaction attack starts, let's add a bunch of expensive non-executables, and see if the pending-count drops
 	{
 		wallet, _ := wallet.Generate(wallet.ML_DSA_87)
-		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000))
+		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000), tracing.BalanceChangeUnspecified)
 		futureTxs := types.Transactions{}
 		for j := 0; j < int(pool.config.GlobalSlots+pool.config.GlobalQueue); j++ {
 			futureTxs = append(futureTxs, dynamicFeeTx(1000+uint64(j), 100000, big.NewInt(500), big.NewInt(0), wallet))
@@ -137,7 +138,7 @@ func TestTransactionFuture1559(t *testing.T) {
 	// Now, future transaction attack starts, let's add a bunch of expensive non-executables, and see if the pending-count drops
 	{
 		wallet, _ := wallet.Generate(wallet.ML_DSA_87)
-		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000))
+		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000), tracing.BalanceChangeUnspecified)
 		futureTxs := types.Transactions{}
 		for j := 0; j < int(pool.config.GlobalSlots+pool.config.GlobalQueue); j++ {
 			futureTxs = append(futureTxs, dynamicFeeTx(1000+uint64(j), 100000, big.NewInt(200), big.NewInt(101), wallet))
@@ -191,7 +192,7 @@ func TestTransactionZAttack(t *testing.T) {
 	for j := 0; j < int(pool.config.GlobalQueue); j++ {
 		futureTxs := types.Transactions{}
 		wallet, _ := wallet.Generate(wallet.ML_DSA_87)
-		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000))
+		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000), tracing.BalanceChangeUnspecified)
 		futureTxs = append(futureTxs, dynamicFeeTx(1000+uint64(j), 21000, big.NewInt(500), big.NewInt(0), wallet))
 		pool.addRemotesSync(futureTxs)
 	}
@@ -199,7 +200,7 @@ func TestTransactionZAttack(t *testing.T) {
 	overDraftTxs := types.Transactions{}
 	{
 		wallet, _ := wallet.Generate(wallet.ML_DSA_87)
-		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000))
+		pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000), tracing.BalanceChangeUnspecified)
 		for j := 0; j < int(pool.config.GlobalSlots); j++ {
 			overDraftTxs = append(overDraftTxs, dynamicFeeValuedTransaction(uint64(j), 600000000000, 21000, big.NewInt(500), wallet))
 		}
@@ -236,7 +237,7 @@ func BenchmarkFutureAttack(b *testing.B) {
 	fillPool(b, pool)
 
 	wallet, _ := wallet.Generate(wallet.ML_DSA_87)
-	pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000))
+	pool.currentState.AddBalance(wallet.GetAddress(), uint256.NewInt(100000000000), tracing.BalanceChangeUnspecified)
 	futureTxs := types.Transactions{}
 
 	for n := 0; n < b.N; n++ {

@@ -24,6 +24,7 @@ import (
 	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/core/rawdb"
+	"github.com/theQRL/go-qrl/core/tracing"
 	"github.com/theQRL/go-qrl/core/types"
 )
 
@@ -35,9 +36,9 @@ func filledStateDB() *StateDB {
 	skey := common.HexToHash512("aaa")
 	sval := common.HexToStorageValue64("bbb")
 
-	state.SetBalance(addr, uint256.NewInt(42)) // Change the account trie
-	state.SetCode(addr, []byte("hello"))       // Change an external metadata
-	state.SetState(addr, skey, sval)           // Change the storage trie
+	state.SetBalance(addr, uint256.NewInt(42), tracing.BalanceChangeUnspecified) // Change the account trie
+	state.SetCode(addr, []byte("hello"))                                         // Change an external metadata
+	state.SetState(addr, skey, sval)                                             // Change the storage trie
 	for i := range 100 {
 		sk := common.BigToHash512(big.NewInt(int64(i)))
 		state.SetState(addr, sk, common.BytesToStorageValue64(sk.Bytes())) // Change the storage trie

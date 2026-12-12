@@ -154,13 +154,13 @@ func TestSetFeeDefaults(t *testing.T) {
 	}
 }
 
-func TestTransactionArgsToMessageNilBaseFee(t *testing.T) {
+func TestTransactionArgsCallDefaultsNilBaseFee(t *testing.T) {
 	args := &TransactionArgs{
 		MaxFeePerGas:         (*hexutil.Big)(big.NewInt(100)),
 		MaxPriorityFeePerGas: (*hexutil.Big)(big.NewInt(7)),
 	}
 	// go-qrl is post-London only, nil BaseFee must return an error.
-	_, err := args.ToMessage(0, nil)
+	err := args.CallDefaults(0, nil, big.NewInt(1))
 	if err == nil {
 		t.Fatal("expected error for nil BaseFee, got nil")
 	}

@@ -126,7 +126,7 @@ func prepareClaim(s *Snapshot, lookup func(string) (Account, error), chainID *bi
 		input = append(input, sig...)
 		input = append(input, pk...)
 		precompile := vm.PrecompiledContractsZond[common.BytesToAddress([]byte{7})]
-		result, _, err := vm.RunPrecompiledContract(precompile, input, precompile.RequiredGas(input))
+		result, _, err := vm.RunPrecompiledContract(precompile, input, precompile.RequiredGas(input), nil)
 		if err != nil || len(result) != vm.WordBytes || new(big.Int).SetBytes(result).Cmp(big.NewInt(1)) != 0 {
 			return nil, fmt.Errorf("%s: invalid signature for this exact claim", name)
 		}

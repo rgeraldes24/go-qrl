@@ -63,7 +63,7 @@ func TestShake256Gas(t *testing.T) {
 		}
 	}
 
-	if _, _, err := RunPrecompiledContract(precompile, nil, params.Shake256BaseGas-1); err != ErrOutOfGas {
+	if _, _, err := RunPrecompiledContract(precompile, nil, params.Shake256BaseGas-1, nil); err != ErrOutOfGas {
 		t.Fatalf("got %v, want %v", err, ErrOutOfGas)
 	}
 	// With 48 gas per 64-byte word the largest input cannot overflow uint64:
@@ -199,7 +199,7 @@ func BenchmarkPrecompiledShake256(b *testing.B) {
 	gas := precompile.RequiredGas(input)
 	b.ReportAllocs()
 	for b.Loop() {
-		if _, _, err := RunPrecompiledContract(precompile, input, gas); err != nil {
+		if _, _, err := RunPrecompiledContract(precompile, input, gas, nil); err != nil {
 			b.Fatal(err)
 		}
 	}

@@ -9,6 +9,7 @@ import (
 
 	"github.com/holiman/uint256"
 	"github.com/theQRL/go-qrl/common"
+	"github.com/theQRL/go-qrl/core/tracing"
 	"github.com/theQRL/go-qrl/core/vm"
 	"github.com/theQRL/go-qrl/core/vm/runtime"
 	"github.com/theQRL/go-qrllib/crypto/xmss"
@@ -112,7 +113,7 @@ func TestClaimSignatureDomain(t *testing.T) {
 					t.Fatal(err)
 				}
 				x.state.SetCode(copyAddress, allocation.Code)
-				x.state.SetBalance(copyAddress, uint256.MustFromBig(allocation.Balance))
+				x.state.SetBalance(copyAddress, uint256.MustFromBig(allocation.Balance), tracing.BalanceChangeUnspecified)
 				for key, value := range allocation.Storage {
 					x.state.SetState(copyAddress, key, value)
 				}

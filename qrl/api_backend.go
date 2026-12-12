@@ -378,6 +378,6 @@ func (b *QRLAPIBackend) StateAtBlock(ctx context.Context, block *types.Block, re
 	return b.qrl.stateAtBlock(ctx, block, reexec, base, readOnly, preferDisk)
 }
 
-func (b *QRLAPIBackend) StateAtTransaction(ctx context.Context, block *types.Block, txIndex int, reexec uint64) (*core.Message, vm.BlockContext, *state.StateDB, tracers.StateReleaseFunc, error) {
+func (b *QRLAPIBackend) StateAtTransaction(ctx context.Context, block *types.Block, txIndex int, reexec uint64) (*types.Transaction, vm.BlockContext, *state.StateDB, tracers.StateReleaseFunc, error) {
 	return b.qrl.stateAtTransaction(ctx, block, txIndex, reexec)
 }

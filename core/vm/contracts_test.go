@@ -64,7 +64,7 @@ func testPrecompiled(addr string, test precompiledTest, t *testing.T) {
 	in := common.Hex2Bytes(test.Input)
 	gas := p.RequiredGas(in)
 	t.Run(fmt.Sprintf("%s-Gas=%d", test.Name, gas), func(t *testing.T) {
-		if res, _, err := RunPrecompiledContract(p, in, gas); err != nil {
+		if res, _, err := RunPrecompiledContract(p, in, gas, nil); err != nil {
 			t.Error(err)
 		} else if common.Bytes2Hex(res) != test.Expected {
 			t.Errorf("Expected %v, got %v", test.Expected, common.Bytes2Hex(res))
@@ -87,7 +87,7 @@ func testPrecompiledOOG(addr string, test precompiledTest, t *testing.T) {
 	gas := p.RequiredGas(in) - 1
 
 	t.Run(fmt.Sprintf("%s-Gas=%d", test.Name, gas), func(t *testing.T) {
-		_, _, err := RunPrecompiledContract(p, in, gas)
+		_, _, err := RunPrecompiledContract(p, in, gas, nil)
 		if err.Error() != "out of gas" {
 			t.Errorf("Expected error [out of gas], got [%v]", err)
 		}
@@ -106,7 +106,7 @@ func testPrecompiledFailure(addr string, test precompiledFailureTest, t *testing
 	in := common.Hex2Bytes(test.Input)
 	gas := p.RequiredGas(in)
 	t.Run(test.Name, func(t *testing.T) {
-		_, _, err := RunPrecompiledContract(p, in, gas)
+		_, _, err := RunPrecompiledContract(p, in, gas, nil)
 		if err.Error() != test.ExpectedError {
 			t.Errorf("Expected error [%v], got [%v]", test.ExpectedError, err)
 		}
@@ -139,7 +139,7 @@ func benchmarkPrecompiled(addr string, test precompiledTest, bench *testing.B) {
 		start := time.Now()
 		for bench.Loop() {
 			copy(data, in)
-			res, _, err = RunPrecompiledContract(p, data, reqGas)
+			res, _, err = RunPrecompiledContract(p, data, reqGas, nil)
 		}
 		elapsed := max(uint64(time.Since(start)), 1)
 		gasUsed := reqGas * uint64(bench.N)
@@ -238,7 +238,7 @@ func TestPrecompiledModExpLengthLimit(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			in := append(append(append([]byte{}, test.baseLen...), test.expLen...), test.modLen...)
 			// Supply the maximum amount of gas, so that only the length check can fail
-			_, _, err := RunPrecompiledContract(p, in, ^uint64(0))
+			_, _, err := RunPrecompiledContract(p, in, ^uint64(0), nil)
 			if err != test.wantErr {
 				t.Errorf("Expected error [%v], got [%v]", test.wantErr, err)
 			}
@@ -535,7 +535,7 @@ func newRawMLDSA87VerifyInput(tb testing.TB, context []byte) []byte {
 func runMLDSA87Verify(t *testing.T, input []byte) []byte {
 	t.Helper()
 	p := allPrecompiles[common.MustParseAddress(precompileAddress("03"))]
-	output, remaining, err := RunPrecompiledContract(p, input, params.MLDSA87VerifyGas)
+	output, remaining, err := RunPrecompiledContract(p, input, params.MLDSA87VerifyGas, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -587,7 +587,7 @@ func newXMSSVerifyInput(message, signature, extendedPK []byte) []byte {
 func runXMSSVerify(t *testing.T, input []byte) []byte {
 	t.Helper()
 	p := allPrecompiles[common.MustParseAddress(precompileAddress("07"))]
-	output, _, err := RunPrecompiledContract(p, input, p.RequiredGas(input))
+	output, _, err := RunPrecompiledContract(p, input, p.RequiredGas(input), nil)
 	if err != nil {
 		t.Fatalf("xmssverify failed: %v", err)
 	}

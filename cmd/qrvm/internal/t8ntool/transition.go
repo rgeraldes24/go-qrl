@@ -29,6 +29,7 @@ import (
 	"github.com/theQRL/go-qrl/common/hexutil"
 	"github.com/theQRL/go-qrl/consensus/misc/eip1559"
 	"github.com/theQRL/go-qrl/core/state"
+	"github.com/theQRL/go-qrl/core/tracing"
 	"github.com/theQRL/go-qrl/core/types"
 	"github.com/theQRL/go-qrl/core/vm"
 	"github.com/theQRL/go-qrl/crypto/pqcrypto/wallet"
@@ -84,9 +85,9 @@ type input struct {
 func Transition(ctx *cli.Context) error {
 	var (
 		err    error
-		tracer vm.QRVMLogger
+		tracer *tracing.Hooks
 	)
-	var getTracer func(txIndex int, txHash common.Hash512) (vm.QRVMLogger, error)
+	var getTracer func(txIndex int, txHash common.Hash512) (*tracing.Hooks, error)
 
 	baseDir, err := createBasedir(ctx)
 	if err != nil {
@@ -107,7 +108,7 @@ func Transition(ctx *cli.Context) error {
 				prevFile.Close()
 			}
 		}()
-		getTracer = func(txIndex int, txHash common.Hash512) (vm.QRVMLogger, error) {
+		getTracer = func(txIndex int, txHash common.Hash512) (*tracing.Hooks, error) {
 			if prevFile != nil {
 				prevFile.Close()
 			}
@@ -119,7 +120,7 @@ func Transition(ctx *cli.Context) error {
 			return logger.NewJSONLogger(logConfig, traceFile), nil
 		}
 	} else {
-		getTracer = func(txIndex int, txHash common.Hash512) (tracer vm.QRVMLogger, err error) {
+		getTracer = func(txIndex int, txHash common.Hash512) (tracer *tracing.Hooks, err error) {
 			return nil, nil
 		}
 	}

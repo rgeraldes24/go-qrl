@@ -180,77 +180,88 @@ func (args *TransactionArgs) setDynamicFeeDefaults(ctx context.Context, head *ty
 	return nil
 }
 
+// CallDefaults sanitizes the transaction arguments, often filling in zero values,
+// for the purpose of qrl_call class of RPC methods.
+func (args *TransactionArgs) CallDefaults(globalGasCap uint64, baseFee *big.Int, chainID *big.Int) error {
+	if args.ChainID == nil {
+		args.ChainID = (*hexutil.Big)(chainID)
+	} else {
+		if have := (*big.Int)(args.ChainID); have.Cmp(chainID) != 0 {
+			return fmt.Errorf("chainId does not match node's (have=%v, want=%v)", have, chainID)
+		}
+	}
+	if args.Gas == nil {
+		gas := globalGasCap
+		if gas == 0 {
+			gas = uint64(gomath.MaxUint64 / 2)
+		}
+		args.Gas = (*hexutil.Uint64)(&gas)
+	} else {
+		if globalGasCap > 0 && globalGasCap < uint64(*args.Gas) {
+			log.Warn("Caller gas above allowance, capping", "requested", args.Gas, "cap", globalGasCap)
+			args.Gas = (*hexutil.Uint64)(&globalGasCap)
+		}
+	}
+	if args.Nonce == nil {
+		args.Nonce = new(hexutil.Uint64)
+	}
+	if args.Value == nil {
+		args.Value = new(hexutil.Big)
+	}
+	// BaseFee is always required in go-qrl.
+	if baseFee == nil {
+		return errors.New("missing BaseFee")
+	}
+	// A basefee is provided, necessitating 1559-type execution
+	if args.MaxFeePerGas == nil {
+		args.MaxFeePerGas = new(hexutil.Big)
+	}
+	if args.MaxPriorityFeePerGas == nil {
+		args.MaxPriorityFeePerGas = new(hexutil.Big)
+	}
+
+	return nil
+}
+
 // ToMessage converts the transaction arguments to the Message type used by the
 // core qrvm. This method is used in calls and traces that do not require a real
 // live transaction.
-func (args *TransactionArgs) ToMessage(globalGasCap uint64, baseFee *big.Int) (*core.Message, error) {
-	// Set sender address or use zero address if none specified.
-	addr := args.from()
-
-	// Set default gas & gas price if none were set
-	gas := globalGasCap
-	if gas == 0 {
-		gas = uint64(gomath.MaxUint64 / 2)
-	}
-	if args.Gas != nil {
-		gas = uint64(*args.Gas)
-	}
-	if globalGasCap != 0 && globalGasCap < gas {
-		log.Warn("Caller gas above allowance, capping", "requested", gas, "cap", globalGasCap)
-		gas = globalGasCap
-	}
+// Assumes that fields are not nil, i.e. setDefaults or CallDefaults has been called.
+func (args *TransactionArgs) ToMessage(baseFee *big.Int) *core.Message {
 	var (
 		gasPrice  *big.Int
 		gasFeeCap *big.Int
 		gasTipCap *big.Int
 	)
-
-	// BaseFee is always required in go-qrl.
-	if baseFee == nil {
-		return nil, errors.New("missing BaseFee")
-	}
 	// User specified 1559 gas fields (or none), use those
-	gasFeeCap = new(big.Int)
-	if args.MaxFeePerGas != nil {
-		gasFeeCap = args.MaxFeePerGas.ToInt()
-	}
-	gasTipCap = new(big.Int)
-	if args.MaxPriorityFeePerGas != nil {
-		gasTipCap = args.MaxPriorityFeePerGas.ToInt()
-	}
+	gasFeeCap = args.MaxFeePerGas.ToInt()
+	gasTipCap = args.MaxPriorityFeePerGas.ToInt()
 	// Backfill the gasPrice for QRVM execution, unless we're all zeroes
 	gasPrice = new(big.Int).Set(gasFeeCap)
 	if gasFeeCap.BitLen() > 0 || gasTipCap.BitLen() > 0 {
 		gasPrice = math.BigMin(new(big.Int).Add(gasTipCap, baseFee), gasFeeCap)
 	}
-
-	value := new(big.Int)
-	if args.Value != nil {
-		value = args.Value.ToInt()
-	}
-	data := args.data()
 	var accessList types.AccessList
 	if args.AccessList != nil {
 		accessList = *args.AccessList
 	}
-	msg := &core.Message{
-		From:              addr,
+	return &core.Message{
+		From:              args.from(),
 		To:                args.To,
-		Value:             value,
-		GasLimit:          gas,
+		Value:             (*big.Int)(args.Value),
+		GasLimit:          uint64(*args.Gas),
 		GasPrice:          gasPrice,
 		GasFeeCap:         gasFeeCap,
 		GasTipCap:         gasTipCap,
-		Data:              data,
+		Data:              args.data(),
 		AccessList:        accessList,
 		SkipAccountChecks: true,
 	}
-	return msg, nil
 }
 
-// toTransaction converts the arguments to a transaction.
+// ToTransaction converts the arguments to a transaction.
 // This assumes that setDefaults has been called.
-func (args *TransactionArgs) toTransaction() *types.Transaction {
+func (args *TransactionArgs) ToTransaction() *types.Transaction {
 	var data types.TxData
 
 	al := types.AccessList{}
@@ -271,10 +282,4 @@ func (args *TransactionArgs) toTransaction() *types.Transaction {
 	}
 
 	return types.NewTx(data)
-}
-
-// ToTransaction converts the arguments to a transaction.
-// This assumes that setDefaults has been called.
-func (args *TransactionArgs) ToTransaction() *types.Transaction {
-	return args.toTransaction()
 }

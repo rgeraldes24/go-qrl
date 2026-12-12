@@ -241,6 +241,46 @@ func callContract(addr common.Address) []byte {
 	)
 }
 
+// callContractWithValue calls addr with a value the caller has to own.
+func callContractWithValue(addr common.Address, value byte) []byte {
+	return seq(
+		push1(0x00), // retSize
+		push1(0x00), // retOffset
+		push1(0x00), // inSize
+		push1(0x00), // inOffset
+		push1(value),
+		pushAddress(addr),
+		[]byte{byte(vm.GAS), byte(vm.CALL)},
+	)
+}
+
+// createWithValue creates an empty contract with an endowment the creator has
+// to own.
+func createWithValue(value byte) []byte {
+	return seq(
+		push1(0x00), // size
+		push1(0x00), // offset
+		push1(value),
+		[]byte{byte(vm.CREATE)},
+	)
+}
+
+// createChildInitCode is init code that itself creates a contract, and then
+// deploys empty code.
+func createChildInitCode() []byte {
+	childInit := []byte{byte(vm.PUSH1), 0x00, byte(vm.PUSH1), 0x00, byte(vm.RETURN)}
+	return seq(
+		pushBytes(childInit),
+		push1(0x00),
+		[]byte{byte(vm.MSTORE)},
+		push1(byte(len(childInit))),              // size
+		push1(byte(vm.WordBytes-len(childInit))), // offset
+		push1(0x00),                              // value
+		[]byte{byte(vm.CREATE), byte(vm.POP)},
+		childInit,
+	)
+}
+
 func delegateCallContract(addr common.Address) []byte {
 	return seq(
 		push1(0x00), // retSize
@@ -368,11 +408,23 @@ func scenarioForFixture(rel string) fixtureScenario {
 		sc.targetCode = repeatedLogs(50)
 	case strings.Contains(name, "include_precompiled") || strings.Contains(name, "precompiled"):
 		precompileScenario(&sc)
+	case strings.Contains(name, "instafail"):
+		// The target owns nothing, so its call with a value fails at once.
+		sc.targetCode = seq(callContractWithValue(fixtureAddress(0xe1), 0x01), []byte{byte(vm.STOP)})
+	case strings.Contains(name, "create_inerror"):
+		// The target owns nothing, so its create with a value fails at once.
+		sc.targetCode = seq(createWithValue(0x01), []byte{byte(vm.STOP)})
+	case strings.Contains(name, "no_balance_error"):
+		// As above, and then the target itself fails.
+		sc.targetCode = seq(createWithValue(0x01), []byte{byte(vm.INVALID)})
 	case strings.Contains(name, "deep") || strings.Contains(name, "inner") || strings.Contains(name, "nested"):
 		deepCallScenario(&sc)
 	case strings.Contains(name, "transfer"):
 		sc.txValue = big.NewInt(1000)
 		sc.targetCode = nil
+	case strings.Contains(name, "create_create"):
+		sc.create = true
+		sc.txData = createChildInitCode()
 	case strings.Contains(name, "create"):
 		sc.create = true
 		sc.txData = []byte{
@@ -439,14 +491,18 @@ func runTraceForFixture(t *testing.T, scenario string, genesis *core.Genesis, ct
 	if err != nil {
 		t.Fatalf("new tracer %s: %v", tracerName, err)
 	}
-	qrvm := vm.NewQRVM(blockCtx, txCtx, statedb, genesis.Config, vm.Config{Tracer: tracer})
+	statedb.SetLogger(tracer.Hooks)
+	qrvm := vm.NewQRVM(blockCtx, txCtx, statedb, genesis.Config, vm.Config{Tracer: tracer.Hooks})
 	msg, err := core.TransactionToMessage(tx, signer, nil)
 	if err != nil {
 		t.Fatalf("TransactionToMessage(%s): %v", scenario, err)
 	}
-	if _, err := core.ApplyMessage(qrvm, msg, new(core.GasPool).AddGas(tx.Gas())); err != nil {
+	tracer.OnTxStart(qrvm.GetVMContext(), tx, msg.From)
+	vmRet, err := core.ApplyMessage(qrvm, msg, new(core.GasPool).AddGas(tx.Gas()))
+	if err != nil {
 		t.Fatalf("ApplyMessage(%s): %v", scenario, err)
 	}
+	tracer.OnTxEnd(&types.Receipt{GasUsed: vmRet.UsedGas}, nil)
 	out, err := tracer.GetResult()
 	if err != nil {
 		t.Fatalf("GetResult(%s): %v", scenario, err)
