@@ -1662,7 +1662,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#32123](https://github.com/ethereum/go-ethereum/pull/32123) core/filtermaps: clean up log format of unindexing message `core/filtermaps`
 - [ ] [#32125](https://github.com/ethereum/go-ethereum/pull/32125) eth/catalyst: fix the log message in newPayloadV4 `qrl/catalyst`
 - [ ] [#32110](https://github.com/ethereum/go-ethereum/pull/32110) internal/ethapi: prealloc map for the txpool api `internal/qrlapi`
-- [ ] [#32021](https://github.com/ethereum/go-ethereum/pull/32021) ethapi: reduce some of the wasted effort in GetTransactionReceipt `core`, `core/rawdb`, `core/types`, `graphql` **consensus**
+- [ ] [#32021](https://github.com/ethereum/go-ethereum/pull/32021) ethapi: reduce some of the wasted effort in GetTransactionReceipt `core`, `core/rawdb`, `core/types`, `graphql` **consensus** — needs the tx-indexer chain first (#28857, #28865, #28908, #31638, #31752 and the findTxInBlockBody change); when ported, move the auto-mine hooks in internal/qrlapi/api_test.go (from #32830, cyyber/go-qrl#487) from GetTransaction/GetReceipts to GetCanonicalTransaction/GetCanonicalReceipt
 - [ ] [#32073](https://github.com/ethereum/go-ethereum/pull/32073) internal: remove unused shh and swarm modules from console `internal/jsre`, `rpc`
 - [ ] [#31659](https://github.com/ethereum/go-ethereum/pull/31659) core/filtermaps: define APIs for map, epoch calculation `core/filtermaps`, `core/rawdb`, `qrl`, `qrl/filters`
 - [ ] [#32129](https://github.com/ethereum/go-ethereum/pull/32129) core/types: blockTimestamp in logs is hex-encoded `core/types`, `internal/qrlapi`, `qrl/filters` **consensus**
