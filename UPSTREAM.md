@@ -7,10 +7,10 @@ Generated from go-ethereum `e0feab521` (2026-11-23).
 | Status | Commits |
 |---|---|
 | `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 210 |
-| `[~]` port open in a go-qrl PR | 109 |
+| `[~]` port open in a go-qrl PR | 115 |
 | `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 152 |
 | `[-]` build, CI, docs or release housekeeping only | 338 |
-| `[ ]` to review and port | 2217 |
+| `[ ]` to review and port | 2211 |
 | **Total** | **3026** |
 
 Flags on commits to port: **consensus** touches state transition, the VM, types, state, trie or chain config; **security?** has a word like crash, panic, DoS or limit in its title. The statuses are a first pass from file paths and references: check each before porting.
@@ -114,7 +114,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [x] [#28220](https://github.com/ethereum/go-ethereum/pull/28220) eth/fetcher: fix fetcher timeout `qrl/fetcher` — already in go-qrl
 - [-] [3f907d6a6f](https://github.com/ethereum/go-ethereum/commit/3f907d6a6f) params: release Geth v1.13.4 `params` — build/CI/docs/release
 
-## v1.14.0 (2024-04-24): 498 commits, 370 to review
+## v1.14.0 (2024-04-24): 498 commits, 366 to review
 
 - [-] [aeb0abf80a](https://github.com/ethereum/go-ethereum/commit/aeb0abf80a) params: begin v1.13.5 release cycle `params` — build/CI/docs/release
 - [x] [#28350](https://github.com/ethereum/go-ethereum/pull/28350) core, trie, eth: refactor stacktrie constructor `core/state`, `qrl/protocols`, `tests/fuzzers`, `trie` **consensus** — pushed to cyyber/main as 190605aee0 (from rgeraldes24/go-qrl#91)
@@ -323,7 +323,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#28860](https://github.com/ethereum/go-ethereum/pull/28860) core/vm: fix misleading comment `core/vm` **consensus**
 - [ ] [#28230](https://github.com/ethereum/go-ethereum/pull/28230) eth/catalyst: add timestamp checks to fcu and new payload and improve param checks `params`, `params/forks`, `qrl/catalyst` **consensus**
 - [~] [#28837](https://github.com/ethereum/go-ethereum/pull/28837) core/txpool, eth/catalyst: fix racy simulator due to txpool background reset `core/txpool`, `qrl/catalyst` — cyyber/go-qrl#509, stacked on #508 (sealBlock hunk; rest already in go-qrl)
-- [ ] [#28857](https://github.com/ethereum/go-ethereum/pull/28857) core: move tx indexer to its own file `core`, `internal/qrlapi` **consensus**
+- [~] [#28857](https://github.com/ethereum/go-ethereum/pull/28857) core: move tx indexer to its own file `core`, `internal/qrlapi` **consensus** — cyyber/go-qrl#538, stacked on #537
 - [ ] [#28246](https://github.com/ethereum/go-ethereum/pull/28246) eth/catalyst: prefix payload id with version `beacon/engine`, `miner`, `qrl/catalyst`
 - [ ] [#28864](https://github.com/ethereum/go-ethereum/pull/28864) ethclient: fix flaky test `qrlclient`
 - [-] [99dc3fe118](https://github.com/ethereum/go-ethereum/commit/99dc3fe118) params: go-ethereum v1.13.11 stable `params` — build/CI/docs/release
@@ -333,7 +333,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [#28889](https://github.com/ethereum/go-ethereum/pull/28889) README.md: fix travis badge — build/CI/docs/release
 - [ ] [#28882](https://github.com/ethereum/go-ethereum/pull/28882) eth/catalyst: allow payload attributes v1 in fcu v2 `qrl/catalyst`
 - [-] [#28893](https://github.com/ethereum/go-ethereum/pull/28893) docs/postmortems: fix outdated link — build/CI/docs/release
-- [ ] [#28865](https://github.com/ethereum/go-ethereum/pull/28865) core: reset tx lookup cache if necessary `core` **consensus**
+- [~] [#28865](https://github.com/ethereum/go-ethereum/pull/28865) core: reset tx lookup cache if necessary `core` **consensus** — cyyber/go-qrl#539, stacked on #538
 - [ ] [#28900](https://github.com/ethereum/go-ethereum/pull/28900) build: fix problem with windows line-endings in CI download `internal/build`
 - [ ] [#28581](https://github.com/ethereum/go-ethereum/pull/28581) eth/downloader: fix skeleton cleanup `qrl/downloader`
 - [-] [#28916](https://github.com/ethereum/go-ethereum/pull/28916) deps: update memsize — build/CI/docs/release
@@ -344,7 +344,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#28932](https://github.com/ethereum/go-ethereum/pull/28932) internal/flags: fix --miner.gasprice default listing `internal/flags`
 - [ ] [#28881](https://github.com/ethereum/go-ethereum/pull/28881) all: fix typos in comments `accounts/abi`, `accounts/scwallet`, `core`, `core/rawdb` **consensus**
 - [-] [#28845](https://github.com/ethereum/go-ethereum/pull/28845) Makefile: add help target to display available targets — build/CI/docs/release
-- [ ] [#28908](https://github.com/ethereum/go-ethereum/pull/28908) core: cache transaction indexing tail in memory `core`
+- [~] [#28908](https://github.com/ethereum/go-ethereum/pull/28908) core: cache transaction indexing tail in memory `core` — cyyber/go-qrl#540, stacked on #539
 - [~] [#28933](https://github.com/ethereum/go-ethereum/pull/28933) eth, miner: fix enforcing the minimum miner tip `accounts/abi`, `miner`, `qrl`, `qrlclient/simulated` — cyyber/go-qrl#518, stacked on #493 (only WithMinerMinTip is new; the rest is already in go-qrl)
 - [ ] [#28944](https://github.com/ethereum/go-ethereum/pull/28944) core/state, core/vm: minor uint256 related perf improvements `core/state`, `core/vm` **consensus**
 - [ ] [#26621](https://github.com/ethereum/go-ethereum/pull/26621) cmd,internal/era: implement `export-history` subcommand `cmd/era`, `cmd/gqrl`, `cmd/utils`, `core`
@@ -563,7 +563,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#29489](https://github.com/ethereum/go-ethereum/pull/29489) internal, signer/core: replace path.Join with filepath.Join `internal/build`, `internal/jsre`, `signer/core`
 - [x] [#29488](https://github.com/ethereum/go-ethereum/pull/29488) rlp: replace reflect.PtrTo with reflect.PointerTo `rlp` — already in go-qrl (found when splitting cyyber/go-qrl#434)
 - [ ] [#29445](https://github.com/ethereum/go-ethereum/pull/29445) core/vm: move bls precompiles to correct addresses `core/vm`, `tests/fuzzers` **consensus**
-- [ ] [#29343](https://github.com/ethereum/go-ethereum/pull/29343) core: add txlookup lock `core` **consensus**
+- [~] [#29343](https://github.com/ethereum/go-ethereum/pull/29343) core: add txlookup lock `core` **consensus** — cyyber/go-qrl#541, stacked on #540
 - [ ] [#29241](https://github.com/ethereum/go-ethereum/pull/29241) all: use timer instead of time.After in loops, to avoid memleaks `core/bloombits`, `p2p/simulations`, `qrl/downloader`, `qrlstats`
 - [-] [#29388](https://github.com/ethereum/go-ethereum/pull/29388) core/tracing: add changelog — build/CI/docs/release
 - [ ] [#29490](https://github.com/ethereum/go-ethereum/pull/29490) all: use big.Sign to compare with zero `core`, `internal/qrlapi`, `qrl`, `qrlclient/gethclient`
@@ -1313,7 +1313,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#31317](https://github.com/ethereum/go-ethereum/pull/31317) core: match on deposit contract log topic `core` **consensus**
 - [-] [4263936a04](https://github.com/ethereum/go-ethereum/commit/4263936a04) version: release v1.15.5 stable `version` — build/CI/docs/release
 
-## v1.15.6 (2025-03-25): 57 commits, 46 to review
+## v1.15.6 (2025-03-25): 57 commits, 44 to review
 
 - [-] [2645b4e0bf](https://github.com/ethereum/go-ethereum/commit/2645b4e0bf) version: begin v1.15.6 release cycle `version` — build/CI/docs/release
 - [-] [#31314](https://github.com/ethereum/go-ethereum/pull/31314) build: fix execution-spec-tests sanitycheck URL — build/CI/docs/release
@@ -1326,7 +1326,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [-] [#31334](https://github.com/ethereum/go-ethereum/pull/31334) go.mod: update crypto to remove dependency warning — build/CI/docs/release
 - [ ] [#31360](https://github.com/ethereum/go-ethereum/pull/31360) cmd: ctrl-c to halt the whole import process `cmd/gqrl`, `cmd/utils`
 - [-] [#31242](https://github.com/ethereum/go-ethereum/pull/31242) crypto/secp256k1: update libsecp256k1 `crypto/secp256k1` — n/a
-- [ ] [#31365](https://github.com/ethereum/go-ethereum/pull/31365) eth/ethconfig: add HistoryMode `cmd/gqrl`, `cmd/utils`, `core`, `qrl` **consensus**
+- [~] [#31365](https://github.com/ethereum/go-ethereum/pull/31365) eth/ethconfig: add HistoryMode `cmd/gqrl`, `cmd/utils`, `core`, `qrl` **consensus** — cyyber/go-qrl#542, stacked on #541
 - [x] [#31065](https://github.com/ethereum/go-ethereum/pull/31065) core: update blockProcFeed in insertChain `core` **consensus** — cyyber/go-qrl#405
 - [ ] [#31117](https://github.com/ethereum/go-ethereum/pull/31117) p2p/discover: expose discv5 functions for portal JSON-RPC interface `cmd/devp2p`, `p2p/discover`
 - [-] [#31355](https://github.com/ethereum/go-ethereum/pull/31355) cmd/workload: implement checks for history-pruned node `cmd/workload` — n/a
@@ -1361,7 +1361,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#31356](https://github.com/ethereum/go-ethereum/pull/31356) p2p/discover: repeat WHOAREYOU challenge when handshake in progress `p2p/discover`
 - [ ] [#31430](https://github.com/ethereum/go-ethereum/pull/31430) core/txpool/legacypool: reject gapped tx from delegated account `core/txpool`
 - [ ] [#31081](https://github.com/ethereum/go-ethereum/pull/31081) core/bloombits: remove old bloombits logic and chain indexer `core`, `core/bloombits`, `core/filtermaps`, `core/rawdb` **consensus**
-- [ ] [#31393](https://github.com/ethereum/go-ethereum/pull/31393) core: respect history cutoff in txindexer `core`, `core/rawdb`
+- [~] [#31393](https://github.com/ethereum/go-ethereum/pull/31393) core: respect history cutoff in txindexer `core`, `core/rawdb` — cyyber/go-qrl#543, stacked on #542
 - [ ] [#31384](https://github.com/ethereum/go-ethereum/pull/31384) cmd/geth: add prune history command `cmd/gqrl`, `core`, `core/rawdb`, `tests` **consensus**
 - [ ] [#31450](https://github.com/ethereum/go-ethereum/pull/31450) eth/filter: downgrade log level `qrl/filters`
 - [ ] [#31456](https://github.com/ethereum/go-ethereum/pull/31456) internal/ethapi: return code 3 from call/estimateGas even if a revert reason was not returned `internal/qrlapi`
