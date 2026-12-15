@@ -7,10 +7,10 @@ Generated from go-ethereum `e0feab521` (2026-11-23).
 | Status | Commits |
 |---|---|
 | `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 210 |
-| `[~]` port open in a go-qrl PR | 108 |
+| `[~]` port open in a go-qrl PR | 109 |
 | `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 152 |
 | `[-]` build, CI, docs or release housekeeping only | 338 |
-| `[ ]` to review and port | 2218 |
+| `[ ]` to review and port | 2217 |
 | **Total** | **3026** |
 
 Flags on commits to port: **consensus** touches state transition, the VM, types, state, trie or chain config; **security?** has a word like crash, panic, DoS or limit in its title. The statuses are a first pass from file paths and references: check each before porting.
@@ -114,7 +114,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [x] [#28220](https://github.com/ethereum/go-ethereum/pull/28220) eth/fetcher: fix fetcher timeout `qrl/fetcher` — already in go-qrl
 - [-] [3f907d6a6f](https://github.com/ethereum/go-ethereum/commit/3f907d6a6f) params: release Geth v1.13.4 `params` — build/CI/docs/release
 
-## v1.14.0 (2024-04-24): 498 commits, 371 to review
+## v1.14.0 (2024-04-24): 498 commits, 370 to review
 
 - [-] [aeb0abf80a](https://github.com/ethereum/go-ethereum/commit/aeb0abf80a) params: begin v1.13.5 release cycle `params` — build/CI/docs/release
 - [x] [#28350](https://github.com/ethereum/go-ethereum/pull/28350) core, trie, eth: refactor stacktrie constructor `core/state`, `qrl/protocols`, `tests/fuzzers`, `trie` **consensus** — pushed to cyyber/main as 190605aee0 (from rgeraldes24/go-qrl#91)
@@ -313,7 +313,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#28827](https://github.com/ethereum/go-ethereum/pull/28827) crypto/kzg4844: add helpers for versioned blob hashes `core`, `core/txpool`, `core/types`, `crypto/kzg4844` **consensus**
 - [ ] [#28832](https://github.com/ethereum/go-ethereum/pull/28832) ethclient: apply accessList field in toCallArg `qrlclient`, `qrlclient/gethclient`
 - [ ] [#28834](https://github.com/ethereum/go-ethereum/pull/28834) params, core/forkid: enable cancun on sepolia and holesky `core/forkid`, `params` **consensus**
-- [ ] [#28703](https://github.com/ethereum/go-ethereum/pull/28703) core, core/rawdb, eth/sync: no tx indexing during snap sync `core`, `core/rawdb`, `graphql`, `interfaces.go` — not in go-qrl (no `txLookupCache` or `TxIndexProgress`); first step of the tx-indexer chain
+- [~] [#28703](https://github.com/ethereum/go-ethereum/pull/28703) core, core/rawdb, eth/sync: no tx indexing during snap sync `core`, `core/rawdb`, `graphql`, `interfaces.go` — cyyber/go-qrl#537; first step of the tx-indexer chain
 - [ ] [#28858](https://github.com/ethereum/go-ethereum/pull/28858) docs: remove reference to being official `cmd/gqrl`
 - [-] [#28859](https://github.com/ethereum/go-ethereum/pull/28859) go.{mod,sum}: upgrade go-ole to support arm64 — build/CI/docs/release
 - [ ] [#28856](https://github.com/ethereum/go-ethereum/pull/28856) core: fix genesis setup in benchReadChain `core`
