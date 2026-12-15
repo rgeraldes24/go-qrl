@@ -7,10 +7,10 @@ Generated from go-ethereum `e0feab521` (2026-11-23).
 | Status | Commits |
 |---|---|
 | `[x]` already in go-qrl (a merged go-qrl PR or commit references it) | 211 |
-| `[~]` port open in a go-qrl PR | 106 |
+| `[~]` port open in a go-qrl PR | 108 |
 | `[-]` not applicable: code go-qrl removed (PoW, clique, blobs/KZG, BLS and BN256 precompiles, light client, era), or not needed in go-qrl | 152 |
 | `[-]` build, CI, docs or release housekeeping only | 338 |
-| `[ ]` to review and port | 2219 |
+| `[ ]` to review and port | 2217 |
 | **Total** | **3026** |
 
 Flags on commits to port: **consensus** touches state transition, the VM, types, state, trie or chain config; **security?** has a word like crash, panic, DoS or limit in its title. The statuses are a first pass from file paths and references: check each before porting.
@@ -1474,7 +1474,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#31708](https://github.com/ethereum/go-ethereum/pull/31708) core/filtermaps: fix deadlock in filtermap callback `core/filtermaps`
 - [-] [2bf8a78984](https://github.com/ethereum/go-ethereum/commit/2bf8a78984) version: release go-ethereum v1.15.10 stable `version` — build/CI/docs/release
 
-## v1.15.11 (2025-05-05): 25 commits, 20 to review
+## v1.15.11 (2025-05-05): 25 commits, 19 to review
 
 - [-] [f750117ad1](https://github.com/ethereum/go-ethereum/commit/f750117ad1) version: begin v1.15.11 release cycle `version` — build/CI/docs/release
 - [ ] [#31715](https://github.com/ethereum/go-ethereum/pull/31715) core/txpool/legacypool: refactor truncatePending `core/txpool`
@@ -1499,7 +1499,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#31574](https://github.com/ethereum/go-ethereum/pull/31574) triedb: add test suite for preimage store `triedb` **consensus**
 - [ ] [#31480](https://github.com/ethereum/go-ethereum/pull/31480) internal/ethapi: fix tx.from in eth_simulateV1 `internal/qrlapi`
 - [x] [#31711](https://github.com/ethereum/go-ethereum/pull/31711) rpc: add method name length limit `rpc` **security?** — already in go-qrl (7748ce48ab, #43)
-- [ ] [#31763](https://github.com/ethereum/go-ethereum/pull/31763) eth/tracers: fix `standardTraceBlockToFile` `qrl/tracers`
+- [~] [#31763](https://github.com/ethereum/go-ethereum/pull/31763) eth/tracers: fix `standardTraceBlockToFile` `qrl/tracers` — cyyber/go-qrl#535, stacked on #352
 - [-] [36b2371c59](https://github.com/ethereum/go-ethereum/commit/36b2371c59) version: release go-ethereum v1.15.11 stable `version` — build/CI/docs/release
 
 ## v1.16.0 (2025-06-26): 140 commits, 99 to review
@@ -2576,10 +2576,10 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#34934](https://github.com/ethereum/go-ethereum/pull/34934) core: use uint256 in core.Message `common/hexutil`, `core`, `internal/qrlapi`, `qrl/gasestimator` **consensus**
 - [-] [#34937](https://github.com/ethereum/go-ethereum/pull/34937) version: release go-ethereum v1.17.3 stable `version` — build/CI/docs/release
 
-## v1.17.4 (2026-06-22): 124 commits, 96 to review
+## v1.17.4 (2026-06-22): 124 commits, 95 to review
 
 - [ ] [#34938](https://github.com/ethereum/go-ethereum/pull/34938) version: start release 1.17.4 cycle `version`
-- [ ] [#34827](https://github.com/ethereum/go-ethereum/pull/34827) eth/tracers: fix data race on interruption reason across tracers `qrl/tracers` — ported on upstream/go-ethereum-34827 (native tracers), not opened: the StructLogger hunk waits for cyyber/go-qrl#352-#354
+- [~] [#34827](https://github.com/ethereum/go-ethereum/pull/34827) eth/tracers: fix data race on interruption reason across tracers `qrl/tracers` — cyyber/go-qrl#536, stacked on #535
 - [ ] [#34732](https://github.com/ethereum/go-ethereum/pull/34732) cmd/evm: fix gasUsed in evm run cmd `cmd/qrvm`
 - [ ] [#34812](https://github.com/ethereum/go-ethereum/pull/34812) cmd, core, internal, miner: wrap pre/post-execution `cmd/qrvm`, `core`, `internal/qrlapi`, `miner` **consensus**
 - [ ] [#34939](https://github.com/ethereum/go-ethereum/pull/34939) internal/ethapi: fix withdrawal regression in eth_simulateV1 `internal/qrlapi`
@@ -2777,7 +2777,7 @@ Flags on commits to port: **consensus** touches state transition, the VM, types,
 - [ ] [#35344](https://github.com/ethereum/go-ethereum/pull/35344) core/rawdb: fix off-by-one in freezer init progress log `core/rawdb`
 - [ ] [#35324](https://github.com/ethereum/go-ethereum/pull/35324) internal/testlog: clone attributes before appending `internal/testlog`
 - [ ] [#35295](https://github.com/ethereum/go-ethereum/pull/35295) miner: cap configured MaxBlobsPerBlock to protocol limit `miner` **security?**
-- [~] [#35349](https://github.com/ethereum/go-ethereum/pull/35349) eth/tracers/logger: respect logging limit `qrl/tracers` **security?** — cyyber/go-qrl#353, stacked on #352
+- [~] [#35349](https://github.com/ethereum/go-ethereum/pull/35349) eth/tracers/logger: respect logging limit `qrl/tracers` **security?** — cyyber/go-qrl#353, stacked on #536
 - [ ] [#35348](https://github.com/ethereum/go-ethereum/pull/35348) beacon/engine: correct rlp encoding/decoding `beacon/engine`, `qrl/catalyst`
 - [x] [#35335](https://github.com/ethereum/go-ethereum/pull/35335) eth/catalyst, eth/ethconfig, cmd: make engine API max reorg depth configurable `cmd/gqrl`, `cmd/utils`, `qrl`, `qrl/catalyst` — cyyber/go-qrl#412
 - [ ] [#35318](https://github.com/ethereum/go-ethereum/pull/35318) core: implement EIP-2780 and EIP-8037 changes `cmd/qrvm`, `core`, `core/tracing`, `core/txpool` **consensus**
