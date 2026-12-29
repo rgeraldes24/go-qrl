@@ -239,58 +239,80 @@ jobs:
           fi
           gh release upload ${TAG} ${UPLOAD_FILES}
 
-  publish-windows-amd64:
+  publish-windows:
     needs: create-release
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            cc: x86_64-w64-mingw32-gcc
+            package: gcc-mingw-w64-x86-64
+          - arch: 386
+            cc: i686-w64-mingw32-gcc
+            package: gcc-mingw-w64-i686
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: 'go.mod'
       - name: Install cross-compiler
-        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
-      - run: go run build/ci.go install -os windows -arch amd64 -cc x86_64-w64-mingw32-gcc ./cmd/gqrl
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.package }}
+      - run: go run build/ci.go install -os windows -arch ${{ matrix.arch }} -cc ${{ matrix.cc }} ./cmd/gqrl
       - name: Prepare and upload artifacts
         env:
           GPG_KEY: ${{ secrets.GPG_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG=${GITHUB_REF_NAME}
-          cp build/bin/gqrl.exe /tmp/gqrl-${TAG}-windows-amd64.exe
-          (cd /tmp && sha256sum gqrl-${TAG}-windows-amd64.exe > gqrl-${TAG}-windows-amd64.exe.sha256)
-          UPLOAD_FILES="/tmp/gqrl-${TAG}-windows-amd64.exe /tmp/gqrl-${TAG}-windows-amd64.exe.sha256"
+          ARCH=${{ matrix.arch }}
+          cp build/bin/gqrl.exe /tmp/gqrl-${TAG}-windows-${ARCH}.exe
+          (cd /tmp && sha256sum gqrl-${TAG}-windows-${ARCH}.exe > gqrl-${TAG}-windows-${ARCH}.exe.sha256)
+          UPLOAD_FILES="/tmp/gqrl-${TAG}-windows-${ARCH}.exe /tmp/gqrl-${TAG}-windows-${ARCH}.exe.sha256"
           if [ -n "$GPG_KEY" ]; then
             echo -n "$GPG_KEY" | base64 --decode | gpg --import
-            gpg -o /tmp/gqrl-${TAG}-windows-amd64.exe.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/gqrl-${TAG}-windows-amd64.exe
-            UPLOAD_FILES="$UPLOAD_FILES /tmp/gqrl-${TAG}-windows-amd64.exe.sig"
+            gpg -o /tmp/gqrl-${TAG}-windows-${ARCH}.exe.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/gqrl-${TAG}-windows-${ARCH}.exe
+            UPLOAD_FILES="$UPLOAD_FILES /tmp/gqrl-${TAG}-windows-${ARCH}.exe.sig"
           fi
           gh release upload ${TAG} ${UPLOAD_FILES}
 
-  publish-alltools-windows-amd64:
+  publish-alltools-windows:
     needs: create-release
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            cc: x86_64-w64-mingw32-gcc
+            package: gcc-mingw-w64-x86-64
+          - arch: 386
+            cc: i686-w64-mingw32-gcc
+            package: gcc-mingw-w64-i686
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: 'go.mod'
       - name: Install cross-compiler and NSIS
-        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 nsis
-      - run: go run build/ci.go install -os windows -arch amd64 -cc x86_64-w64-mingw32-gcc ./cmd/gqrl ./cmd/abidump ./cmd/abigen ./cmd/clef ./cmd/devp2p ./cmd/qrlkey ./cmd/qrvm ./cmd/rlpdump
-      - run: go run build/ci.go nsis -git-tag ${GITHUB_REF_NAME} -arch amd64
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.package }} nsis
+      - run: go run build/ci.go install -os windows -arch ${{ matrix.arch }} -cc ${{ matrix.cc }} ./cmd/gqrl ./cmd/abidump ./cmd/abigen ./cmd/clef ./cmd/devp2p ./cmd/qrlkey ./cmd/qrvm ./cmd/rlpdump
+      - run: go run build/ci.go nsis -git-tag ${GITHUB_REF_NAME} -arch ${{ matrix.arch }}
       - name: Prepare and upload artifacts
         env:
           GPG_KEY: ${{ secrets.GPG_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG=${GITHUB_REF_NAME}
-          ARCHIVE_BASE=gqrl-alltools-${TAG}-windows-amd64
-          INSTALLER=gqrl-${TAG}-windows-amd64-installer.exe
+          ARCH=${{ matrix.arch }}
+          ARCHIVE_BASE=gqrl-alltools-${TAG}-windows-${ARCH}
+          INSTALLER=gqrl-${TAG}-windows-${ARCH}-installer.exe
           STAGE_DIR=/tmp/${ARCHIVE_BASE}
           mkdir -p ${STAGE_DIR}
           cp build/bin/gqrl.exe build/bin/abidump.exe build/bin/abigen.exe build/bin/clef.exe build/bin/devp2p.exe build/bin/qrlkey.exe build/bin/qrvm.exe build/bin/rlpdump.exe COPYING ${STAGE_DIR}/
           (cd /tmp && zip -r ${ARCHIVE_BASE}.zip ${ARCHIVE_BASE})
-          mv gqrl-windows-amd64-*.exe /tmp/${INSTALLER}
+          mv gqrl-windows-${ARCH}-*.exe /tmp/${INSTALLER}
           UPLOAD_FILES=""
           if [ -n "$GPG_KEY" ]; then
             echo -n "$GPG_KEY" | base64 --decode | gpg --import
