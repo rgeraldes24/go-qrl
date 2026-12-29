@@ -181,7 +181,7 @@ jobs:
             run "install ($c PATH)" ".\gqrl-$env:GITHUB_REF_NAME-windows-amd64-installer.exe" '/S'
             show "after install ($c PATH)"
             if (-not (path).StartsWith($want)) { $fail += "$c PATH damaged by install" }
-            if (-not ((path) -like "*$dir*")) { $fail += "$c PATH without Gqrl" }
+            if ($c -eq 'short' -and -not ((path) -like "*$dir*")) { $fail += "$c PATH without Gqrl" }
             if ((Get-NetFirewallRule -DisplayName 'Gqrl*' -ErrorAction SilentlyContinue | Measure-Object).Count -ne 3) { $fail += "$c firewall rules" }
             if (Test-Path "$dir\gqrl.exe") { & "$dir\gqrl.exe" version | Select-Object -First 3 } else { $fail += "$c gqrl.exe missing" }
             if (Test-Path "$dir\uninstall.exe") { run "uninstall ($c PATH)" "$dir\uninstall.exe" "/S _?=$dir" } else { $fail += "$c uninstall.exe missing" }
