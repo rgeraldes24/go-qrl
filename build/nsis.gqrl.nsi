@@ -29,6 +29,9 @@
 # - sign installer
 CRCCheck on
 
+# SimpleFC.dll is an ANSI plugin, it does not work in a Unicode installer.
+Unicode false
+
 !define GROUPNAME "QRL"
 !define APPNAME "Gqrl"
 !define DESCRIPTION "Official Go implementation of the QRL protocol"
