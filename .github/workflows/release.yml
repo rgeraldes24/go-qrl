@@ -19,226 +19,6 @@ jobs:
         run: |
           gh release create ${GITHUB_REF_NAME} --draft --title "${GITHUB_REF_NAME}" --notes ""
 
-  publish-linux-amd64:
-    needs: create-release
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: 'go.mod'
-      - run: go run build/ci.go install ./cmd/gqrl
-      - name: Prepare and upload artifacts
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=${GITHUB_REF_NAME}
-          cp build/bin/gqrl /tmp/gqrl-${TAG}-linux-amd64
-          (cd /tmp && sha256sum gqrl-${TAG}-linux-amd64 > gqrl-${TAG}-linux-amd64.sha256)
-          UPLOAD_FILES="/tmp/gqrl-${TAG}-linux-amd64 /tmp/gqrl-${TAG}-linux-amd64.sha256"
-          if [ -n "$GPG_KEY" ]; then
-            echo -n "$GPG_KEY" | base64 --decode | gpg --import
-            gpg -o /tmp/gqrl-${TAG}-linux-amd64.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/gqrl-${TAG}-linux-amd64
-            UPLOAD_FILES="$UPLOAD_FILES /tmp/gqrl-${TAG}-linux-amd64.sig"
-          fi
-          gh release upload ${TAG} ${UPLOAD_FILES}
-
-  publish-alltools-linux-amd64:
-    needs: create-release
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: 'go.mod'
-      - run: go run build/ci.go install ./cmd/gqrl ./cmd/abidump ./cmd/abigen ./cmd/clef ./cmd/devp2p ./cmd/qrlkey ./cmd/qrvm ./cmd/rlpdump
-      - name: Prepare and upload artifacts
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=${GITHUB_REF_NAME}
-          ARCHIVE_BASE=gqrl-alltools-${TAG}-linux-amd64
-          STAGE_DIR=/tmp/${ARCHIVE_BASE}
-          mkdir -p ${STAGE_DIR}
-          cp build/bin/gqrl build/bin/abidump build/bin/abigen build/bin/clef build/bin/devp2p build/bin/qrlkey build/bin/qrvm build/bin/rlpdump COPYING ${STAGE_DIR}/
-          tar -C /tmp -czf /tmp/${ARCHIVE_BASE}.tar.gz ${ARCHIVE_BASE}
-          (cd /tmp && sha256sum ${ARCHIVE_BASE}.tar.gz > ${ARCHIVE_BASE}.tar.gz.sha256)
-          UPLOAD_FILES="/tmp/${ARCHIVE_BASE}.tar.gz /tmp/${ARCHIVE_BASE}.tar.gz.sha256"
-          if [ -n "$GPG_KEY" ]; then
-            echo -n "$GPG_KEY" | base64 --decode | gpg --import
-            gpg -o /tmp/${ARCHIVE_BASE}.tar.gz.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/${ARCHIVE_BASE}.tar.gz
-            UPLOAD_FILES="$UPLOAD_FILES /tmp/${ARCHIVE_BASE}.tar.gz.sig"
-          fi
-          gh release upload ${TAG} ${UPLOAD_FILES}
-
-  publish-linux-arm64:
-    needs: create-release
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: 'go.mod'
-      - name: Install cross-compiler
-        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
-      - run: go run build/ci.go install -arch arm64 -cc aarch64-linux-gnu-gcc ./cmd/gqrl
-      - name: Prepare and upload artifacts
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=${GITHUB_REF_NAME}
-          cp build/bin/gqrl /tmp/gqrl-${TAG}-linux-arm64
-          (cd /tmp && sha256sum gqrl-${TAG}-linux-arm64 > gqrl-${TAG}-linux-arm64.sha256)
-          UPLOAD_FILES="/tmp/gqrl-${TAG}-linux-arm64 /tmp/gqrl-${TAG}-linux-arm64.sha256"
-          if [ -n "$GPG_KEY" ]; then
-            echo -n "$GPG_KEY" | base64 --decode | gpg --import
-            gpg -o /tmp/gqrl-${TAG}-linux-arm64.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/gqrl-${TAG}-linux-arm64
-            UPLOAD_FILES="$UPLOAD_FILES /tmp/gqrl-${TAG}-linux-arm64.sig"
-          fi
-          gh release upload ${TAG} ${UPLOAD_FILES}
-
-  publish-alltools-linux-arm64:
-    needs: create-release
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: 'go.mod'
-      - name: Install cross-compiler
-        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
-      - run: go run build/ci.go install -arch arm64 -cc aarch64-linux-gnu-gcc ./cmd/gqrl ./cmd/abidump ./cmd/abigen ./cmd/clef ./cmd/devp2p ./cmd/qrlkey ./cmd/qrvm ./cmd/rlpdump
-      - name: Prepare and upload artifacts
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=${GITHUB_REF_NAME}
-          ARCHIVE_BASE=gqrl-alltools-${TAG}-linux-arm64
-          STAGE_DIR=/tmp/${ARCHIVE_BASE}
-          mkdir -p ${STAGE_DIR}
-          cp build/bin/gqrl build/bin/abidump build/bin/abigen build/bin/clef build/bin/devp2p build/bin/qrlkey build/bin/qrvm build/bin/rlpdump COPYING ${STAGE_DIR}/
-          tar -C /tmp -czf /tmp/${ARCHIVE_BASE}.tar.gz ${ARCHIVE_BASE}
-          (cd /tmp && sha256sum ${ARCHIVE_BASE}.tar.gz > ${ARCHIVE_BASE}.tar.gz.sha256)
-          UPLOAD_FILES="/tmp/${ARCHIVE_BASE}.tar.gz /tmp/${ARCHIVE_BASE}.tar.gz.sha256"
-          if [ -n "$GPG_KEY" ]; then
-            echo -n "$GPG_KEY" | base64 --decode | gpg --import
-            gpg -o /tmp/${ARCHIVE_BASE}.tar.gz.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/${ARCHIVE_BASE}.tar.gz
-            UPLOAD_FILES="$UPLOAD_FILES /tmp/${ARCHIVE_BASE}.tar.gz.sig"
-          fi
-          gh release upload ${TAG} ${UPLOAD_FILES}
-
-  publish-darwin-amd64:
-    needs: create-release
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: 'go.mod'
-      - run: go run build/ci.go install -arch amd64 ./cmd/gqrl
-      - name: Prepare and upload artifacts
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=${GITHUB_REF_NAME}
-          cp build/bin/gqrl /tmp/gqrl-${TAG}-darwin-amd64
-          (cd /tmp && shasum -a 256 gqrl-${TAG}-darwin-amd64 > gqrl-${TAG}-darwin-amd64.sha256)
-          UPLOAD_FILES="/tmp/gqrl-${TAG}-darwin-amd64 /tmp/gqrl-${TAG}-darwin-amd64.sha256"
-          if [ -n "$GPG_KEY" ]; then
-            echo -n "$GPG_KEY" | base64 --decode | gpg --import
-            gpg -o /tmp/gqrl-${TAG}-darwin-amd64.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/gqrl-${TAG}-darwin-amd64
-            UPLOAD_FILES="$UPLOAD_FILES /tmp/gqrl-${TAG}-darwin-amd64.sig"
-          fi
-          gh release upload ${TAG} ${UPLOAD_FILES}
-
-  publish-alltools-darwin-amd64:
-    needs: create-release
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: 'go.mod'
-      - run: go run build/ci.go install -arch amd64 ./cmd/gqrl ./cmd/abidump ./cmd/abigen ./cmd/clef ./cmd/devp2p ./cmd/qrlkey ./cmd/qrvm ./cmd/rlpdump
-      - name: Prepare and upload artifacts
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=${GITHUB_REF_NAME}
-          ARCHIVE_BASE=gqrl-alltools-${TAG}-darwin-amd64
-          STAGE_DIR=/tmp/${ARCHIVE_BASE}
-          mkdir -p ${STAGE_DIR}
-          cp build/bin/gqrl build/bin/abidump build/bin/abigen build/bin/clef build/bin/devp2p build/bin/qrlkey build/bin/qrvm build/bin/rlpdump COPYING ${STAGE_DIR}/
-          tar -C /tmp -czf /tmp/${ARCHIVE_BASE}.tar.gz ${ARCHIVE_BASE}
-          (cd /tmp && shasum -a 256 ${ARCHIVE_BASE}.tar.gz > ${ARCHIVE_BASE}.tar.gz.sha256)
-          UPLOAD_FILES="/tmp/${ARCHIVE_BASE}.tar.gz /tmp/${ARCHIVE_BASE}.tar.gz.sha256"
-          if [ -n "$GPG_KEY" ]; then
-            echo -n "$GPG_KEY" | base64 --decode | gpg --import
-            gpg -o /tmp/${ARCHIVE_BASE}.tar.gz.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/${ARCHIVE_BASE}.tar.gz
-            UPLOAD_FILES="$UPLOAD_FILES /tmp/${ARCHIVE_BASE}.tar.gz.sig"
-          fi
-          gh release upload ${TAG} ${UPLOAD_FILES}
-
-  publish-darwin-arm64:
-    needs: create-release
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: 'go.mod'
-      - run: go run build/ci.go install -arch arm64 ./cmd/gqrl
-      - name: Prepare and upload artifacts
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=${GITHUB_REF_NAME}
-          cp build/bin/gqrl /tmp/gqrl-${TAG}-darwin-arm64
-          (cd /tmp && shasum -a 256 gqrl-${TAG}-darwin-arm64 > gqrl-${TAG}-darwin-arm64.sha256)
-          UPLOAD_FILES="/tmp/gqrl-${TAG}-darwin-arm64 /tmp/gqrl-${TAG}-darwin-arm64.sha256"
-          if [ -n "$GPG_KEY" ]; then
-            echo -n "$GPG_KEY" | base64 --decode | gpg --import
-            gpg -o /tmp/gqrl-${TAG}-darwin-arm64.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/gqrl-${TAG}-darwin-arm64
-            UPLOAD_FILES="$UPLOAD_FILES /tmp/gqrl-${TAG}-darwin-arm64.sig"
-          fi
-          gh release upload ${TAG} ${UPLOAD_FILES}
-
-  publish-alltools-darwin-arm64:
-    needs: create-release
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: 'go.mod'
-      - run: go run build/ci.go install -arch arm64 ./cmd/gqrl ./cmd/abidump ./cmd/abigen ./cmd/clef ./cmd/devp2p ./cmd/qrlkey ./cmd/qrvm ./cmd/rlpdump
-      - name: Prepare and upload artifacts
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=${GITHUB_REF_NAME}
-          ARCHIVE_BASE=gqrl-alltools-${TAG}-darwin-arm64
-          STAGE_DIR=/tmp/${ARCHIVE_BASE}
-          mkdir -p ${STAGE_DIR}
-          cp build/bin/gqrl build/bin/abidump build/bin/abigen build/bin/clef build/bin/devp2p build/bin/qrlkey build/bin/qrvm build/bin/rlpdump COPYING ${STAGE_DIR}/
-          tar -C /tmp -czf /tmp/${ARCHIVE_BASE}.tar.gz ${ARCHIVE_BASE}
-          (cd /tmp && shasum -a 256 ${ARCHIVE_BASE}.tar.gz > ${ARCHIVE_BASE}.tar.gz.sha256)
-          UPLOAD_FILES="/tmp/${ARCHIVE_BASE}.tar.gz /tmp/${ARCHIVE_BASE}.tar.gz.sha256"
-          if [ -n "$GPG_KEY" ]; then
-            echo -n "$GPG_KEY" | base64 --decode | gpg --import
-            gpg -o /tmp/${ARCHIVE_BASE}.tar.gz.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/${ARCHIVE_BASE}.tar.gz
-            UPLOAD_FILES="$UPLOAD_FILES /tmp/${ARCHIVE_BASE}.tar.gz.sig"
-          fi
-          gh release upload ${TAG} ${UPLOAD_FILES}
-
   publish-windows-amd64:
     needs: create-release
     runs-on: ubuntu-22.04
@@ -305,25 +85,109 @@ jobs:
           done
           gh release upload ${TAG} ${UPLOAD_FILES}
 
-  build-and-deploy-docker-images:
+  test-nocgo-windows-amd64:
     needs: create-release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-go@v5
         with:
           go-version-file: 'go.mod'
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
+      - run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o gqrl-nocgo.exe ./cmd/gqrl
+      - uses: actions/upload-artifact@v4
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - name: Build and push Docker images
+          name: nocgo
+          path: gqrl-nocgo.exe
+
+  test-windows:
+    needs: [publish-windows-amd64, publish-alltools-windows-amd64, test-nocgo-windows-amd64]
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nocgo
+      - name: Download the release files and check the checksums
         run: |
-          go run build/ci.go dockerx -git-tag ${GITHUB_REF_NAME} -platform linux/amd64,linux/arm64 -hub qrledger/go-qrl -upload true
+          gh release download $env:GITHUB_REF_NAME -R $env:GITHUB_REPOSITORY
+          Get-ChildItem | Format-Table Name, Length
+          foreach ($f in Get-ChildItem *.sha256) {
+            $want, $name = (Get-Content $f) -split '\s+'
+            $have = (Get-FileHash $name).Hash.ToLower()
+            if ($have -ne $want) { throw "checksum mismatch: $name" }
+            "ok $name"
+          }
+      - name: Run the standalone binaries as a dev node
+        if: always()
+        run: |
+          foreach ($exe in "gqrl-$env:GITHUB_REF_NAME-windows-amd64.exe", 'gqrl-nocgo.exe') {
+            "=== $exe"
+            & ".\$exe" version; if ($LASTEXITCODE) { throw "version failed" }
+            $p = Start-Process ".\$exe" '--dev --dev.period 1 --datadir dev-data --ipcpath gqrl-test.ipc' -PassThru -RedirectStandardError "$exe.log" -RedirectStandardOutput "$exe.out"
+            $n = ''
+            foreach ($i in 1..30) {
+              Start-Sleep 2
+              $n = & ".\$exe" attach --exec 'qrl.blockNumber' '\\.\pipe\gqrl-test.ipc' 2>$null
+              if ($n -match '^\d+$' -and [int]$n -ge 3) { break }
+            }
+            Stop-Process $p -ErrorAction SilentlyContinue; $p.WaitForExit()
+            Get-Content "$exe.log" -Tail 6
+            Remove-Item -Recurse -Force dev-data -ErrorAction SilentlyContinue
+            if (-not ($n -match '^\d+$' -and [int]$n -ge 3)) { throw "$exe made no blocks: '$n'" }
+            "ok: block $n over the named pipe"
+          }
+      - name: Run every tool from the zip
+        if: always()
+        run: |
+          Expand-Archive "gqrl-alltools-$env:GITHUB_REF_NAME-windows-amd64.zip" .
+          $d = "gqrl-alltools-$env:GITHUB_REF_NAME-windows-amd64"
+          Get-ChildItem $d | Format-Table Name, Length
+          foreach ($t in 'gqrl','abidump','abigen','clef','devp2p','qrlkey','qrvm','rlpdump') {
+            $o = & "$d\$t.exe" --help 2>&1; "$t exit $LASTEXITCODE : $($o | Where-Object { "$_".Trim() } | Select-Object -First 1)"
+            if ($LASTEXITCODE -notin 0, 2) { throw "$t failed" }
+          }
+          $global:LASTEXITCODE = 0
+      - name: Run the installer and the uninstaller
+        if: always()
+        run: |
+          $key = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+          $un = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\QRL Gqrl'
+          $dir = "$env:ProgramFiles\Gqrl"
+          function path { (Get-Item $key).GetValue('Path', '', 'DoNotExpandEnvironmentNames') }
+          function show($t) {
+            "--- $t"
+            "PATH length $((path).Length), has Gqrl: $((path) -like "*$dir*")"
+            "QRL_SOCKET: $((Get-ItemProperty $key).QRL_SOCKET)"
+            "files: $((Get-ChildItem $dir -ErrorAction SilentlyContinue).Name -join ', ')"
+            "uninstall entry: $((Get-ItemProperty "HKLM:\$un","HKLM:\Software\WOW6432Node\$($un.Substring(9))" -ErrorAction SilentlyContinue).DisplayVersion)"
+            "firewall rules:"; Get-NetFirewallRule -DisplayName 'Gqrl*' -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.DisplayName) $($_.Direction) enabled=$($_.Enabled) program=$(($_ | Get-NetFirewallApplicationFilter).Program)" }
+          }
+          $orig = path
+          $fail = @()
+          function run($what, $exe, $arg) {
+            $p = Start-Process $exe $arg -PassThru
+            if (-not $p.WaitForExit(180000)) { "$what TIMED OUT, window: $((Get-Process -Id $p.Id).MainWindowTitle)"; Stop-Process $p -Force; $script:fail += "$what timed out"; return }
+            "$what exit $($p.ExitCode)"
+          }
+          show 'before'
+          # A short PATH first, then the runner's own long one.
+          foreach ($c in 'short', 'original') {
+            $want = if ($c -eq 'short') { '%SystemRoot%\system32;%SystemRoot%' } else { $orig }
+            Set-ItemProperty $key Path $want -Type ExpandString
+            run "install ($c PATH)" ".\gqrl-$env:GITHUB_REF_NAME-windows-amd64-installer.exe" '/S'
+            show "after install ($c PATH)"
+            if (-not (path).StartsWith($want)) { $fail += "$c PATH damaged by install" }
+            if (-not ((path) -like "*$dir*")) { $fail += "$c PATH without Gqrl" }
+            if ((Get-NetFirewallRule -DisplayName 'Gqrl*' -ErrorAction SilentlyContinue | Measure-Object).Count -ne 3) { $fail += "$c firewall rules" }
+            if (Test-Path "$dir\gqrl.exe") { & "$dir\gqrl.exe" version | Select-Object -First 3 } else { $fail += "$c gqrl.exe missing" }
+            if (Test-Path "$dir\uninstall.exe") { run "uninstall ($c PATH)" "$dir\uninstall.exe" "/S _?=$dir" } else { $fail += "$c uninstall.exe missing" }
+            show "after uninstall ($c PATH)"
+            if ((path).TrimEnd(';') -ne $want.TrimEnd(';')) { $fail += "$c PATH not restored by uninstall" }
+            Remove-Item -Recurse -Force $dir -ErrorAction SilentlyContinue
+          }
+          Set-ItemProperty $key Path $orig -Type ExpandString
+          if ($fail) { $fail; throw "$($fail.Count) installer problems" }
