@@ -239,6 +239,72 @@ jobs:
           fi
           gh release upload ${TAG} ${UPLOAD_FILES}
 
+  publish-windows-amd64:
+    needs: create-release
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: 'go.mod'
+      - name: Install cross-compiler
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
+      - run: go run build/ci.go install -os windows -arch amd64 -cc x86_64-w64-mingw32-gcc ./cmd/gqrl
+      - name: Prepare and upload artifacts
+        env:
+          GPG_KEY: ${{ secrets.GPG_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=${GITHUB_REF_NAME}
+          cp build/bin/gqrl.exe /tmp/gqrl-${TAG}-windows-amd64.exe
+          (cd /tmp && sha256sum gqrl-${TAG}-windows-amd64.exe > gqrl-${TAG}-windows-amd64.exe.sha256)
+          UPLOAD_FILES="/tmp/gqrl-${TAG}-windows-amd64.exe /tmp/gqrl-${TAG}-windows-amd64.exe.sha256"
+          if [ -n "$GPG_KEY" ]; then
+            echo -n "$GPG_KEY" | base64 --decode | gpg --import
+            gpg -o /tmp/gqrl-${TAG}-windows-amd64.exe.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/gqrl-${TAG}-windows-amd64.exe
+            UPLOAD_FILES="$UPLOAD_FILES /tmp/gqrl-${TAG}-windows-amd64.exe.sig"
+          fi
+          gh release upload ${TAG} ${UPLOAD_FILES}
+
+  publish-alltools-windows-amd64:
+    needs: create-release
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: 'go.mod'
+      - name: Install cross-compiler and NSIS
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 nsis
+      - run: go run build/ci.go install -os windows -arch amd64 -cc x86_64-w64-mingw32-gcc ./cmd/gqrl ./cmd/abidump ./cmd/abigen ./cmd/clef ./cmd/devp2p ./cmd/qrlkey ./cmd/qrvm ./cmd/rlpdump
+      - run: go run build/ci.go nsis -git-tag ${GITHUB_REF_NAME} -arch amd64
+      - name: Prepare and upload artifacts
+        env:
+          GPG_KEY: ${{ secrets.GPG_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=${GITHUB_REF_NAME}
+          ARCHIVE_BASE=gqrl-alltools-${TAG}-windows-amd64
+          INSTALLER=gqrl-${TAG}-windows-amd64-installer.exe
+          STAGE_DIR=/tmp/${ARCHIVE_BASE}
+          mkdir -p ${STAGE_DIR}
+          cp build/bin/gqrl.exe build/bin/abidump.exe build/bin/abigen.exe build/bin/clef.exe build/bin/devp2p.exe build/bin/qrlkey.exe build/bin/qrvm.exe build/bin/rlpdump.exe COPYING ${STAGE_DIR}/
+          (cd /tmp && zip -r ${ARCHIVE_BASE}.zip ${ARCHIVE_BASE})
+          mv gqrl-windows-amd64-*.exe /tmp/${INSTALLER}
+          UPLOAD_FILES=""
+          if [ -n "$GPG_KEY" ]; then
+            echo -n "$GPG_KEY" | base64 --decode | gpg --import
+          fi
+          for FILE in ${ARCHIVE_BASE}.zip ${INSTALLER}; do
+            (cd /tmp && sha256sum ${FILE} > ${FILE}.sha256)
+            UPLOAD_FILES="$UPLOAD_FILES /tmp/${FILE} /tmp/${FILE}.sha256"
+            if [ -n "$GPG_KEY" ]; then
+              gpg -o /tmp/${FILE}.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/${FILE}
+              UPLOAD_FILES="$UPLOAD_FILES /tmp/${FILE}.sig"
+            fi
+          done
+          gh release upload ${TAG} ${UPLOAD_FILES}
+
   build-and-deploy-docker-images:
     needs: create-release
     runs-on: ubuntu-latest
