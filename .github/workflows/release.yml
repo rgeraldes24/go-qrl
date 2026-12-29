@@ -131,6 +131,114 @@ jobs:
           fi
           gh release upload ${TAG} ${UPLOAD_FILES}
 
+  publish-linux-32bit:
+    needs: create-release
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 386
+            arch: 386
+            package: gcc-multilib
+          - name: arm5
+            arch: arm
+            goarm: 5
+            cc: arm-linux-gnueabi-gcc
+            package: gcc-arm-linux-gnueabi
+          - name: arm6
+            arch: arm
+            goarm: 6
+            cc: arm-linux-gnueabi-gcc
+            package: gcc-arm-linux-gnueabi
+          - name: arm7
+            arch: arm
+            goarm: 7
+            cc: arm-linux-gnueabi-gcc
+            package: gcc-arm-linux-gnueabi
+    env:
+      GOARM: ${{ matrix.goarm }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: 'go.mod'
+      - name: Install cross-compiler
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.package }}
+      - run: go run build/ci.go install -static -arch ${{ matrix.arch }} -cc "${{ matrix.cc }}" ./cmd/gqrl
+      - name: Prepare and upload artifacts
+        env:
+          GPG_KEY: ${{ secrets.GPG_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=${GITHUB_REF_NAME}
+          ARCH=${{ matrix.name }}
+          cp build/bin/gqrl /tmp/gqrl-${TAG}-linux-${ARCH}
+          (cd /tmp && sha256sum gqrl-${TAG}-linux-${ARCH} > gqrl-${TAG}-linux-${ARCH}.sha256)
+          UPLOAD_FILES="/tmp/gqrl-${TAG}-linux-${ARCH} /tmp/gqrl-${TAG}-linux-${ARCH}.sha256"
+          if [ -n "$GPG_KEY" ]; then
+            echo -n "$GPG_KEY" | base64 --decode | gpg --import
+            gpg -o /tmp/gqrl-${TAG}-linux-${ARCH}.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/gqrl-${TAG}-linux-${ARCH}
+            UPLOAD_FILES="$UPLOAD_FILES /tmp/gqrl-${TAG}-linux-${ARCH}.sig"
+          fi
+          gh release upload ${TAG} ${UPLOAD_FILES}
+
+  publish-alltools-linux-32bit:
+    needs: create-release
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 386
+            arch: 386
+            package: gcc-multilib
+          - name: arm5
+            arch: arm
+            goarm: 5
+            cc: arm-linux-gnueabi-gcc
+            package: gcc-arm-linux-gnueabi
+          - name: arm6
+            arch: arm
+            goarm: 6
+            cc: arm-linux-gnueabi-gcc
+            package: gcc-arm-linux-gnueabi
+          - name: arm7
+            arch: arm
+            goarm: 7
+            cc: arm-linux-gnueabi-gcc
+            package: gcc-arm-linux-gnueabi
+    env:
+      GOARM: ${{ matrix.goarm }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: 'go.mod'
+      - name: Install cross-compiler
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.package }}
+      - run: go run build/ci.go install -static -arch ${{ matrix.arch }} -cc "${{ matrix.cc }}" ./cmd/gqrl ./cmd/abidump ./cmd/abigen ./cmd/clef ./cmd/devp2p ./cmd/qrlkey ./cmd/qrvm ./cmd/rlpdump
+      - name: Prepare and upload artifacts
+        env:
+          GPG_KEY: ${{ secrets.GPG_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=${GITHUB_REF_NAME}
+          ARCH=${{ matrix.name }}
+          ARCHIVE_BASE=gqrl-alltools-${TAG}-linux-${ARCH}
+          STAGE_DIR=/tmp/${ARCHIVE_BASE}
+          mkdir -p ${STAGE_DIR}
+          cp build/bin/gqrl build/bin/abidump build/bin/abigen build/bin/clef build/bin/devp2p build/bin/qrlkey build/bin/qrvm build/bin/rlpdump COPYING ${STAGE_DIR}/
+          tar -C /tmp -czf /tmp/${ARCHIVE_BASE}.tar.gz ${ARCHIVE_BASE}
+          (cd /tmp && sha256sum ${ARCHIVE_BASE}.tar.gz > ${ARCHIVE_BASE}.tar.gz.sha256)
+          UPLOAD_FILES="/tmp/${ARCHIVE_BASE}.tar.gz /tmp/${ARCHIVE_BASE}.tar.gz.sha256"
+          if [ -n "$GPG_KEY" ]; then
+            echo -n "$GPG_KEY" | base64 --decode | gpg --import
+            gpg -o /tmp/${ARCHIVE_BASE}.tar.gz.sig --default-key 28580FDD99DA68203ABCE4205EA04E4E0FAC11B6 --sign --detach-sig /tmp/${ARCHIVE_BASE}.tar.gz
+            UPLOAD_FILES="$UPLOAD_FILES /tmp/${ARCHIVE_BASE}.tar.gz.sig"
+          fi
+          gh release upload ${TAG} ${UPLOAD_FILES}
+
   publish-darwin-amd64:
     needs: create-release
     runs-on: macos-15
@@ -348,4 +456,4 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Build and push Docker images
         run: |
-          go run build/ci.go dockerx -git-tag ${GITHUB_REF_NAME} -platform linux/amd64,linux/arm64 -hub qrledger/go-qrl -upload true
+          go run build/ci.go dockerx -git-tag ${GITHUB_REF_NAME} -platform linux/amd64,linux/arm64,linux/riscv64 -hub qrledger/go-qrl -upload true
